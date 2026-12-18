@@ -1,5 +1,6 @@
 """Regression checks for the published catalog and generated HTML."""
 import copy
+import hashlib
 import json
 import unittest
 from html.parser import HTMLParser
@@ -70,7 +71,10 @@ class TestPublication(unittest.TestCase):
             self.assertEqual(actual, expected)
         tree = ElementTree.parse(root / 'sitemap.xml')
         self.assertEqual({el.text for el in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}, urls)
-        homepage = PageLinks((root / 'index.html').read_text(encoding='utf-8'))
+        homepage_text = (root / 'index.html').read_text(encoding='utf-8')
+        version = hashlib.sha256((root / 'app.js').read_bytes() + (root / 'tools.json').read_bytes()).hexdigest()[:16]
+        self.assertIn(f'src="app.js?v={version}"', homepage_text)
+        homepage = PageLinks(homepage_text)
         self.assertEqual(homepage.canonicals, [BASE_URL + '/'])
         self.assertTrue({f'tools/{slug}/' for slug in expected_ids}.issubset(homepage.links))
         self.assertTrue({f'guides/{guide["id"]}/' for guide in guides}.issubset(homepage.links))

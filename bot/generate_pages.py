@@ -1,6 +1,7 @@
 
 """Generate SEO-friendly pages for approved ToolPickIndex listings."""
 
+import hashlib
 import html
 import json
 import re
@@ -273,6 +274,14 @@ def main():
         f'<span>{escape(g["description"])}</span></a>' for g in active_guides
     )
     original = update_section(original, "<!-- AI_TOOLRANK_GUIDES_START -->", "<!-- AI_TOOLRANK_GUIDES_END -->", guide_links)
+    # Keep the script and catalog in sync even if a visitor has cached an older release.
+    asset_version = hashlib.sha256(
+        (ROOT / "docs" / "app.js").read_bytes() + (ROOT / "docs" / "tools.json").read_bytes()
+    ).hexdigest()[:16]
+    original, script_count = re.subn(r'src="app\.js(?:\?v=[0-9a-f]+)?"',
+        f'src="app.js?v={asset_version}"', original)
+    if script_count != 1:
+        raise ValueError("Expected exactly one directory script")
     homepage.write_text(original, encoding="utf-8")
 
 

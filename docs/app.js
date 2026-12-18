@@ -799,7 +799,10 @@ function renderComparison() {
   )
 );
 
-fetch('tools.json')
+// The generated homepage embeds a content-derived version of this script and catalog.
+const assetVersion = document.currentScript?.src?.split('?v=')[1];
+const catalogUrl = assetVersion ? 'tools.json?v=' + encodeURIComponent(assetVersion) : 'tools.json';
+fetch(catalogUrl, { cache: 'no-cache' })
   .then(r => {
     if (!r.ok) throw Error('Failed to load tool database');
     return r.json();
