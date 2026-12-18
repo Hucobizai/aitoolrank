@@ -687,14 +687,14 @@ const eligible = (budget === 'free'
         'p',
         'muted',
         'Recorded pricing (verify current free entry point): ' +
-        (t.pricing || 'Verify vendor pricing') +
+        (t.pricing || 'Verify vendor pricing').replace(/[.!?]+$/, '') +
         '. Limits, model fees, and hardware costs may apply.'
       ));
     } else {
       box.append(el(
         'p',
         'muted',
-        'Recorded pricing: ' + (t.pricing || 'Verify vendor pricing') + '. Verify current prices with the provider.'
+        'Recorded pricing: ' + (t.pricing || 'Verify vendor pricing').replace(/[.!?]+$/, '') + '. Verify current prices with the provider.'
       ));
     }
 

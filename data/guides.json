@@ -76,5 +76,553 @@
       "Verify calculations, citations and important facts before relying on outputs."
     ],
     "trial": "Ask assistants to produce the same useful deliverable from public or sample data. Score completeness, factual accuracy and revision time. Keep the result as your personal benchmark, not a universal ranking."
+  },
+  {
+    "id": "zapier-vs-make",
+    "category": "AI Agents",
+    "title": "Zapier vs Make: which automation workflow fits?",
+    "description": "Compare Zapier and Make for connecting business apps, branching workflows, free access and ongoing automation costs.",
+    "intro": "Both automation platforms move information between business services. The deciding factor is the actual workflow: a short connection between two apps may need little setup, while branching, transformations and exceptions demand more control. Neither platform wins on cost without knowing your execution volume.",
+    "tool_ids": [
+      "zapier",
+      "make"
+    ],
+    "fits": {
+      "zapier": "Start here when a trigger and a follow-up action are the core of a process and the necessary apps are supported. Check whether extra steps or premium apps require a paid plan.",
+      "make": "Consider its visual canvas when records need filtering, branching or several transformations. Map each scenario step before estimating credits."
+    },
+    "sections": [
+      {
+        "heading": "Compare a real workflow, not the plan name",
+        "body": "For example, a contact form can start an automation that validates a field, creates a lead and prepares a follow-up email. Build both versions with test data. Count the provider-defined billable units on a successful run and on an empty or failed run; a single event can generate different usage across services."
+      },
+      {
+        "heading": "When the workflow grows",
+        "body": "Ask who will maintain the automation when a spreadsheet column changes or an API times out. Look at execution logs, retries, duplicate protection, permission settings and the effort to edit a branch. Use read-only permissions where possible and require a person to approve outbound messages."
+      },
+      {
+        "heading": "Estimate the monthly expense",
+        "body": "Take the expected events per month, multiply by the measured billable units per event, then allow for retries and testing. Compare the result with each current plan allowance and separately price any AI models or connected apps. A free trial is not proof the production workflow will be free."
+      }
+    ],
+    "checks": [
+      "Verify the specific app trigger and action you need in both integration directories.",
+      "Check which workflow steps count toward tasks or credits, including retries.",
+      "Measure maintenance time and inspect how failures appear in logs."
+    ],
+    "trial": "Create five dummy leads, including one missing a required value and one duplicate. Route valid leads to a test spreadsheet and reject the others. Require human approval before an email is sent. Record setup time, correct outcomes and usage units.",
+    "decision": "Choose by required integrations, complexity and observed cost per successful event, not by the largest advertised integration count.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "n8n-vs-make",
+    "category": "AI Agents",
+    "title": "n8n vs Make: self-hosting or managed automation?",
+    "description": "Compare n8n and Make for visual automations, AI workflows, hosting effort and cost control.",
+    "intro": "The choice between self-managed and hosted automation is also an infrastructure decision. Make provides a hosted visual workspace. n8n supports cloud and self-hosted workflows. A self-hosted option can offer more deployment control, but maintaining a server is part of the product's real cost.",
+    "tool_ids": [
+      "n8n",
+      "make"
+    ],
+    "fits": {
+      "n8n": "Evaluate when you need a self-hosting option or want control over where workflow execution occurs. Check the applicable license, infrastructure requirements and provider charges.",
+      "make": "Evaluate when you want a hosted visual workspace without maintaining an automation server. Check credit consumption for your scenario."
+    },
+    "sections": [
+      {
+        "heading": "Who owns the operational work?",
+        "body": "For a self-hosted system, assign someone to update the service, maintain backups, rotate credentials, monitor failures and restore it. For a hosted platform, review access control, data handling, integration availability and service limits. Neither arrangement removes the need for workflow security."
+      },
+      {
+        "heading": "Build a fair total-cost comparison",
+        "body": "List subscription fees or server costs, external API and model costs, backup storage and the hours a maintainer spends each month. Calculate cost using the same volume of completed workflows. Check the current license before providing a hosted automation service to others."
+      },
+      {
+        "heading": "Make failure recovery part of the prototype",
+        "body": "Give each workflow an event identifier and record successful processing before retrying. Simulate an unavailable destination rather than connecting a production account. Decide how a person will inspect and replay a failed event without creating duplicates."
+      }
+    ],
+    "checks": [
+      "Determine whether your data and uptime needs justify self-hosting.",
+      "Make sure the chosen license permits your planned use.",
+      "Test credentials, alerts, backups and duplicate protection in a safe environment."
+    ],
+    "trial": "Use dummy spreadsheet records to trigger a validation and a second-app update. Simulate one timeout, inspect the failure, and recover without duplicating the record. Record setup effort and recurring cost assumptions.",
+    "decision": "If you cannot maintain a server, prioritize managed deployment; if deployment control matters, calculate the operational work before choosing self-hosting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "visual-ai-agent-builders",
+    "category": "AI Agents",
+    "title": "Visual AI agent builders: Dify, Flowise, Langflow and Botpress",
+    "description": "Compare visual tools for building AI workflows, knowledge assistants and customer support agents.",
+    "intro": "A visual agent builder can make an AI workflow easier to inspect, but the interface alone cannot guarantee reliable answers. Decide first whether you are building a customer conversation, an internal document assistant, or a reusable language-model pipeline.",
+    "tool_ids": [
+      "dify",
+      "flowise",
+      "langflow",
+      "botpress"
+    ],
+    "fits": {
+      "dify": "Consider for prototyping an AI application with workflow or knowledge-driven capabilities; evaluate the deployment and model setup.",
+      "flowise": "Consider for assembling model-powered workflows with a visual builder; inspect components, deployment options and provider requirements.",
+      "langflow": "Consider for wiring model, retrieval and processing components into a testable flow; evaluate the API and hosting setup.",
+      "botpress": "Consider for customer-facing conversation flows and controlled knowledge sources; check conversation and AI usage allowance."
+    },
+    "sections": [
+      {
+        "heading": "Start with one question and one source",
+        "body": "Give an assistant a short, public FAQ. Configure retrieval, then require answers to depend on that source. Ask a known question, a paraphrased question and one outside the scope. It should decline or escalate an unsupported question rather than confidently invent an answer."
+      },
+      {
+        "heading": "Separate the workflow from the underlying model",
+        "body": "A visual flow can include a model, retrieval, external requests and decision rules. Determine where each component runs, which credentials it uses and whether the model vendor bills you separately. Compare the total cost of complete responses rather than just workflow executions."
+      },
+      {
+        "heading": "Define safe boundaries before deployment",
+        "body": "Restrict external tools to the permissions the task needs, isolate documents from untrusted instructions, and route sensitive actions through a human review. Keep a fallback path for an unavailable model or source. Evaluate logs without exposing confidential content."
+      }
+    ],
+    "checks": [
+      "Check model-provider compatibility and deployment options.",
+      "Test missing information, misleading input and handoff behavior.",
+      "Inspect conversation, model and hosting limits before publishing."
+    ],
+    "trial": "Create a small FAQ assistant in two candidates using five approved answers and five questions without answers. Count correct answers, clear refusals, response time and total model usage.",
+    "decision": "Select a conversation platform for support or a component-oriented visual pipeline for greater orchestration flexibility, according to the project.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "local-ai-agent-stack",
+    "category": "AI Agents",
+    "title": "Local AI models and agent workflows: Ollama, LangGraph and CrewAI",
+    "description": "Understand local model hosting versus code-first agent orchestration and evaluate the hardware, privacy and setup trade-offs.",
+    "intro": "These tools can complement rather than replace one another. Ollama can run supported models locally, while LangGraph and CrewAI are designed for orchestrating model-powered work. Start with a local model and a narrow task; only add agent coordination once the basic model behavior is adequate.",
+    "tool_ids": [
+      "ollama",
+      "langgraph",
+      "crewai"
+    ],
+    "fits": {
+      "ollama": "Use as a candidate model runtime if a supported model fits your hardware; check local versus cloud configuration.",
+      "langgraph": "Use when an application has explicit steps, state and failure paths that need to be represented in code.",
+      "crewai": "Evaluate when a workflow benefits from multiple assigned roles or agent collaboration; measure whether added calls improve results."
+    },
+    "sections": [
+      {
+        "heading": "Decide what actually stays local",
+        "body": "Running a model locally does not mean every connected component is local. List where prompts, documents, embeddings, logs and external tool requests go. Confirm each configuration before entering private material."
+      },
+      {
+        "heading": "Measure the hardware before adding agents",
+        "body": "Run a small supported model on a representative input and record latency, memory use and output quality. More agent steps increase the number of model calls. Compare a single model call with a simple multi-step process to see whether extra coordination earns its cost."
+      },
+      {
+        "heading": "Limit autonomy",
+        "body": "Use a read-only prototype that returns a draft. Explicitly represent source retrieval failures, model errors and an approval step. Avoid giving an experimental agent unrestricted file, payment or messaging access."
+      }
+    ],
+    "checks": [
+      "Check supported models, memory needs and actual data routes.",
+      "Compare a simple single-model baseline with an agent workflow.",
+      "Review dependencies, licenses and outside service fees."
+    ],
+    "trial": "Choose a short public document and ask a model to produce a structured summary. Compare that output with a two-step workflow that retrieves the document and verifies required fields; record accuracy, latency and memory use.",
+    "decision": "Choose a model runtime and an orchestration layer separately. Add complexity only after a repeatable baseline shows that it helps.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "cursor-vs-github-copilot",
+    "category": "Vibe Coding",
+    "title": "Cursor vs GitHub Copilot: AI coding in your editor",
+    "description": "Compare AI-assisted editors, coding workflows, setup, model usage and review effort in Cursor and GitHub Copilot.",
+    "intro": "If you already develop inside an editor, changing environments may cost more time than a coding assistant saves. Cursor provides an AI-focused editor; GitHub Copilot integrates with supported developer tools and GitHub workflows. The fairest comparison uses an existing repository and the same change request.",
+    "tool_ids": [
+      "cursor",
+      "github-copilot"
+    ],
+    "fits": {
+      "cursor": "Consider if switching to an AI-focused editor suits your development process; test extensions, agent actions and quota.",
+      "github-copilot": "Consider if your supported editor or GitHub workflow is already central to your team's work; review plan eligibility and usage."
+    },
+    "sections": [
+      {
+        "heading": "Compare developer workflow rather than autocomplete demos",
+        "body": "Choose a small issue that requires understanding two files, making a scoped change and updating one test. Ask each assistant to explain its plan before editing. Measure time spent reviewing incorrect or unnecessary modifications, not just generation speed."
+      },
+      {
+        "heading": "Preserve the development environment",
+        "body": "Check extensions, linting, formatting, debugging and shortcuts used in a normal day. Verify the workflow works in a disposable clone. Inspect whether model access, remote execution or particular features depend on your chosen plan."
+      },
+      {
+        "heading": "Review code and permissions",
+        "body": "Never paste secret keys into prompts. Review proposed commands, dependency changes and diffs before committing. Run relevant tests and confirm the assistant has not altered authorization or error behavior outside the task."
+      }
+    ],
+    "checks": [
+      "Confirm editor compatibility and team requirements.",
+      "Compare plan limits with representative coding sessions.",
+      "Review the patch, tests and unwanted file changes in both trials."
+    ],
+    "trial": "Use identical copies of a small repository to implement a validation error. Add a failing test first, ask each assistant to fix it, and compare the tests, diff size, correction time and relevant usage limits.",
+    "decision": "Prefer the assistant that fits your existing workflow and produces the most maintainable change in your own test.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "claude-code-vs-codex",
+    "category": "Vibe Coding",
+    "title": "Claude Code vs Codex: repository coding agents",
+    "description": "Compare Claude Code and Codex for scoped repository tasks, code review, testing and plan requirements.",
+    "intro": "Repository-aware coding agents are useful when a request involves more than a single snippet. Claude Code and Codex can assist with implementation and review, but the output still needs a human owner. Compare them using the same environment, issue and acceptance tests rather than claiming a universal model winner.",
+    "tool_ids": [
+      "claude-code",
+      "codex"
+    ],
+    "fits": {
+      "claude-code": "Evaluate for repository-aware development through supported interfaces. Check eligible subscription or API billing and available command controls.",
+      "codex": "Evaluate for delegated code changes and supported coding environments. Check access under your ChatGPT plan, repository permissions and usage allowance."
+    },
+    "sections": [
+      {
+        "heading": "Give the agents the same acceptance criteria",
+        "body": "Write down what the change must do, what must not change and how success will be tested. Use a separate branch or disposable copy, with no production credentials. An agent may choose a different path to solve the same issue; judge the resulting code and verified behavior."
+      },
+      {
+        "heading": "Compare the full review loop",
+        "body": "Track the time to specify the task, wait for changes, inspect the diff, obtain a green test run and correct any issues. Ask each agent to report what it could not verify. Reject claims of a successful test if no output or test evidence is available."
+      },
+      {
+        "heading": "Plan access and cost",
+        "body": "Check how the relevant plan measures usage and whether access to the agent is limited or trial-only. Estimate typical tasks per week and check quota before treating it as a full-time delegate. Avoid unconstrained API spending."
+      }
+    ],
+    "checks": [
+      "Check repository and execution permissions.",
+      "Run the same tests on both patches.",
+      "Review current access, quotas and separate API costs."
+    ],
+    "trial": "Give each agent the same small bug report including a reproduction and test command. Compare the resulting patches after running those tests, then record time to review, remaining issues and plan usage.",
+    "decision": "Judge each agent by the verified patch and review burden for your own codebase—not by an untested performance ranking.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "bolt-vs-lovable-vs-v0",
+    "category": "Vibe Coding",
+    "title": "Bolt vs Lovable vs v0: AI app builders",
+    "description": "Choose a prompt-driven web app builder by comparing design iteration, code ownership, deployment and free usage.",
+    "intro": "Prompt-driven builders can accelerate a prototype, but a visually convincing screen is not yet a production application. Bolt, Lovable and v0 are candidates for web application work. Decide whether you need a clickable interface, a working data flow or a maintainable deployed service.",
+    "tool_ids": [
+      "bolt",
+      "lovable",
+      "v0"
+    ],
+    "fits": {
+      "bolt": "Consider for prompt-based application creation and editing. Check tokens, supported project workflows and hosting requirements.",
+      "lovable": "Consider for an initial prompt-driven web app and rapid iteration. Check credit usage, cloud or application costs and code export.",
+      "v0": "Consider for generating and refining interfaces and web app prototypes. Review GitHub integration, deployment options and hosting charges."
+    },
+    "sections": [
+      {
+        "heading": "Begin with a small, comparable app",
+        "body": "Build a task dashboard with three sample tasks, a form to add one and a filter for completed items. Require a mobile layout, a useful empty state and an error state. An app that only displays a static screenshot does not pass the test."
+      },
+      {
+        "heading": "Inspect ownership and portability",
+        "body": "Check whether the source can be inspected, exported and maintained using your tools. Find which services the generated app depends on. Verify that a second developer could run it using documented steps and no hidden credentials."
+      },
+      {
+        "heading": "Separate build cost from operating cost",
+        "body": "Track credits needed for the initial build and revisions. Estimate hosting, database, authentication, storage and model usage independently. Before using real accounts, test authorization, secret handling, accessibility and input validation."
+      }
+    ],
+    "checks": [
+      "Inspect generated source and dependency setup.",
+      "Check whether deployment has separate usage fees.",
+      "Test mobile layout and data handling with sample data."
+    ],
+    "trial": "Give all three builders the same task-dashboard brief, sample data and time budget. Record whether the core interactions work, whether source code is accessible, how many revisions are needed and any estimated ongoing costs.",
+    "decision": "Pick the builder that delivers a maintainable functional prototype with the least unresolved deployment work.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "ai-video-generators-short-films",
+    "category": "AI Video",
+    "title": "AI video generators for short films and storytelling",
+    "description": "Compare Runway, Pika, Kling, Luma, Firefly and ComfyUI for narrative footage, continuity, control and cost per usable shot.",
+    "intro": "For storytelling, the output must fit a scene rather than simply look impressive. A five-second shot with the wrong costume or camera movement can derail continuity. Use a small storyboard and evaluate generated footage alongside an editing workflow. The tools listed serve different levels of creative control.",
+    "tool_ids": [
+      "runway",
+      "pika",
+      "kling",
+      "luma",
+      "firefly",
+      "comfyui"
+    ],
+    "fits": {
+      "runway": "Evaluate generated and edited shots using a specific visual brief and available credit allowance.",
+      "pika": "Evaluate creative generation or edits for short shots; confirm export and rights for the intended use.",
+      "kling": "Evaluate text- or image-based shots; access and pricing need to be checked directly.",
+      "luma": "Evaluate image- and video-based creative generation and revisions; inspect limits and rights.",
+      "firefly": "Evaluate generative creative assets and video model options; check credits and usage terms.",
+      "comfyui": "Evaluate if you want to assemble reproducible node-based workflows using compatible models and hardware."
+    },
+    "sections": [
+      {
+        "heading": "Test a sequence instead of isolated clips",
+        "body": "Write three beats: a character enters a room, notices an object and reacts. Provide original or licensed reference material with the same setting, wardrobe and lighting. Compare the sequence for continuity, hand and eye motion, camera direction and usable frame length."
+      },
+      {
+        "heading": "Compute the cost of a usable shot",
+        "body": "Track all attempts, including rejected generations, and time spent preparing references and editing clips. Divide total generation cost by accepted footage seconds. A cheap generation can be expensive if it takes many retries to get a usable result."
+      },
+      {
+        "heading": "Plan post-production and permissions",
+        "body": "Allow time for dialogue, sound design, color matching, captioning and export. Verify the provider's license for publication and the rights to reference images, voices and likenesses. Use fictional characters or authorized material."
+      }
+    ],
+    "checks": [
+      "Compare continuity, clip length, watermark and export restrictions.",
+      "Record accepted versus rejected attempts and editing time.",
+      "Confirm licensing and consent for all reference material."
+    ],
+    "trial": "Create the same three-beat storyboard in two candidates using an original fictional character. Keep the same aspect ratio, instructions and evaluation criteria. Record accepted seconds, revision time and expected rights or export restrictions.",
+    "decision": "Choose the workflow that yields the highest proportion of usable, continuous shots under your actual production budget—not the flashiest isolated clip.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "opusclip-vs-descript-vs-capcut",
+    "category": "AI Video",
+    "title": "OpusClip vs Descript vs CapCut for YouTube Shorts",
+    "description": "Compare automated highlight clipping, transcript editing, captioning and vertical video production for existing recordings.",
+    "intro": "When long footage already exists, the task is editing rather than video generation. OpusClip emphasizes short clip extraction, Descript supports transcript-driven editing, and CapCut offers a conventional editing workflow with AI features. Choose according to how much editorial control the source requires.",
+    "tool_ids": [
+      "opusclip",
+      "descript",
+      "capcut",
+      "canva"
+    ],
+    "fits": {
+      "opusclip": "Consider for finding potential highlight clips and converting longer recordings into shorter formats. Review every selection and caption.",
+      "descript": "Consider for editing a spoken recording through its transcript before creating a short clip.",
+      "capcut": "Consider for hands-on timeline editing, captioning and adjustments to the chosen clip.",
+      "canva": "Consider for assembling branded short videos from existing assets or adding consistent visual layouts."
+    },
+    "sections": [
+      {
+        "heading": "Find the clip's story before editing",
+        "body": "A useful short needs a complete idea: an opening question, a meaningful answer and a satisfying ending. A highlighted sentence may sound misleading without surrounding context. Play the original section and choose a cut that preserves its meaning."
+      },
+      {
+        "heading": "Check vertical framing and captions",
+        "body": "Export a test in the target aspect ratio. On a phone, check that faces and important objects remain in frame, captions are readable, and platform controls will not cover important text. Correct speaker names, terms and numbers by listening to the source."
+      },
+      {
+        "heading": "Measure time to publish-ready content",
+        "body": "Track time to find a clip, adjust its cuts, fix transcription, add branding and export. Include watermark or resolution restrictions and processing limits. Do not treat an automated virality estimate as a prediction of actual views."
+      }
+    ],
+    "checks": [
+      "Check whether your existing video format can be imported.",
+      "Review context, captions, framing and export restrictions.",
+      "Measure finished clips per hour with the same quality standard."
+    ],
+    "trial": "Use a ten-minute original interview and produce two complete vertical clips of 30–60 seconds. Compare editing time, corrections, export quality and budget; watch both clips on a phone before publishing.",
+    "decision": "Use automatic clipping to find candidates, transcript editing to refine spoken content, and timeline editing when the exact cut or framing matters most.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "heygen-vs-synthesia",
+    "category": "AI Video",
+    "title": "HeyGen vs Synthesia: AI avatar videos for training",
+    "description": "Compare AI presenter tools for instructional videos, script editing, language needs, avatar permissions and export constraints.",
+    "intro": "An AI presenter can simplify updates to training material, but believable presentation and factual accuracy are separate issues. HeyGen and Synthesia offer avatar-based video workflows. For training, evaluate speaking pace, slides, terminology and ease of revising a lesson.",
+    "tool_ids": [
+      "heygen",
+      "synthesia"
+    ],
+    "fits": {
+      "heygen": "Consider avatar-led explainers and multilingual production; inspect video and avatar plan limits and consent requirements.",
+      "synthesia": "Consider structured training and presentation videos; inspect supported templates, export options and video allowance."
+    },
+    "sections": [
+      {
+        "heading": "Compare a realistic teaching brief",
+        "body": "Create an original one-minute introduction with two key terms and an on-screen three-step checklist. Evaluate whether the voice pronounces terms clearly, whether pauses match the visuals and whether learners can read the checklist on mobile devices."
+      },
+      {
+        "heading": "Plan updates instead of one-off exports",
+        "body": "A lesson may need a policy or process correction. Change one sentence and one slide in each candidate and record how much work is required to revise and export. Check whether longer lessons consume plan allowances differently."
+      },
+      {
+        "heading": "Use avatars and screen content responsibly",
+        "body": "Do not imitate a real employee or instructor without permission. Check the provider's asset and voice terms and the intended distribution rights. Have a subject-matter reviewer check the entire script before a training video goes live."
+      }
+    ],
+    "checks": [
+      "Compare presenter options, pronunciation and script-editing workflow.",
+      "Review export, duration and plan limits.",
+      "Verify appropriate permissions, content accuracy and accessibility."
+    ],
+    "trial": "Produce the same one-minute training introduction, then revise one step after a mock policy change. Compare pronunciation, caption accuracy, revision time and cost of the finished video.",
+    "decision": "Choose the presenter workflow that makes repeated accurate lesson updates easiest while meeting access and license requirements.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "elevenlabs-vs-murf-vs-speechify",
+    "category": "AI Audio",
+    "title": "ElevenLabs vs Murf vs Speechify Studio: AI voiceovers",
+    "description": "Compare synthetic narration tools for pronunciation, voice editing, free evaluation access, export and usage rights.",
+    "intro": "A good narration workflow should sound clear across an entire script, not only a few demo phrases. ElevenLabs, Murf and Speechify Studio allow voice generation, with different evaluation limits and commercial permissions. Check downloadable output and rights before choosing a paid plan.",
+    "tool_ids": [
+      "elevenlabs",
+      "murf",
+      "speechify-studio"
+    ],
+    "fits": {
+      "elevenlabs": "Consider for generated speech and related audio workflows. Verify credits and commercial rights under the chosen plan.",
+      "murf": "Consider for script-based voiceover production and evaluation across voices. The reviewed trial does not support audio downloads.",
+      "speechify-studio": "Consider for narration and dubbing using Studio tools. The reviewed free access does not provide commercial usage rights."
+    },
+    "sections": [
+      {
+        "heading": "Test the actual script's hard words",
+        "body": "Write one minute of original narration with names, abbreviations, numbers, a question and a change in tone. Keep the wording constant. Listen using headphones and a phone speaker; mark pronunciation, pacing and tone corrections, not just the overall voice preference."
+      },
+      {
+        "heading": "Compare finished minutes, not raw generation credits",
+        "body": "Log all attempts, including pronunciation revisions and regenerated sentences. Divide the expense by accepted, edited audio minutes and include any necessary download entitlement. Confirm whether usage resets and whether additional languages or dubbing consume a different allowance."
+      },
+      {
+        "heading": "Review identity and commercial rights",
+        "body": "Use a licensed synthetic voice or a voice you have permission to reproduce. Evaluate how the provider handles voice cloning and distribution rights. A free sample is not automatically licensed for commercial publication."
+      }
+    ],
+    "checks": [
+      "Verify download access, plan rights and allowed use.",
+      "Listen for consistent pronunciation and pacing across the script.",
+      "Track regeneration effort and accepted audio duration."
+    ],
+    "trial": "Prepare a 120-word original script and preview the same text in each tool you can access at no cost. Make one pronunciation correction. Record listening quality, revision ease, export eligibility and rights for the intended project.",
+    "decision": "Choose by intelligibility, correction effort, export access and the rights you actually need.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "adobe-podcast-vs-descript",
+    "category": "AI Audio",
+    "title": "Adobe Podcast vs Descript: clean up spoken recordings",
+    "description": "Compare speech enhancement, recording correction and transcript-driven editing using real podcast or voiceover recordings.",
+    "intro": "A noisy recording may need targeted enhancement or a more complete editing workflow. Adobe Podcast offers speech-enhancement and recording tools; Descript combines media editing with transcript-driven workflows. Start by deciding whether you need cleaner audio, content editing, or both.",
+    "tool_ids": [
+      "adobe-podcast",
+      "descript"
+    ],
+    "fits": {
+      "adobe-podcast": "Consider for a quick test of speech enhancement and microphone-related workflows; check file limits and supported formats.",
+      "descript": "Consider when the recording also requires transcript correction, removing mistakes, restructuring or creating video clips."
+    },
+    "sections": [
+      {
+        "heading": "Keep the original while testing enhancement",
+        "body": "Save an unchanged copy of the recording. Compare a quiet section, a noisy section and a section with two speakers. Listen for damaged consonants, unnatural timbre or missing words after processing; greater noise removal is not always a better result."
+      },
+      {
+        "heading": "Decide how much content needs editing",
+        "body": "For a simple interview with only background noise, an enhancement-first process may be enough. For a recording that needs reordered content or corrected mistakes, a transcript-based editing process can help. Verify that edits preserve the complete meaning."
+      },
+      {
+        "heading": "Estimate the end-to-end work",
+        "body": "Include upload time, enhancement or transcription usage, correcting misrecognized words, exporting and listening to the final recording. Check whether the no-cost plan supports the file length and format you need."
+      }
+    ],
+    "checks": [
+      "Check file types, processing and export limits.",
+      "Listen before and after processing at comparable volume.",
+      "Review transcript edits and protect confidential recordings."
+    ],
+    "trial": "Use a two-minute original recording with background fan noise and one intentional repeated phrase. Compare enhancement quality, time to remove the repetition and final intelligibility. Keep the unmodified recording as a control.",
+    "decision": "Use enhancement for sound cleanup; choose a full editor when you also need to change the recording's structure.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "elicit-vs-consensus-vs-scispace",
+    "category": "AI Research",
+    "title": "Elicit vs Consensus vs SciSpace for academic research",
+    "description": "Compare tools for finding scientific papers, reading methods, extracting evidence and checking original citations.",
+    "intro": "Academic research requires access to reliable studies and careful interpretation, not just a fluent answer. Elicit, Consensus and SciSpace support different parts of literature exploration. Use them to identify and organize evidence, then verify claims against original papers.",
+    "tool_ids": [
+      "elicit",
+      "consensus",
+      "scispace"
+    ],
+    "fits": {
+      "elicit": "Consider for literature discovery and structured evidence workflows. Review screening and extraction limits.",
+      "consensus": "Consider for starting with an evidence question and exploring related scientific publications. Check the underlying studies.",
+      "scispace": "Consider for exploring literature and asking questions about technical paper PDFs. Verify access and interpretation against the text."
+    },
+    "sections": [
+      {
+        "heading": "Define a testable research question",
+        "body": "Write down the population or context, outcome and inclusion criteria before searching. For example, ask about a particular educational technique among adult learners and specify what counts as an outcome. Do not let a generated summary silently change the research question."
+      },
+      {
+        "heading": "Check the evidence behind each answer",
+        "body": "Open the papers and verify the title, authors, date, methods, sample and actual findings. Separate study types and look for contradictory findings. A paper's relevance to a key term does not establish that it supports a claim."
+      },
+      {
+        "heading": "Document exclusions and cost",
+        "body": "Record search terms, inclusion and exclusion decisions, missing full text and any extraction corrections. Check plan limits before depending on reports or repeated analysis. A researcher should retain a reproducible evidence record rather than only AI-generated prose."
+      }
+    ],
+    "checks": [
+      "Confirm source identity and full-text availability.",
+      "Compare retrieval completeness and extraction accuracy against known papers.",
+      "Avoid uploading restricted materials without appropriate permission."
+    ],
+    "trial": "Use a narrow non-sensitive research question with three known public papers. Check whether each tool finds them, cites evidence faithfully and handles conflicting results. Record omissions and incorrect interpretations.",
+    "decision": "Choose the tool that supports the stage of research you need—discovery, structured evidence or close reading—and retain independent verification.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "chatgpt-vs-claude-vs-gemini",
+    "category": "AI Assistants",
+    "title": "ChatGPT vs Claude vs Gemini for everyday work",
+    "description": "Compare general AI assistants for drafting, document analysis, research and practical daily productivity based on your tasks.",
+    "intro": "General AI assistants are most useful when matched to a repeatable task. ChatGPT, Claude and Gemini all cover writing and analysis; Microsoft Copilot or Notion AI may fit workflows centered on particular applications or knowledge workspaces. Different features, quotas and integrations depend on the account and plan.",
+    "tool_ids": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "microsoft-copilot",
+      "notion-ai"
+    ],
+    "fits": {
+      "chatgpt": "Evaluate conversational drafting and analysis across your representative tasks; check tool availability and plan limits.",
+      "claude": "Evaluate writing, document analysis and structured reasoning workflows; check usage and supported features.",
+      "gemini": "Evaluate drafting and analysis tasks alongside your existing Google app workflows; confirm the applicable account entitlements.",
+      "microsoft-copilot": "Evaluate if your daily work uses Microsoft services; distinguish general Copilot access from eligible Microsoft 365 integrations.",
+      "notion-ai": "Evaluate if your work already lives in a Notion workspace; verify permissions, AI entitlement and trial terms."
+    },
+    "sections": [
+      {
+        "heading": "Run three ordinary tasks instead of a model benchmark",
+        "body": "Ask each candidate to rewrite an original client email, summarize a public document, and organize a sample project plan. Use the same brief, formatting requirements and input. Mark factual accuracy, completeness, tone and time spent correcting the result."
+      },
+      {
+        "heading": "Compare workflow and data boundaries",
+        "body": "Determine whether the assistant works where your files and notes already live, and whether a required integration is available on your actual account. Use non-sensitive examples first. Review workspace permissions and retention settings before uploading private documents."
+      },
+      {
+        "heading": "Decide whether paid access is justified",
+        "body": "Track which free limitations interrupt real work over a week. Estimate the hours actually saved and compare that with the cost of an eligible plan. Avoid buying several overlapping assistants until you know what distinct job each would do."
+      }
+    ],
+    "checks": [
+      "Use identical non-sensitive inputs and judge against written requirements.",
+      "Verify calculations, citations and important names or dates.",
+      "Check integration, usage and file-upload capabilities on the intended account."
+    ],
+    "trial": "Create a three-task weekly benchmark with a public document, original email and a sample task list. Compare the number of corrections and completion time using the same criteria. Repeat later when plans or features change.",
+    "decision": "Select the assistant whose available tools and output best fit your repeatable work; use an additional tool only when it solves a distinct problem.",
+    "reviewed": "2026-12-18"
   }
 ]

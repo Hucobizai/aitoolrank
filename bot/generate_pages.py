@@ -25,15 +25,79 @@ def escape(value):
 
 def load_guides():
     guides = json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8"))
+    catalog = json.loads(SOURCE.read_text(encoding="utf-8"))
+    known = {tool["id"] for tool in catalog}
+    categories = {tool["category"] for tool in catalog}
     ids = set()
-    categories = set()
+    broad_categories = set()
     for guide in guides:
         slug = guide["id"]
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in ids or guide["category"] in categories:
-            raise ValueError("Duplicate or unsafe guide ID/category")
+        category = guide["category"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in ids:
+            raise ValueError("Duplicate or unsafe guide ID")
+        if category not in categories:
+            raise ValueError(f"Unknown guide category: {category}")
         ids.add(slug)
-        categories.add(guide["category"])
+        for field in ("title", "description", "intro", "trial"):
+            if not isinstance(guide.get(field), str) or not guide[field].strip():
+                raise ValueError(f"Missing {field}: {slug}")
+        if not isinstance(guide.get("checks"), list) or not guide["checks"] or any(
+            not isinstance(check, str) or not check.strip() for check in guide["checks"]
+        ):
+            raise ValueError(f"Missing checks: {slug}")
+        if "tool_ids" not in guide:
+            if category in broad_categories:
+                raise ValueError(f"Duplicate category overview: {category}")
+            broad_categories.add(category)
+            continue
+        chosen = guide["tool_ids"]
+        if (not isinstance(chosen, list) or len(chosen) < 2
+                or any(not isinstance(tool_id, str) or tool_id not in known for tool_id in chosen)
+                or len(set(chosen)) != len(chosen)):
+            raise ValueError(f"Invalid focused guide tools: {slug}")
+        fits = guide.get("fits", {})
+        if set(fits) != set(chosen) or any(not isinstance(fit, str) or not fit.strip() for fit in fits.values()):
+            raise ValueError(f"Missing tool-specific guidance: {slug}")
+        sections = guide.get("sections", [])
+        if len(sections) < 2 or any(
+            not isinstance(section.get(key), str) or not section[key].strip()
+            for section in sections for key in ("heading", "body")
+        ):
+            raise ValueError(f"Missing editorial sections: {slug}")
+        for field in ("decision", "reviewed"):
+            if not isinstance(guide.get(field), str) or not guide[field].strip():
+                raise ValueError(f"Missing {field}: {slug}")
     return guides
+
+
+def guide_tools(guide, tools):
+    """An explicitly scoped guide is published only when all referenced tools are approved."""
+    rows = {tool["id"]: tool for tool in tools if tool["status"] == "approved"}
+    if "tool_ids" in guide:
+        return [rows[tool_id] for tool_id in guide["tool_ids"]] if all(
+            tool_id in rows for tool_id in guide["tool_ids"]
+        ) else []
+    return sorted((tool for tool in rows.values() if tool["category"] == guide["category"]),
+                  key=lambda tool: tool["name"].casefold())
+
+
+def related_guides(guide, guides, tools):
+    ids = {tool["id"] for tool in guide_tools(guide, tools)}
+    return [g for g in guides if g["id"] != guide["id"] and
+            (g["category"] == guide["category"] or ids.intersection(
+                tool["id"] for tool in guide_tools(g, tools))) ]
+
+
+def sentence(value):
+    text = str(value or "").strip()
+    return text if not text or text.endswith((".", "!", "?")) else text + "."
+
+
+def guide_links(guides, prefix):
+    return "".join(
+        f'<a class="guide-link" href="{prefix}{quote(g["id"])}/"><strong>{escape(g["title"])}</strong>'
+        f'<span>{escape(g["description"])}</span></a>' for g in guides
+    )
 
 
 def update_section(text, start, end, content):
@@ -70,7 +134,7 @@ def generate_page(tool, approved, guides):
     guidance = ""
     if tool.get("use_case") and tool.get("evaluation_tip"):
         guidance = (
-            f'<h2>When to consider {escape(name)}</h2><p>{escape(tool["use_case"])}.</p>'
+            f'<h2>When to consider {escape(name)}</h2><p>{escape(sentence(tool["use_case"]))}</p>'
             f'<h2>How to evaluate it</h2><p>{escape(tool["evaluation_tip"])}</p>'
         )
     evidence = ""
@@ -86,9 +150,12 @@ def generate_page(tool, approved, guides):
         related_html = '<h2>Other tools to compare</h2><ul class="related-list">' + "".join(
             f'<li><a href="../{quote(t["id"])}/">{escape(t["name"])}</a> — {escape(t["summary"])}</li>' for t in related
         ) + "</ul>"
-    guide = next((g for g in guides if g["category"] == category), None)
-    if guide:
-        related_html += f'<p><a href="../../guides/{quote(guide["id"])}/">Explore the {escape(guide["title"])} guide →</a></p>'
+    matches = [g for g in guides if any(t["id"] == slug for t in guide_tools(g, approved))]
+    if matches:
+        related_html += '<h2>Guides for this tool</h2><ul class="related-list">' + "".join(
+            f'<li><a href="../../guides/{quote(g["id"])}/">{escape(g["title"])}</a></li>'
+            for g in matches
+        ) + "</ul>"
     canonical = f"{BASE_URL}/tools/{quote(slug)}/"
     title = f"{name} - Features, Pricing & Overview | ToolPickIndex"
     description = f"Explore {name}: {summary}"[:155]
@@ -158,22 +225,47 @@ def generate_page(tool, approved, guides):
 """
 
 
-def generate_guide(guide, tools):
+def generate_guide(guide, tools, guides=None):
     title = guide["title"]
     canonical = f'{BASE_URL}/guides/{guide["id"]}/'
     checks = "".join(f'<li>{escape(check)}</li>' for check in guide["checks"])
-    cards = "\n".join(
-        f'<article class="tool"><h3><a href="../../tools/{quote(t["id"])}/">{escape(t["name"])}</a></h3>'
-        f'<p>{escape(t.get("use_case") or t["summary"])}</p><div class="price">{escape(t.get("pricing") or "Check official pricing")}</div>'
-        f'<a href="../../tools/{quote(t["id"])}/">Read the tool overview →</a></article>'
-        for t in sorted(tools, key=lambda t: t["name"].casefold()) if t["category"] == guide["category"]
-    )
+    selected = guide_tools(guide, tools)
+    focused = "tool_ids" in guide
+    cards = []
+    for t in selected:
+        fit = guide.get("fits", {}).get(t["id"], t.get("use_case") or t["summary"])
+        source = ""
+        if focused:
+            source = (
+                f'<a href="{escape(t["editorial_source"] if t.get("editorial_source") else t["url"])}" '
+                'target="_blank" rel="noopener noreferrer">Official product information ↗</a>'
+                f'<a href="{escape(t.get("pricing_url") or t["url"])}" target="_blank" '
+                'rel="noopener noreferrer">Check current pricing ↗</a>'
+            )
+        cards.append(
+            f'<article class="tool"><h3><a href="../../tools/{quote(t["id"])}/">{escape(t["name"])}</a></h3>'
+            f'<p>{escape(fit)}</p><div class="price">{escape(t.get("pricing") or "Check official pricing")}</div>'
+            f'<a href="../../tools/{quote(t["id"])}/">Read the tool overview →</a>{source}</article>'
+        )
+    cards_html = "\n".join(cards)
+    decision = ""
+    sections = ""
+    review = "Listed alphabetically; no performance ranking or hands-on test is implied."
+    if focused:
+        decision = f'<div class="decision"><h2>How to choose</h2><p>{escape(guide["decision"])}</p></div>'
+        sections = "".join(f'<h2>{escape(section["heading"])}</h2><p>{escape(section["body"])}</p>'
+                           for section in guide["sections"])
+        review = (f'Editorial desk research: {escape(guide["reviewed"])}. '
+                  'The order follows the comparison topic, not a performance ranking. No hands-on test is claimed.')
+    other_guides = related_guides(guide, guides or [], tools)
+    more = ('<section class="section"><h2>Related guides</h2><div class="guide-grid">'
+            + guide_links(other_guides, "../") + '</div></section>') if other_guides else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} — Comparison guide | ToolPickIndex</title>
+  <title>{escape(title)} | ToolPickIndex</title>
   <meta name="description" content="{escape(guide["description"])}">
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="stylesheet" href="../../style.css">
@@ -181,9 +273,11 @@ def generate_guide(guide, tools):
 <body>
   <header><div class="wrap nav"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">✦</span> ToolPickIndex</a><a href="../../#guides">All comparison guides</a></div></header>
   <main class="wrap">
-    <section class="hero"><span class="eyebrow">COMPARISON GUIDE</span><h1>{escape(title)}</h1><p>{escape(guide["intro"])}</p></section>
-    <section class="section"><h2>Explore the options</h2><p class="muted">Listed alphabetically; no performance ranking or hands-on test is implied.</p><div class="grid">{cards}</div></section>
-    <section class="section editorial"><h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
+    <section class="hero guide-hero"><span class="eyebrow">{escape(guide["category"])}</span><h1>{escape(title)}</h1><p>{escape(guide["intro"])}</p></section>
+    <section class="guide-summary editorial">{decision}<p class="muted fine">{review} Prices, access and rights can change; confirm details with providers.</p></section>
+    <section class="section"><h2>Explore the options</h2><div class="grid">{cards_html}</div></section>
+    <section class="section editorial">{sections}<h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
+    {more}
   </main>
   <footer><div class="wrap">ToolPickIndex • Independent tool discovery • Check current details with official providers.</div></footer>
 </body>
@@ -197,7 +291,7 @@ def main():
     tools = json.loads(SOURCE.read_text(encoding="utf-8"))
     approved = approved_records(tools)
     guides = load_guides()
-    active_guides = [guide for guide in guides if any(t["category"] == guide["category"] for t in approved)]
+    active_guides = [guide for guide in guides if guide_tools(guide, approved)]
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -235,7 +329,7 @@ def main():
     for guide in active_guides:
         directory = guide_output / guide["id"]
         directory.mkdir(exist_ok=True)
-        (directory / "index.html").write_text(generate_guide(guide, approved), encoding="utf-8")
+        (directory / "index.html").write_text(generate_guide(guide, approved, active_guides), encoding="utf-8")
 
     # Generate a sitemap for the homepage, active comparison guides, and approved tool pages.
     urls = [f"{BASE_URL}/"]
@@ -269,11 +363,15 @@ def main():
     )
     original = homepage.read_text(encoding="utf-8")
     original = update_section(original, start, end, fallback)
-    guide_links = "\n".join(
-        f'<a class="guide-link" href="guides/{quote(g["id"])}/"><strong>{escape(g["title"])}</strong>'
-        f'<span>{escape(g["description"])}</span></a>' for g in active_guides
-    )
-    original = update_section(original, "<!-- AI_TOOLRANK_GUIDES_START -->", "<!-- AI_TOOLRANK_GUIDES_END -->", guide_links)
+    groups = []
+    for category in dict.fromkeys(g["category"] for g in active_guides):
+        category_guides = [g for g in active_guides if g["category"] == category]
+        label = {"AI Agents": "Agents & automation", "Vibe Coding": "Coding & app building",
+                 "AI Video": "Video & creative work", "AI Audio": "Audio & voice",
+                 "AI Research": "Research & analysis", "AI Assistants": "General AI assistants"}.get(category, category)
+        groups.append(f'<section class="guide-group"><h3>{escape(label)}</h3><div class="guide-grid">'
+                      + guide_links(category_guides, "guides/") + '</div></section>')
+    original = update_section(original, "<!-- AI_TOOLRANK_GUIDES_START -->", "<!-- AI_TOOLRANK_GUIDES_END -->", "\n".join(groups))
     # Keep the script and catalog in sync even if a visitor has cached an older release.
     asset_version = hashlib.sha256(
         (ROOT / "docs" / "app.js").read_bytes() + (ROOT / "docs" / "tools.json").read_bytes()

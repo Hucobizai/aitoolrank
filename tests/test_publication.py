@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 from urllib.parse import urlsplit
 
 from bot.build import approved_records
-from bot.generate_pages import BASE_URL, generate_page, generate_guide, load_guides
+from bot.generate_pages import BASE_URL, generate_page, generate_guide, load_guides, guide_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'data/tools.json').read_text(encoding='utf-8'))
@@ -39,7 +39,7 @@ class TestPublication(unittest.TestCase):
     def test_pages_sitemap_and_noscript_links(self):
         approved = approved_records(DATA)
         root = ROOT / 'docs'
-        guides = [g for g in load_guides() if any(t["category"] == g["category"] for t in approved)]
+        guides = [g for g in load_guides() if guide_tools(g, approved)]
         expected_ids = {tool['id'] for tool in approved}
         self.assertEqual({p.parent.name for p in (root / 'tools').glob('*/index.html')}, expected_ids)
         urls = {BASE_URL + '/'}
@@ -51,9 +51,9 @@ class TestPublication(unittest.TestCase):
             generated = generate_page(tool, approved, guides)
             self.assertEqual(path.read_text(encoding='utf-8'), generated, slug)
             self.assertEqual(PageLinks(generated).canonicals, [url], slug)
-            guide = next((g for g in guides if g["category"] == tool["category"]), None)
-            if guide:
-                self.assertIn(f'../../guides/{guide["id"]}/', PageLinks(generated).links)
+            for guide in guides:
+                if tool["id"] in {t["id"] for t in guide_tools(guide, approved)}:
+                    self.assertIn(f'../../guides/{guide["id"]}/', PageLinks(generated).links)
             for alternative in approved:
                 if alternative["id"] != slug and alternative["category"] == tool["category"]:
                     self.assertIn(f'../{alternative["id"]}/', PageLinks(generated).links)
@@ -62,11 +62,11 @@ class TestPublication(unittest.TestCase):
             slug = guide["id"]
             url = f'{BASE_URL}/guides/{slug}/'
             urls.add(url)
-            generated = generate_guide(guide, approved)
+            generated = generate_guide(guide, approved, guides)
             self.assertEqual((root / 'guides' / slug / 'index.html').read_text(encoding='utf-8'), generated)
             links = PageLinks(generated)
             self.assertEqual(links.canonicals, [url])
-            expected = {f'../../tools/{tool["id"]}/' for tool in approved if tool["category"] == guide["category"]}
+            expected = {f'../../tools/{tool["id"]}/' for tool in guide_tools(guide, approved)}
             actual = {href for href in links.links if href and href.startswith('../../tools/')}
             self.assertEqual(actual, expected)
         tree = ElementTree.parse(root / 'sitemap.xml')
@@ -78,6 +78,20 @@ class TestPublication(unittest.TestCase):
         self.assertEqual(homepage.canonicals, [BASE_URL + '/'])
         self.assertTrue({f'tools/{slug}/' for slug in expected_ids}.issubset(homepage.links))
         self.assertTrue({f'guides/{guide["id"]}/' for guide in guides}.issubset(homepage.links))
+
+    def test_focused_guides_require_all_approved_tools(self):
+        approved = approved_records(DATA)
+        focused = [g for g in load_guides() if "tool_ids" in g]
+        self.assertGreaterEqual(len(focused), 14)
+        for guide in focused:
+            selected = guide_tools(guide, approved)
+            self.assertEqual([t["id"] for t in selected], guide["tool_ids"])
+            removed = [t for t in approved if t["id"] != guide["tool_ids"][0]]
+            self.assertEqual(guide_tools(guide, removed), [])
+            output = generate_guide(guide, approved)
+            self.assertIn("No hands-on test is claimed", output)
+            for tool in selected:
+                self.assertIn(tool.get("pricing_url") or tool["url"], output)
 
     def test_all_internal_links_resolve(self):
         root = ROOT / 'docs'
