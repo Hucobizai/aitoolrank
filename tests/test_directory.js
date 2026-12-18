@@ -36,7 +36,9 @@ test('category filter includes every published category and filters properly', a
     f.cat.change(category);
     assert.equal(f.cards.children.length, rows.filter(t=>t.category===category).length, category);
   }
-  f.cat.change(''); f.q.value='nonexistent_tool_test'; f.q.listeners.input();
+  f.cat.change(''); f.q.value='Cursor'; f.q.listeners.input();
+  assert.equal(f.count.textContent,'1 tool');
+  f.q.value='nonexistent_tool_test'; f.q.listeners.input();
   assert.equal(f.cards.children.length,0); assert.equal(f.empty.hidden,false);
 });
 

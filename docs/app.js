@@ -29,7 +29,7 @@ function render() {
       .join(' ').toLocaleLowerCase().includes(term)
   );
   cards.replaceChildren();
-  count.textContent = `${matches.length} tools`;
+  count.textContent = `${matches.length} ${matches.length === 1 ? 'tool' : 'tools'}`;
   empty.hidden = matches.length !== 0;
 
   for (const t of matches) {
