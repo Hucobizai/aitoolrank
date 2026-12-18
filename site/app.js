@@ -15,4 +15,4 @@ function render() {
   }
 }
 q.addEventListener('input',render);cat.addEventListener('change',render);
-fetch('tools.json').then(r=>{if(!r.ok)throw Error('Failed to load tool database');return r.json()}).then(data=>{tools=data;render()}).catch(()=>{count.textContent='Unavailable';empty.hidden=false;empty.textContent='Unable to load tools. Serve the site through a local web server.'});
+fetch('tools.json').then(r=>{if(!r.ok)throw Error('Failed to load tool database');return r.json()}).then(data=>{tools=data;for(const category of [...new Set(tools.map(t=>t.category))].sort()){const option=el('option','',category);option.value=category;cat.append(option);}render()}).catch(()=>{count.textContent='Unavailable';empty.hidden=false;empty.textContent='Unable to load tools. Please refresh and try again.'});

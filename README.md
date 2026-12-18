@@ -1,4 +1,4 @@
-# AI ToolRank — $0 MVP
+# ToolPickIndex — AI tool directory
 
 A static, searchable AI tools directory and a Python bot that collects **pending** release announcements from public Atom/RSS feeds. No paid APIs, dependencies, tracking pixels, or credentials required.
 
@@ -36,6 +36,8 @@ This accesses the public feeds listed in `data/sources.json`, and writes `data/r
 The `.github/workflows/research.yml` workflow runs once daily (GitHub schedules are not guaranteed exact), and can be triggered manually from the Actions tab. It commits pending candidates to the repository. GitHub Actions minutes and permissions are subject to plan/repository limits. For zero-cost simplicity, use a **public** repository, where standard hosted Actions and GitHub Pages are typically free under current platform terms. Review third-party GitHub Actions before using them in sensitive repositories.
 
 ## Publish the website for free
+
+Production hosting: Cloudflare Pages, GitHub repository `Hucobizai/aitoolrank`, branch `main`, framework preset None, empty build command, build output directory `docs`. The preferred public address is https://toolpickindex.com/. The legacy `site/` folder is only a prototype and not the production output.
 
 1. Create a GitHub account and a **public** repository, e.g. `aitoolrank`.
 2. Upload the files in this folder, preserving paths. You can use GitHub's **Add file → Upload files** interface, or Git locally.

@@ -1,5 +1,5 @@
 
-"""Generate SEO-friendly pages for approved AI ToolRank listings."""
+"""Generate SEO-friendly pages for approved ToolPickIndex listings."""
 
 import html
 import json
@@ -15,7 +15,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "tools.json"
 OUTPUT = ROOT / "docs" / "tools"
-BASE_URL = "https://hucobizai.github.io/aitoolrank"
+BASE_URL = "https://toolpickindex.com"
 
 
 def escape(value):
@@ -89,7 +89,7 @@ def generate_page(tool, approved, guides):
     if guide:
         related_html += f'<p><a href="../../guides/{quote(guide["id"])}/">Explore the {escape(guide["title"])} guide →</a></p>'
     canonical = f"{BASE_URL}/tools/{quote(slug)}/"
-    title = f"{name} - Features, Pricing & Overview | AI ToolRank"
+    title = f"{name} - Features, Pricing & Overview | ToolPickIndex"
     description = f"Explore {name}: {summary}"[:155]
 
     return f"""<!doctype html>
@@ -106,7 +106,7 @@ def generate_page(tool, approved, guides):
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="../../">✦ AI ToolRank</a>
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">✦</span> ToolPickIndex</a>
       <a href="../../#about">How we evaluate</a>
     </div>
   </header>
@@ -172,19 +172,19 @@ def generate_guide(guide, tools):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} — Comparison guide | AI ToolRank</title>
+  <title>{escape(title)} — Comparison guide | ToolPickIndex</title>
   <meta name="description" content="{escape(guide["description"])}">
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="../../">✦ AI ToolRank</a><a href="../../#guides">All comparison guides</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">✦</span> ToolPickIndex</a><a href="../../#guides">All comparison guides</a></div></header>
   <main class="wrap">
     <section class="hero"><span class="eyebrow">COMPARISON GUIDE</span><h1>{escape(title)}</h1><p>{escape(guide["intro"])}</p></section>
     <section class="section"><h2>Explore the options</h2><p class="muted">Listed alphabetically; no performance ranking or hands-on test is implied.</p><div class="grid">{cards}</div></section>
     <section class="section editorial"><h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
   </main>
-  <footer><div class="wrap">AI ToolRank • Independent tool discovery • Check current details with official providers.</div></footer>
+  <footer><div class="wrap">ToolPickIndex • Independent tool discovery • Check current details with official providers.</div></footer>
 </body>
 </html>
 """
