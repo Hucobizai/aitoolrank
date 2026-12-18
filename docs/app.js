@@ -130,8 +130,8 @@ const profiles = {
     reasons: {
   app: 'Browser-based environment for creating and deploying apps.'
 },
-    needs: 'Account; deployment and AI usage may incur charges.',
-    budget: 'free-tier'
+    needs: 'Account; confirm introductory access, deployment and AI usage charges.',
+    budget: 'variable'
   },
   'github-copilot': {
     tasks: ['code'],
@@ -188,7 +188,7 @@ const profiles = {
   pika: {
     tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
     reasons: { media: 'AI video creation and editing.' },
-    needs: 'Account; verify current credit and plan requirements.', budget: 'variable'
+    needs: 'Account; verify current credit and plan requirements.', budget: 'free-tier'
   },
   kling: {
     tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
@@ -198,7 +198,7 @@ const profiles = {
   luma: {
     tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
     reasons: { media: 'Generates and edits creative images and videos.' },
-    needs: 'Account; access and usage limits can change.', budget: 'variable'
+    needs: 'Account; access and usage limits can change.', budget: 'free-tier'
   },
   heygen: {
     tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
@@ -426,7 +426,7 @@ function renderComparison() {
       el('p', 'muted', 'Setup: ' +
         (p?.needs || 'Check official documentation')),
       el('p', 'muted', 'Tags: ' + (t.tags || []).join(', ')),
-      el('p', 'muted', 'Catalog review date: ' + (t.verified || 'Not recorded')),
+      el('p', 'muted', 'Editorial information updated: ' + (t.editorial_reviewed || t.verified || 'Not recorded')),
       linkTo(t, 'Official source ↗')
     );
 

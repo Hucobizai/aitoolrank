@@ -5,32 +5,34 @@
     "url": "https://ollama.com/",
     "category": "AI Agents",
     "summary": "Run supported open models locally.",
-    "pricing": "Free local software; hardware costs apply",
-    "pricing_url": "https://ollama.com/",
+    "pricing": "Free local execution; cloud models and optional plans can incur charges",
+    "pricing_url": "https://ollama.com/pricing",
     "tags": [
       "local",
       "models",
       "privacy"
     ],
-    
-"features": [
-  "Run supported AI models locally or use cloud models",
-  "Integrate AI models with desktop applications and coding agents",
-  "Build AI-powered applications using APIs",
-  "Access models for coding, vision, embeddings, and reasoning",
-  "Use Python and JavaScript libraries for application development"
-],
-"best_for": [
-  "Developers building AI-powered applications",
-  "Users who want to run AI models locally",
-  "Developers integrating AI into coding workflows",
-  "Researchers experimenting with different AI models",
-  "Technical teams developing custom AI solutions"
-],
-
+    "features": [
+      "Run supported AI models locally or use cloud models",
+      "Integrate AI models with desktop applications and coding agents",
+      "Build AI-powered applications using APIs",
+      "Access models for coding, vision, embeddings, and reasoning",
+      "Use Python and JavaScript libraries for application development"
+    ],
+    "best_for": [
+      "Developers building AI-powered applications",
+      "Users who want to run AI models locally",
+      "Developers integrating AI into coding workflows",
+      "Researchers experimenting with different AI models",
+      "Technical teams developing custom AI solutions"
+    ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://ollama.com/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Running supported models locally or serving a model to another AI application",
+    "evaluation_tip": "Start with a small model that fits your hardware. Measure response time and memory before committing to a larger model; check whether your chosen workflow sends requests to the cloud."
   },
   {
     "id": "langgraph",
@@ -38,7 +40,7 @@
     "url": "https://www.langchain.com/langgraph",
     "category": "AI Agents",
     "summary": "Framework for building stateful agent workflows.",
-    "pricing": "Open-source framework; hosted services may cost extra",
+    "pricing": "Open-source framework; model calls, deployment and managed services may cost extra",
     "pricing_url": "https://www.langchain.com/langgraph",
     "tags": [
       "agents",
@@ -47,7 +49,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Designing explicit, stateful agent workflows with control over what happens at each step",
+    "evaluation_tip": "Prototype a two-step workflow with one human approval gate. Validate state persistence and retries before adding more autonomous actions; choose a visual tool instead if coding is a barrier.",
+    "best_for": [
+      "Developers orchestrating multi-step AI workflows"
+    ]
   },
   {
     "id": "continue",
@@ -74,7 +83,11 @@
       "Developers seeking customizable AI coding assistance",
       "Engineering teams integrating AI into development workflows",
       "Programmers who want flexibility in choosing AI models"
-    ]
+    ],
+    "editorial_source": "https://docs.continue.dev/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Working with an AI coding assistant inside your editor or terminal",
+    "evaluation_tip": "Try a narrowly scoped code change and inspect its diff. Check extension compatibility, model setup and permission settings before allowing the agent to execute commands."
   },
   {
     "id": "aider",
@@ -82,7 +95,7 @@
     "url": "https://aider.chat/",
     "category": "Vibe Coding",
     "summary": "Terminal-based AI pair programming assistant.",
-    "pricing": "Open-source; model/provider costs may apply",
+    "pricing": "Open-source software; model/provider costs may apply",
     "pricing_url": "https://aider.chat/",
     "tags": [
       "coding",
@@ -91,7 +104,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://aider.chat/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Terminal-first coding work with Git-based review",
+    "evaluation_tip": "Use a dedicated Git branch for a small bug fix. Compare the diff, run tests, and check model usage costs before extending the task to more files.",
+    "best_for": [
+      "Terminal-oriented developers comfortable with Git"
+    ]
   },
   {
     "id": "comfyui",
@@ -99,8 +119,8 @@
     "url": "https://www.comfy.org/",
     "category": "AI Video",
     "summary": "Node-based generative media workflows with compatible models.",
-    "pricing": "Open-source; compute and hosted services may cost extra",
-    "pricing_url": "https://www.comfy.org/",
+    "pricing": "Free local core; hardware, cloud GPU time and optional partner services may cost extra",
+    "pricing_url": "https://support.comfy.org/articles/9806306061-about-comfy",
     "tags": [
       "video",
       "image",
@@ -108,7 +128,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://support.comfy.org/articles/9806306061-about-comfy",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Making reusable node-based generation workflows with compatible models",
+    "evaluation_tip": "Build one simple image workflow before attempting video. Record model versions and settings so you can reproduce results; confirm hardware memory and each model license.",
+    "best_for": [
+      "Technical creators who need reproducible media workflows"
+    ]
   },
   {
     "id": "cursor",
@@ -116,8 +143,8 @@
     "url": "https://cursor.com/",
     "category": "Vibe Coding",
     "summary": "AI-assisted code editor with chat and agent features.",
-    "pricing": "Free tier with limited AI usage; paid plans available",
-    "pricing_url": "https://cursor.com/",
+    "pricing": "Free tier with limited usage; paid plans and additional model usage charges vary",
+    "pricing_url": "https://cursor.com/en-US/pricing",
     "tags": [
       "coding",
       "editor",
@@ -125,7 +152,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://cursor.com/en-US/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Editing an existing codebase with an AI-focused editor",
+    "evaluation_tip": "Test a change in a disposable branch, review proposed edits and check the plan limits for agent usage. Compare the effort of switching editors against the benefits.",
+    "best_for": [
+      "Developers wanting an AI-centered editor"
+    ]
   },
   {
     "id": "replit",
@@ -133,8 +167,8 @@
     "url": "https://replit.com/",
     "category": "Vibe Coding",
     "summary": "Browser-based software development platform with AI features.",
-    "pricing": "Free starter access with limits; paid plans and usage-based costs",
-    "pricing_url": "https://replit.com/",
+    "pricing": "Paid plans and usage-based costs; check current introductory access and deployment charges",
+    "pricing_url": "https://replit.com/pricing",
     "tags": [
       "coding",
       "browser",
@@ -142,7 +176,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://replit.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Prototyping and running applications through a browser-based environment",
+    "evaluation_tip": "Build a small, non-sensitive demo. Check deployment costs separately from AI build usage, and verify that the prototype handles errors before sharing it.",
+    "best_for": [
+      "Creators who want a browser-based development environment"
+    ]
   },
   {
     "id": "github-copilot",
@@ -150,8 +191,8 @@
     "url": "https://github.com/features/copilot",
     "category": "Vibe Coding",
     "summary": "AI coding assistance for supported developer workflows.",
-    "pricing": "Free plan with usage limits; paid plans available",
-    "pricing_url": "https://github.com/features/copilot",
+    "pricing": "Free plan with usage limits; paid plans and additional AI credits may apply",
+    "pricing_url": "https://github.com/features/copilot/plans",
     "tags": [
       "coding",
       "IDE",
@@ -159,7 +200,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://github.com/features/copilot/plans",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Adding AI coding help to supported editors and GitHub workflows",
+    "evaluation_tip": "Test completion and code explanation on a familiar project. Review suggestions for correctness; check credit limits and organizational policies before using private repositories.",
+    "best_for": [
+      "Developers already using GitHub and supported editors"
+    ]
   },
   {
     "id": "bolt",
@@ -167,8 +215,8 @@
     "url": "https://bolt.new/",
     "category": "Vibe Coding",
     "summary": "AI-powered tool for building and editing web applications from natural-language prompts.",
-    "pricing": "Free plan with token limits; paid plans available",
-    "pricing_url": "https://bolt.new/",
+    "pricing": "Free plan with token and hosting limits; expanded capacity on paid plans",
+    "pricing_url": "https://bolt.new/pricing",
     "tags": [
       "coding",
       "web",
@@ -176,7 +224,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://bolt.new/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Turning a text brief into a web application prototype",
+    "evaluation_tip": "Specify one complete user journey and have the builder implement only that first. Check responsiveness, exported code and recurring hosting costs before adding features.",
+    "best_for": [
+      "Founders and developers testing web-app prototypes"
+    ]
   },
   {
     "id": "lovable",
@@ -184,8 +239,8 @@
     "url": "https://lovable.dev/",
     "category": "Vibe Coding",
     "summary": "Prompt-driven application building platform.",
-    "pricing": "Free plan with limited credits; paid plans available",
-    "pricing_url": "https://lovable.dev/",
+    "pricing": "Free build access with limits; paid plans, cloud and app AI usage may incur costs",
+    "pricing_url": "https://lovable.dev/pricing",
     "tags": [
       "coding",
       "web",
@@ -193,7 +248,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://lovable.dev/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Building a prompt-driven app or website prototype",
+    "evaluation_tip": "Start with a single screen and sample data. Before sharing publicly, test authentication and data access, and verify publishing permissions and cloud costs.",
+    "best_for": [
+      "Nontechnical founders and teams exploring app ideas"
+    ]
   },
   {
     "id": "crewai",
@@ -201,16 +263,23 @@
     "url": "https://www.crewai.com/",
     "category": "AI Agents",
     "summary": "Framework and platform for multi-agent workflows.",
-    "pricing": "Open-source framework; free cloud plan with usage limits; model/API costs may apply",
-    "pricing_url": "https://www.crewai.com/",
+    "pricing": "Free plan with limited workflow runs; model/API costs and enterprise pricing may apply",
+    "pricing_url": "https://crewai.com/pricing",
     "tags": [
       "agents",
       "framework",
       "automation"
     ],
-   "status": "approved",
+    "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://crewai.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Organizing collaborative agents around specific roles and tasks",
+    "evaluation_tip": "Start with two clearly separated responsibilities and a measurable handoff. Compare against a single-agent baseline; more agents can add latency, cost and complexity.",
+    "best_for": [
+      "Developers experimenting with collaborative AI agents"
+    ]
   },
   {
     "id": "autogen",
@@ -235,8 +304,8 @@
     "url": "https://dify.ai/",
     "category": "AI Agents",
     "summary": "Platform for building AI applications and workflows.",
-    "pricing": "Free cloud Sandbox plan with usage limits; self-hosted Community Edition available; hosting and model/API costs may apply",
-    "pricing_url": "https://dify.ai/",
+    "pricing": "Free cloud Sandbox with limits; paid cloud or self-hosting and model costs may apply",
+    "pricing_url": "https://dify.ai/pricing",
     "tags": [
       "agents",
       "workflows",
@@ -244,7 +313,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://dify.ai/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Building AI apps and workflows around models and knowledge sources",
+    "evaluation_tip": "Use a small set of non-sensitive documents to test retrieval. Track whether answers actually cite the right material; check app-run limits and model usage separately.",
+    "best_for": [
+      "Builders creating AI-powered knowledge and workflow apps"
+    ]
   },
   {
     "id": "flowise",
@@ -252,7 +328,7 @@
     "url": "https://flowiseai.com/",
     "category": "AI Agents",
     "summary": "Visual builder for LLM applications and agent workflows.",
-    "pricing": "Open-source self-hosted software; cloud plans and usage limits vary; hosting and model/API costs may apply",
+    "pricing": "Free hosted entry tier and open-source software; model and infrastructure costs may apply",
     "pricing_url": "https://flowiseai.com/",
     "tags": [
       "agents",
@@ -261,7 +337,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://flowiseai.com/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Visually assembling language-model flows and agents",
+    "evaluation_tip": "Build a flow that answers a question from one approved data source. Inspect each step and error path before adding external actions or more integrations.",
+    "best_for": [
+      "Builders who prefer visual language-model workflows"
+    ]
   },
   {
     "id": "n8n",
@@ -269,16 +352,23 @@
     "url": "https://n8n.io/",
     "category": "AI Agents",
     "summary": "Workflow automation platform with AI integrations.",
-    "pricing": "Self-hosted Community Edition available; paid cloud plans available; hosting and AI/API costs may apply",
-    "pricing_url": "https://n8n.io/",
+    "pricing": "Self-hosting options and paid cloud plans; infrastructure, model and execution costs may apply",
+    "pricing_url": "https://n8n.io/pricing/",
     "tags": [
       "automation",
       "workflows",
       "agents"
     ],
     "status": "approved",
-  "verified": "2026-10-15",
-    "score": null
+    "verified": "2026-10-15",
+    "score": null,
+    "editorial_source": "https://docs.n8n.io/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Connecting existing applications through AI-supported automation",
+    "evaluation_tip": "Begin with a read-only trigger and a draft output. Add human approval before sending messages or changing external records, and check workflow execution limits.",
+    "best_for": [
+      "Operations teams automating multi-app processes"
+    ]
   },
   {
     "id": "runway",
@@ -286,8 +376,8 @@
     "url": "https://runwayml.com/",
     "category": "AI Video",
     "summary": "AI-powered video and creative generation platform.",
-    "pricing": "Free plan with limited credits; paid subscription plans available; video generation uses credits",
-    "pricing_url": "https://runwayml.com/",
+    "pricing": "Free starter credits; paid plans include usage allowances; generation consumes credits",
+    "pricing_url": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
     "tags": [
       "video",
       "generation",
@@ -295,7 +385,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Exploring generated footage and visual sequences for creative projects",
+    "evaluation_tip": "Use the same short shot brief across two attempts. Judge usable output rather than number of generations, and budget for retries, editing and export requirements.",
+    "best_for": [
+      "Filmmakers and creators experimenting with generative footage"
+    ]
   },
   {
     "id": "pika",
@@ -303,8 +400,8 @@
     "url": "https://pika.art/",
     "category": "AI Video",
     "summary": "AI video creation platform.",
-    "pricing": "Free plan with 0 monthly credits (packs only); paid plans start at $10/month for 900 credits; higher tiers available",
-    "pricing_url": "https://pika.art/",
+    "pricing": "Free plan available; paid plans expand access and include commercial licensing under their terms",
+    "pricing_url": "https://pika.art/pricing",
     "tags": [
       "video",
       "generation",
@@ -312,7 +409,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-15",
-    "score": null
+    "score": null,
+    "editorial_source": "https://pika.art/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Creating short, prompt-driven video clips and creative visual variations",
+    "evaluation_tip": "Try a five-second motion concept, then inspect consistency frame by frame. Check credit costs, export limits and commercial-use terms before publishing.",
+    "best_for": [
+      "Creators making short visual experiments and clips"
+    ]
   },
   {
     "id": "kling",
@@ -320,33 +424,47 @@
     "url": "https://klingai.com/",
     "category": "AI Video",
     "summary": "AI video generation platform for creating videos from text prompts and images.",
-"pricing": "Free access may include limited credits; paid plans offer additional generation credits and features. Check official pricing for current limits.",
-    "pricing_url": "https://klingai.com/",
+    "pricing": "Pricing not independently confirmed; check in-product billing rules and generation limits",
+    "pricing_url": "https://app.klingai.com/",
     "tags": [
       "video",
       "generation",
       "creative"
     ],
-   "status": "approved",
-"verified": "2026-10-16",
-    "score": null
+    "status": "approved",
+    "verified": "2026-10-16",
+    "score": null,
+    "editorial_source": "https://app.klingai.com/llms.txt",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Testing generated video from written briefs or visual references",
+    "evaluation_tip": "Use one reference image and a precise movement description. Compare identity and motion consistency across outputs; review current account limits before planning a series.",
+    "best_for": [
+      "Creators experimenting with text- and image-guided video"
+    ]
   },
   {
     "id": "luma",
     "name": "Luma AI",
     "url": "https://lumalabs.ai/",
     "category": "AI Video",
-   "summary": "AI platform for generating and editing images and videos using text and image prompts.",
-"pricing": "Free access and generation limits may vary; paid plans and additional usage costs may apply. Check official pricing for current details.",
-    "pricing_url": "https://lumalabs.ai/",
+    "summary": "AI platform for generating and editing images and videos using text and image prompts.",
+    "pricing": "Free exploration access with restrictions; paid tiers and rights vary by plan",
+    "pricing_url": "https://lumalabs.ai/learning-hub/payments-subscriptions",
     "tags": [
       "video",
       "generation",
       "creative"
     ],
-   "status": "approved",
-"verified": "2026-10-16",
-    "score": null
+    "status": "approved",
+    "verified": "2026-10-16",
+    "score": null,
+    "editorial_source": "https://lumalabs.ai/learning-hub/payments-subscriptions",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Developing concept imagery and generated video shots",
+    "evaluation_tip": "Plan a single camera movement and check whether successive shots can match in lighting and composition. Confirm quality, watermark and commercial-use restrictions.",
+    "best_for": [
+      "Visual storytellers prototyping shots and motion"
+    ]
   },
   {
     "id": "heygen",
@@ -354,7 +472,7 @@
     "url": "https://www.heygen.com/",
     "category": "AI Video",
     "summary": "AI video platform for creating talking-avatar videos, presentations, and multilingual video content.",
-    "pricing": "Free plan: 3 videos/month, up to 1 minute each; Creator starts at $29/month with 600 credits; Pro starts at $49/month. Monthly billing.",
+    "pricing": "Limited free plan; paid subscriptions expand video, avatar and generation allowances",
     "pricing_url": "https://www.heygen.com/pricing",
     "tags": [
       "video",
@@ -363,7 +481,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://www.heygen.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Creating presenter-led or multilingual videos",
+    "evaluation_tip": "Test one short script with a difficult name and natural pauses. Check lip sync, spoken pronunciation and consent for any custom avatar before publishing.",
+    "best_for": [
+      "Teams producing presenter-led explainers or localized videos"
+    ]
   },
   {
     "id": "synthesia",
@@ -371,7 +496,7 @@
     "url": "https://www.synthesia.io/",
     "category": "AI Video",
     "summary": "AI video creation platform for producing professional training, educational, and business videos using realistic AI avatars and multilingual voiceovers.",
-    "pricing": "Basic free plan with 500 credits/month; Starter from $14/month billed annually with 15,000 credits/year; Pro from $59/month billed annually with 72,000 credits/year; Enterprise custom pricing.",
+    "pricing": "Limited free Basic plan; paid plans expand credits and features",
     "pricing_url": "https://www.synthesia.io/pricing",
     "tags": [
       "video",
@@ -380,7 +505,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://www.synthesia.io/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Producing presenter-led instructional and business videos",
+    "evaluation_tip": "Test a single training module with a clear learning objective. Review pronunciation, captioning, pacing and whether the export or sharing format fits your learning platform.",
+    "best_for": [
+      "Training teams and educators creating structured video lessons"
+    ]
   },
   {
     "id": "elevenlabs",
@@ -388,7 +520,7 @@
     "url": "https://elevenlabs.io/",
     "category": "AI Audio",
     "summary": "AI voice generation platform for realistic text-to-speech, voice cloning, speech-to-text, dubbing, music, and sound effects.",
-    "pricing": "Free: 10,000 credits/month; Starter $6/month for 30,000 credits; Creator $22/month for 121,000 credits; Pro $99/month for 600,000 credits. Promotional discounts may apply.",
+    "pricing": "Free credits for evaluation; paid subscriptions expand allowance and include commercial licensing under plan terms",
     "pricing_url": "https://elevenlabs.io/pricing",
     "tags": [
       "audio",
@@ -397,7 +529,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://elevenlabs.io/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Generating spoken narration, dubbing and audio assets",
+    "evaluation_tip": "Compare a short paragraph at two speaking styles. Listen for pacing and pronunciation; confirm commercial license and obtain permission before cloning any voice.",
+    "best_for": [
+      "Narrators, video creators and audio production teams"
+    ]
   },
   {
     "id": "suno",
@@ -405,7 +544,7 @@
     "url": "https://suno.com/",
     "category": "AI Audio",
     "summary": "AI music generation platform for creating songs from text prompts, with music editing and audio tools.",
-    "pricing": "Free: 50 credits daily, no commercial rights; Pro: 2,500 credits/month with commercial rights; Premier: 10,000 credits/month with commercial rights. Paid prices vary by region and billing cycle.",
+    "pricing": "Free plan is for non-commercial use; paid plans include commercial permissions subject to provider terms",
     "pricing_url": "https://suno.com/pricing",
     "tags": [
       "audio",
@@ -414,7 +553,14 @@
     ],
     "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://suno.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Creating musical ideas and songs from prompts",
+    "evaluation_tip": "Test mood, instrumentation and structure for a short original piece. Check the rights for the specific track and subscription circumstances before monetizing or distributing it.",
+    "best_for": [
+      "Creators exploring original music concepts and demos"
+    ]
   },
   {
     "id": "perplexity",
@@ -422,33 +568,47 @@
     "url": "https://www.perplexity.ai/",
     "category": "AI Research",
     "summary": "AI-powered research and answer engine that searches the web, provides sourced answers, and helps users explore topics through follow-up questions.",
-  "pricing": "Free plan available; Pro $17/month billed annually; Max $167/month billed annually. Prices and usage limits may change.",
-"pricing_url": "https://www.perplexity.ai/pro",    
+    "pricing": "Free standard access; paid plans expand research and advanced usage",
+    "pricing_url": "https://www.perplexity.ai/pro",
     "tags": [
       "research",
       "search",
       "answers"
     ],
     "status": "approved",
-   "verified": "2026-10-16",
-    "score": null
+    "verified": "2026-10-16",
+    "score": null,
+    "editorial_source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Starting research from web sources and following references",
+    "evaluation_tip": "Ask an answerable question with a date range and open the original sources. Check whether each source supports the relevant claim before using the answer in a report.",
+    "best_for": [
+      "Researchers seeking a starting point for web-based questions"
+    ]
   },
   {
     "id": "notebooklm",
-    "name": "NotebookLM",
+    "name": "Gemini Notebook (NotebookLM)",
     "url": "https://notebooklm.google/",
     "category": "AI Research",
-"summary": "Google's AI-powered research assistant that helps users analyze uploaded documents and sources, generate summaries, ask questions with citations, and create Audio Overviews.",  
-"pricing": "Free plan with up to 50 sources per notebook; Google AI Plus supports up to 100, Pro up to 300, and Ultra up to 600 sources per notebook. Paid plans offer higher usage limits. Pricing varies by region.",
-    "pricing_url": "https://notebooklm.google/",
+    "summary": "Google’s source-centered AI research and learning assistant, formerly NotebookLM, for asking questions and synthesizing supplied material.",
+    "pricing": "Standard access with usage limits; qualifying paid Google AI or Workspace plans may provide higher allowances",
+    "pricing_url": "https://support.google.com/gemininotebook/answer/17670842",
     "tags": [
       "research",
       "documents",
       "sources"
     ],
-       "status": "approved",
+    "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://workspace.google.com/products/gemini-notebook/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Exploring a collection of supplied documents and learning material",
+    "evaluation_tip": "Create a notebook with three reliable documents and ask a question requiring evidence from two. Open the cited passages and check coverage before trusting the summary.",
+    "best_for": [
+      "Students, teachers and analysts working from a defined source collection"
+    ]
   },
   {
     "id": "chatgpt",
@@ -456,39 +616,43 @@
     "url": "https://chatgpt.com/",
     "category": "AI Assistants",
     "summary": "Conversational AI assistant for writing, research, brainstorming, coding, learning, and analyzing information.",
-    "pricing": "Free plan available; Go $8/month; Plus $20/month; Pro from $100/month with multiple usage tiers. Business and Enterprise plans also available. Prices and features may vary by region.",
+    "pricing": "Free tier; paid plans expand access and usage limits; API billing is separate",
     "pricing_url": "https://chatgpt.com/pricing/",
     "tags": [
       "assistant",
       "writing",
       "research",
-         "coding"
-  ],
-  "features": [
-    "Draft, rewrite, and summarize written content",
-    "Help write, explain, and debug code",
-    "Analyze uploaded documents and files",
-    "Answer questions and support research",
-    "Analyze data and help create charts"
-  ],
-  "best_for": [
-    "Writers and content creators",
-    "Software developers",
-    "Students and researchers",
-    "Business professionals",
-    "People looking for a general-purpose AI assistant"
-  ],
-  "status": "approved",
+      "coding"
+    ],
+    "features": [
+      "Draft, rewrite, and summarize written content",
+      "Help write, explain, and debug code",
+      "Analyze uploaded documents and files",
+      "Answer questions and support research",
+      "Analyze data and help create charts"
+    ],
+    "best_for": [
+      "Writers and content creators",
+      "Software developers",
+      "Students and researchers",
+      "Business professionals",
+      "People looking for a general-purpose AI assistant"
+    ],
+    "status": "approved",
     "verified": "2026-10-16",
-    "score": null
+    "score": null,
+    "editorial_source": "https://chatgpt.com/pricing/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "General-purpose drafting, coding assistance, document work and analysis",
+    "evaluation_tip": "Try a representative task with a stated output format and criteria. Check factual claims and calculations independently; compare the required tool access against the chosen plan."
   },
   {
     "id": "claude",
     "name": "Claude",
     "url": "https://claude.ai/",
     "category": "AI Assistants",
-    "summary": "AI assistant by Anthropic for writing, research, coding, document analysis, and complex reasoning.",  
-"pricing": "Free plan available; Pro $20/month or $200/year ($17/month equivalent); Max from $100/month. Usage limits and features vary by plan.",
+    "summary": "AI assistant by Anthropic for writing, research, coding, document analysis, and complex reasoning.",
+    "pricing": "Free tier; paid individual and business plans expand usage and features",
     "pricing_url": "https://claude.com/pricing",
     "tags": [
       "assistant",
@@ -496,42 +660,51 @@
       "research",
       "coding"
     ],
-"features": [
-  "Draft, edit, and summarize written content",
-  "Help write, explain, and debug code",
-  "Analyze uploaded documents and files",
-  "Support research and complex reasoning",
-  "Create documents, reports, and interactive artifacts"
-],
-"best_for": [
-  "Writers and content creators",
-  "Software developers",
-  "Students and researchers",
-  "Business professionals",
-  "People working with complex documents and information"
-],
-"status": "approved",
-"verified": "2026-10-16",
-"score": null
-
+    "features": [
+      "Draft, edit, and summarize written content",
+      "Help write, explain, and debug code",
+      "Analyze uploaded documents and files",
+      "Support research and complex reasoning",
+      "Create documents, reports, and interactive artifacts"
+    ],
+    "best_for": [
+      "Writers and content creators",
+      "Software developers",
+      "Students and researchers",
+      "Business professionals",
+      "People working with complex documents and information"
+    ],
+    "status": "approved",
+    "verified": "2026-10-16",
+    "score": null,
+    "editorial_source": "https://claude.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Drafting, coding assistance and analysis of complex material",
+    "evaluation_tip": "Use a sample document and ask for a structured answer with quotations or references. Verify those passages before making decisions, and check usage limits for repeated work."
   },
   {
     "id": "gemini",
     "name": "Google Gemini",
     "url": "https://gemini.google.com/",
     "category": "AI Assistants",
-    "summary": "Google's AI assistant for writing, research, coding, brainstorming, image creation, and working with information across Google apps.", 
-"pricing": "Free plan available; Google AI Plus $4.99/month; Google AI Pro $19.99/month; Google AI Ultra from $99.99/month, with a $199.99/month higher-usage tier. Features and availability vary by plan and region.",
-    "pricing_url": "https://gemini.google/subscriptions/",
+    "summary": "Google's AI assistant for writing, research, coding, brainstorming, image creation, and working with information across Google apps.",
+    "pricing": "Access and allowances vary; paid Google AI plans expand usage and features; check regional availability",
+    "pricing_url": "https://one.google.com/about/google-ai-plans/",
     "tags": [
       "assistant",
       "writing",
       "research",
       "coding"
     ],
-    
-"status": "approved",
-"verified": "2026-10-16",
-    "score": null
+    "status": "approved",
+    "verified": "2026-10-16",
+    "score": null,
+    "editorial_source": "https://one.google.com/about/google-ai-plans/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Writing, information analysis and productivity tasks in Google’s AI ecosystem",
+    "evaluation_tip": "Test a realistic task using non-sensitive material. Confirm which integrations are available for your account and inspect the output for errors or unsupported claims.",
+    "best_for": [
+      "People working in Google’s productivity ecosystem"
+    ]
   }
 ]

@@ -28,7 +28,7 @@ This accesses the public feeds listed in `data/sources.json`, and writes `data/r
 1. Inspect `data/review_queue.json` for newly discovered release announcements.
 2. Visit original sources and verify claims, product category, and pricing.
 3. Add or edit tool entries in `data/tools.json` with `status: "approved"` only after review. Set `score: null` until hands-on testing is complete.
-4. Run `python bot/build.py` to update `site/tools.json`, copy it to `docs/tools.json`, and run `python bot/generate_pages.py` to generate detail pages, the directory fallback, and sitemap.
+4. Run `python bot/build.py` to update `site/tools.json`, copy it to `docs/tools.json`, and run `python bot/generate_pages.py` to generate detail pages, the directory fallback, editorial comparison guides, and sitemap.
 5. Commit changes to publish. The bot **never** automatically approves a listing, creates an unsupported rating, or writes affiliate links.
 
 ## Automated research on GitHub
@@ -44,6 +44,7 @@ The `.github/workflows/research.yml` workflow runs once daily (GitHub schedules 
 
 ## Constraints and next steps
 
+- Six comparison guides are authored in data/guides.json. Tool-level editorial notes and official information links are stored in data/tools.json; editorial review dates refer to desk research and do not indicate a hands-on benchmark.
 - The directory contains manually curated listings. The public pages show each catalog review date; pricing and features are not checked live and should be verified with the official provider.
 - The bot monitors release feeds, not the entire internet; it does not run a local language model or automatically test tools. This is intentional for a reliable $0 MVP.
 - `score: null` means **not tested/ranked**. Future rankings should include repeatable test cases, citations, test dates, and human editorial approval.

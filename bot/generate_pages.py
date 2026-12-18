@@ -7,6 +7,11 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+try:
+    from .build import approved_records
+except ImportError:
+    from build import approved_records
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "tools.json"
 OUTPUT = ROOT / "docs" / "tools"
@@ -17,7 +22,28 @@ def escape(value):
     return html.escape(str(value or ""), quote=True)
 
 
-def generate_page(tool):
+def load_guides():
+    guides = json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8"))
+    ids = set()
+    categories = set()
+    for guide in guides:
+        slug = guide["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in ids or guide["category"] in categories:
+            raise ValueError("Duplicate or unsafe guide ID/category")
+        ids.add(slug)
+        categories.add(guide["category"])
+    return guides
+
+
+def update_section(text, start, end, content):
+    if text.count(start) != 1 or text.count(end) != 1 or start not in text.split(end)[0]:
+        raise ValueError("Homepage markers missing or ambiguous")
+    prefix, remainder = text.split(start, 1)
+    _, suffix = remainder.split(end, 1)
+    return prefix + start + "\n" + content + "\n" + end + suffix
+
+
+def generate_page(tool, approved, guides):
     name = str(tool["name"])
     slug = str(tool["id"])
     category = str(tool["category"])
@@ -40,6 +66,28 @@ def generate_page(tool):
             + "\n</ul>"
         )
 
+    guidance = ""
+    if tool.get("use_case") and tool.get("evaluation_tip"):
+        guidance = (
+            f'<h2>When to consider {escape(name)}</h2><p>{escape(tool["use_case"])}.</p>'
+            f'<h2>How to evaluate it</h2><p>{escape(tool["evaluation_tip"])}</p>'
+        )
+    evidence = ""
+    if tool.get("editorial_source"):
+        evidence = (
+            f'<p class="muted fine">Editorial guidance updated {escape(tool.get("editorial_reviewed"))}. '
+            f'<a href="{escape(tool["editorial_source"])}" target="_blank" rel="noopener noreferrer">'
+            'Official product information ↗</a>. This is a desk review, not a hands-on test.</p>'
+        )
+    related = sorted((t for t in approved if t["category"] == category and t["id"] != slug), key=lambda t: t["name"].casefold())
+    related_html = ""
+    if related:
+        related_html = '<h2>Other tools to compare</h2><ul class="related-list">' + "".join(
+            f'<li><a href="../{quote(t["id"])}/">{escape(t["name"])}</a> — {escape(t["summary"])}</li>' for t in related
+        ) + "</ul>"
+    guide = next((g for g in guides if g["category"] == category), None)
+    if guide:
+        related_html += f'<p><a href="../../guides/{quote(guide["id"])}/">Explore the {escape(guide["title"])} guide →</a></p>'
     canonical = f"{BASE_URL}/tools/{quote(slug)}/"
     title = f"{name} - Features, Pricing & Overview | AI ToolRank"
     description = f"Explore {name}: {summary}"[:155]
@@ -70,11 +118,11 @@ def generate_page(tool):
       <p>{escape(summary)}</p>
     </section>
 
-    <section class="section">
-      <h2>About {escape(name)}</h2>
-      <p>{escape(summary)}</p>
-      <h2>Best For</h2>
-<p>Recommended for: {escape(", ".join(tool.get("best_for") or [tag.replace("-", " ").title() for tag in tool.get("tags", []) if isinstance(tag, str)]))}</p>      {features_html}
+    <section class="section editorial">
+      <h2>Who it is for</h2>
+      <p>{escape(", ".join(tool.get("best_for") or [tag.replace("-", " ").title() for tag in tool.get("tags", []) if isinstance(tag, str)]))}</p>
+{features_html}
+      {guidance}
       <h2>Pricing</h2>
       <p>{escape(pricing)}</p>
 
@@ -94,12 +142,13 @@ def generate_page(tool):
       </p>
 
       <p class="muted fine">
-        Product details are based on published descriptions.
-        Catalog review date: {escape(reviewed)}. Features and prices may have changed. Verify current details with the provider.
+        Original catalog review: {escape(reviewed)}. Features and prices may have changed. Verify current details with the provider.
       </p>
+      {evidence}
     </section>
 
-    <section class="section">
+    <section class="section editorial">
+      {related_html}
       <a href="../../">← Browse all AI tools</a>
     </section>
   </main>
@@ -108,9 +157,46 @@ def generate_page(tool):
 """
 
 
+def generate_guide(guide, tools):
+    title = guide["title"]
+    canonical = f'{BASE_URL}/guides/{guide["id"]}/'
+    checks = "".join(f'<li>{escape(check)}</li>' for check in guide["checks"])
+    cards = "\n".join(
+        f'<article class="tool"><h3><a href="../../tools/{quote(t["id"])}/">{escape(t["name"])}</a></h3>'
+        f'<p>{escape(t.get("use_case") or t["summary"])}</p><div class="price">{escape(t.get("pricing") or "Check official pricing")}</div>'
+        f'<a href="../../tools/{quote(t["id"])}/">Read the tool overview →</a></article>'
+        for t in sorted(tools, key=lambda t: t["name"].casefold()) if t["category"] == guide["category"]
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)} — Comparison guide | AI ToolRank</title>
+  <meta name="description" content="{escape(guide["description"])}">
+  <link rel="canonical" href="{escape(canonical)}">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="../../">✦ AI ToolRank</a><a href="../../#guides">All comparison guides</a></div></header>
+  <main class="wrap">
+    <section class="hero"><span class="eyebrow">COMPARISON GUIDE</span><h1>{escape(title)}</h1><p>{escape(guide["intro"])}</p></section>
+    <section class="section"><h2>Explore the options</h2><p class="muted">Listed alphabetically; no performance ranking or hands-on test is implied.</p><div class="grid">{cards}</div></section>
+    <section class="section editorial"><h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
+  </main>
+  <footer><div class="wrap">AI ToolRank • Independent tool discovery • Check current details with official providers.</div></footer>
+</body>
+</html>
+"""
+
+
+
+
 def main():
     tools = json.loads(SOURCE.read_text(encoding="utf-8"))
-    approved = [t for t in tools if t.get("status") == "approved"]
+    approved = approved_records(tools)
+    guides = load_guides()
+    active_guides = [guide for guide in guides if any(t["category"] == guide["category"] for t in approved)]
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -134,16 +220,30 @@ def main():
         page_dir = OUTPUT / slug
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(
-            generate_page(tool), encoding="utf-8"
+            generate_page(tool, approved, active_guides), encoding="utf-8"
         )
         count += 1
 
-        # Generate a sitemap for the homepage and approved tool pages.
+    guide_output = ROOT / "docs" / "guides"
+    guide_output.mkdir(parents=True, exist_ok=True)
+    active_guide_ids = {g["id"] for g in active_guides}
+    for path in guide_output.glob("*/index.html"):
+        if path.parent.name not in active_guide_ids:
+            path.unlink()
+            path.parent.rmdir()
+    for guide in active_guides:
+        directory = guide_output / guide["id"]
+        directory.mkdir(exist_ok=True)
+        (directory / "index.html").write_text(generate_guide(guide, approved), encoding="utf-8")
+
+    # Generate a sitemap for the homepage, active comparison guides, and approved tool pages.
     urls = [f"{BASE_URL}/"]
 
     for tool in approved:
         slug = str(tool["id"])
         urls.append(f"{BASE_URL}/tools/{quote(slug)}/")
+
+    urls.extend(f'{BASE_URL}/guides/{guide["id"]}/' for guide in active_guides)
 
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -167,13 +267,17 @@ def main():
         for tool in sorted(approved, key=lambda item: str(item["name"]).casefold())
     )
     original = homepage.read_text(encoding="utf-8")
-    if original.count(start) != 1 or original.count(end) != 1 or start not in original.split(end)[0]:
-        raise ValueError("Homepage directory markers missing or ambiguous")
-    prefix, remainder = original.split(start, 1)
-    _, suffix = remainder.split(end, 1)
-    homepage.write_text(prefix + start + "\n" + fallback + "\n" + end + suffix, encoding="utf-8")
+    original = update_section(original, start, end, fallback)
+    guide_links = "\n".join(
+        f'<a class="guide-link" href="guides/{quote(g["id"])}/"><strong>{escape(g["title"])}</strong>'
+        f'<span>{escape(g["description"])}</span></a>' for g in active_guides
+    )
+    original = update_section(original, "<!-- AI_TOOLRANK_GUIDES_START -->", "<!-- AI_TOOLRANK_GUIDES_END -->", guide_links)
+    homepage.write_text(original, encoding="utf-8")
+
 
     print(f"Generated {count} approved AI tool pages.")
+    print(f"Generated {len(active_guides)} comparison guides.")
     print(f"Generated sitemap with {len(urls)} URLs.")
 
 

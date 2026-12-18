@@ -37,6 +37,11 @@ def approved_records(records):
                 raise ValueError(f'Invalid {field}: {slug}')
         if not https_link(record['url']) or not https_link(record.get('pricing_url') or record['url']):
             raise ValueError(f'Invalid public link: {slug}')
+        if record.get('editorial_source') and not https_link(record['editorial_source']):
+            raise ValueError(f'Invalid editorial source: {slug}')
+        for field in ('use_case', 'evaluation_tip', 'editorial_reviewed'):
+            if field in record and (not isinstance(record[field], str) or not record[field].strip()):
+                raise ValueError(f'Invalid {field}: {slug}')
         for field in ('tags', 'features', 'best_for'):
             values = record.get(field, [])
             if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
