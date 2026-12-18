@@ -4,19 +4,13 @@
     "name": "LangGraph",
     "category": "AI Agents",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered automation workflows",
         "Help build or run AI-driven applications",
         "Work with AI models or agent-based systems"
-      ],
-      "best_for": [
-        "AI developers",
-        "Automation specialists",
-        "Businesses exploring AI workflows"
       ]
     },
     "review_status": "pending",
@@ -27,19 +21,13 @@
     "name": "Aider",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -50,19 +38,13 @@
     "name": "ComfyUI",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -73,19 +55,13 @@
     "name": "Cursor",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -96,19 +72,13 @@
     "name": "Replit",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -119,19 +89,13 @@
     "name": "GitHub Copilot",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -142,19 +106,13 @@
     "name": "Bolt",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -165,19 +123,13 @@
     "name": "Lovable",
     "category": "Vibe Coding",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Assist with software development tasks",
         "Support AI-powered code creation or editing",
         "Help streamline application development"
-      ],
-      "best_for": [
-        "Software developers",
-        "Entrepreneurs building applications",
-        "People exploring AI-assisted coding"
       ]
     },
     "review_status": "pending",
@@ -188,19 +140,13 @@
     "name": "CrewAI",
     "category": "AI Agents",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered automation workflows",
         "Help build or run AI-driven applications",
         "Work with AI models or agent-based systems"
-      ],
-      "best_for": [
-        "AI developers",
-        "Automation specialists",
-        "Businesses exploring AI workflows"
       ]
     },
     "review_status": "pending",
@@ -211,19 +157,13 @@
     "name": "Dify",
     "category": "AI Agents",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered automation workflows",
         "Help build or run AI-driven applications",
         "Work with AI models or agent-based systems"
-      ],
-      "best_for": [
-        "AI developers",
-        "Automation specialists",
-        "Businesses exploring AI workflows"
       ]
     },
     "review_status": "pending",
@@ -234,19 +174,13 @@
     "name": "Flowise",
     "category": "AI Agents",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered automation workflows",
         "Help build or run AI-driven applications",
         "Work with AI models or agent-based systems"
-      ],
-      "best_for": [
-        "AI developers",
-        "Automation specialists",
-        "Businesses exploring AI workflows"
       ]
     },
     "review_status": "pending",
@@ -257,19 +191,13 @@
     "name": "n8n",
     "category": "AI Agents",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered automation workflows",
         "Help build or run AI-driven applications",
         "Work with AI models or agent-based systems"
-      ],
-      "best_for": [
-        "AI developers",
-        "Automation specialists",
-        "Businesses exploring AI workflows"
       ]
     },
     "review_status": "pending",
@@ -280,19 +208,13 @@
     "name": "Runway",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -303,19 +225,13 @@
     "name": "Pika",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -326,19 +242,13 @@
     "name": "Kling AI",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -349,19 +259,13 @@
     "name": "Luma AI",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -372,19 +276,13 @@
     "name": "HeyGen",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -395,19 +293,13 @@
     "name": "Synthesia",
     "category": "AI Video",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ],
-      "best_for": [
-        "Video creators",
-        "Marketing professionals",
-        "Content production teams"
       ]
     },
     "review_status": "pending",
@@ -418,19 +310,13 @@
     "name": "ElevenLabs",
     "category": "AI Audio",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered audio creation",
         "Assist with producing or editing audio content",
         "Help streamline audio production workflows"
-      ],
-      "best_for": [
-        "Podcasters and audio creators",
-        "Music and media producers",
-        "Content creators"
       ]
     },
     "review_status": "pending",
@@ -441,19 +327,13 @@
     "name": "Suno",
     "category": "AI Audio",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Support AI-powered audio creation",
         "Assist with producing or editing audio content",
         "Help streamline audio production workflows"
-      ],
-      "best_for": [
-        "Podcasters and audio creators",
-        "Music and media producers",
-        "Content creators"
       ]
     },
     "review_status": "pending",
@@ -464,19 +344,13 @@
     "name": "Perplexity",
     "category": "AI Research",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Help explore and organize information",
         "Support research and information analysis",
         "Assist with summarizing research materials"
-      ],
-      "best_for": [
-        "Students and researchers",
-        "Business analysts",
-        "Professionals working with information"
       ]
     },
     "review_status": "pending",
@@ -484,22 +358,16 @@
   },
   {
     "id": "notebooklm",
-    "name": "NotebookLM",
+    "name": "Gemini Notebook (NotebookLM)",
     "category": "AI Research",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Help explore and organize information",
         "Support research and information analysis",
         "Assist with summarizing research materials"
-      ],
-      "best_for": [
-        "Students and researchers",
-        "Business analysts",
-        "Professionals working with information"
       ]
     },
     "review_status": "pending",
@@ -510,19 +378,13 @@
     "name": "Google Gemini",
     "category": "AI Assistants",
     "missing_fields": [
-      "features",
-      "best_for"
+      "features"
     ],
     "proposed": {
       "features": [
         "Answer questions and help explain information",
         "Assist with drafting and editing content",
         "Support brainstorming and research tasks"
-      ],
-      "best_for": [
-        "Writers and content creators",
-        "Students and researchers",
-        "Business professionals"
       ]
     },
     "review_status": "pending",
