@@ -218,7 +218,7 @@ def main():
         category = tool.get("category", "")
         suggestions = CATEGORY_SUGGESTIONS.get(category, {})
         official_url = tool.get("url", "")
-       official_text = None  # Website retrieval disabled until safety checks are strengthened
+        official_text = None  # Website retrieval disabled until safety checks are strengthened
 
         if official_text:
             print(

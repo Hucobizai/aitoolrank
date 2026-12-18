@@ -1,0 +1,37 @@
+name: Launch checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile Python modules
+        run: python -m compileall -q bot tests
+      - name: Run publication and feed tests
+        run: python -m unittest discover -s tests -v
+      - name: Check safe fetch
+        run: python bot/test_safe_fetch.py
+      - name: Check directory interactions
+        run: node --test tests/test_directory.js
+      - name: Verify deterministic publication
+        run: |
+          python bot/build.py
+          cp site/tools.json docs/tools.json
+          python bot/generate_pages.py
+          git diff --exit-code -- site/tools.json docs/

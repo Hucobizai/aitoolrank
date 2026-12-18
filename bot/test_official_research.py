@@ -50,7 +50,7 @@ def research_tool(tool_name, url):
     
     parsed = urlparse(url)
 
-   if parsed.scheme != "https" or not parsed.hostname:
+    if parsed.scheme != "https" or not parsed.hostname:
         raise ValueError("Unexpected research URL")
 
     print("Research test configured for:", url)
