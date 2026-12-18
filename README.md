@@ -61,3 +61,22 @@ python -m unittest discover -s tests -v
 python bot/test_safe_fetch.py
 node --test tests/test_directory.js
 ```
+
+## ToolPickIndex / Cloudflare deployment (staged migration)
+
+The current GitHub Pages directory `docs/` remains operational under its existing URL during the migration. Build the separate branded static site:
+
+```bash
+python bot/build.py
+cp site/tools.json docs/tools.json
+python bot/generate_pages.py
+python bot/build_toolpickindex.py
+python -m unittest discover -s tests -v
+python -m http.server 8000 --directory dist
+```
+
+The `dist/` output has ToolPickIndex branding, root-domain canonical tags and sitemap, robots.txt, a custom 404, and static security headers. The old property's Google Search Console verification tag is intentionally omitted. It does not activate analytics, affiliate links or paid services.
+
+For Cloudflare Pages, connect only this repository in the Git integration, choose the intended production branch, framework preset **None**, repository root, build command `python bot/build_toolpickindex.py` and output directory `dist`. The existing research workflow generates `docs/`; the Cloudflare build derives the new site from those committed files. For preview deployment use the migration branch before promoting. Do not connect the custom domain until HTTPS, the catalog, mobile layout, all links and sitemap pass on the hosting preview. The domain remains registered at Namecheap.
+
+After preview validation and activation, connect `toolpickindex.com`, set the `www` redirect, verify Search Console ownership and submit `https://toolpickindex.com/sitemap.xml`. Plan path-matched redirects from the old GitHub Pages property before retiring it. Do not change the existing production workflow or nameservers merely to test a preview. Cloudflare account/Git integration authorization and any new paid service require the owner's approval.
