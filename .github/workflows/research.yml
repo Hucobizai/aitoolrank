@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "aitoolrank-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/tools.json data/review_queue.json data/enrichment_queue.json site/tools.json docs/tools.json docs/index.html docs/tools/ docs/sitemap.xml
+          git add data/tools.json data/review_queue.json data/enrichment_queue.json site/tools.json docs/tools.json docs/index.html docs/tools/ docs/guides/ docs/sitemap.xml
           if ! git diff --cached --quiet; then git commit -m 'Update research review queue'; git push; fi
