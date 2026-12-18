@@ -21,6 +21,18 @@ function linkTo(t, label = 'Official website ↗') {
   return a;
 }
 
+// Use only explicitly approved, published affiliate destinations.
+function appendAffiliateLink(parent, t) {
+  if (!t.affiliate_url) return;
+  const wrap = el('p', 'affiliate-link');
+  const link = el('a', '', 'Affiliate link ↗');
+  link.href = t.affiliate_url;
+  link.target = '_blank';
+  link.rel = 'sponsored nofollow noopener noreferrer';
+  wrap.append(link, el('span', '', ' — we may earn a commission if you purchase through this link.'));
+  parent.append(wrap);
+}
+
 function render() {
   const term = q.value.toLocaleLowerCase().trim();
   const matches = tools.filter(t =>
@@ -44,6 +56,7 @@ function render() {
       detailsLink,
       linkTo(t, 'Visit official website ↗')
     );
+    appendAffiliateLink(card, t);
     cards.append(card);
   }
 }
@@ -699,6 +712,7 @@ const eligible = (budget === 'free'
     }
 
     box.append(linkTo(t));
+    appendAffiliateLink(box, t);
     out.append(box);
   });
 }
@@ -782,6 +796,7 @@ function renderComparison() {
       el('p', 'muted', 'Editorial information updated: ' + (t.editorial_reviewed || t.verified || 'Not recorded')),
       linkTo(t, 'Official source ↗')
     );
+    appendAffiliateLink(card, t);
 
     out.append(card);
   }

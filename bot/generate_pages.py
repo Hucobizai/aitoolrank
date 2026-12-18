@@ -9,9 +9,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 try:
-    from .build import approved_records
+    from .build import load_published_records
 except ImportError:
-    from build import approved_records
+    from build import load_published_records
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "tools.json"
@@ -108,6 +108,16 @@ def update_section(text, start, end, content):
     return prefix + start + "\n" + content + "\n" + end + suffix
 
 
+def affiliate_link(tool):
+    """Keep the official destination available; disclose any commercial alternative at the link."""
+    url = tool.get("affiliate_url")
+    if not url:
+        return ""
+    return (f'<p class="affiliate-link"><a href="{escape(url)}" target="_blank" '
+            'rel="sponsored nofollow noopener noreferrer">Affiliate link ↗</a>'
+            '<span> — we may earn a commission if you purchase through this link.</span></p>')
+
+
 def generate_page(tool, approved, guides):
     name = str(tool["name"])
     slug = str(tool["id"])
@@ -175,7 +185,7 @@ def generate_page(tool, approved, guides):
   <header>
     <div class="wrap nav">
       <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">✦</span> ToolPickIndex</a>
-      <a href="../../#about">How we evaluate</a>
+      <a href="../../policy/">Editorial &amp; privacy policy</a>
     </div>
   </header>
 
@@ -208,6 +218,7 @@ def generate_page(tool, approved, guides):
           Visit official website ↗
         </a>
       </p>
+      {affiliate_link(tool)}
 
       <p class="muted fine">
         Original catalog review: {escape(reviewed)}. Features and prices may have changed. Verify current details with the provider.
@@ -245,7 +256,7 @@ def generate_guide(guide, tools, guides=None):
         cards.append(
             f'<article class="tool"><h3><a href="../../tools/{quote(t["id"])}/">{escape(t["name"])}</a></h3>'
             f'<p>{escape(fit)}</p><div class="price">{escape(t.get("pricing") or "Check official pricing")}</div>'
-            f'<a href="../../tools/{quote(t["id"])}/">Read the tool overview →</a>{source}</article>'
+            f'<a href="../../tools/{quote(t["id"])}/">Read the tool overview →</a>{source}{affiliate_link(t)}</article>'
         )
     cards_html = "\n".join(cards)
     decision = ""
@@ -279,7 +290,7 @@ def generate_guide(guide, tools, guides=None):
     <section class="section editorial">{sections}<h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
     {more}
   </main>
-  <footer><div class="wrap">ToolPickIndex • Independent tool discovery • Check current details with official providers.</div></footer>
+  <footer><div class="wrap">ToolPickIndex • Independent tool discovery • Check current details with official providers. <a href="../../policy/">Editorial &amp; privacy policy</a></div></footer>
 </body>
 </html>
 """
@@ -288,8 +299,7 @@ def generate_guide(guide, tools, guides=None):
 
 
 def main():
-    tools = json.loads(SOURCE.read_text(encoding="utf-8"))
-    approved = approved_records(tools)
+    approved = load_published_records()
     guides = load_guides()
     active_guides = [guide for guide in guides if guide_tools(guide, approved)]
 
@@ -332,7 +342,7 @@ def main():
         (directory / "index.html").write_text(generate_guide(guide, approved, active_guides), encoding="utf-8")
 
     # Generate a sitemap for the homepage, active comparison guides, and approved tool pages.
-    urls = [f"{BASE_URL}/"]
+    urls = [f"{BASE_URL}/", f"{BASE_URL}/policy/"]
 
     for tool in approved:
         slug = str(tool["id"])

@@ -46,14 +46,14 @@ Production hosting: Cloudflare Pages, GitHub repository `Hucobizai/aitoolrank`, 
 
 ## Constraints and next steps
 
-- Six comparison guides are authored in data/guides.json. Tool-level editorial notes and official information links are stored in data/tools.json; editorial review dates refer to desk research and do not indicate a hands-on benchmark.
+- Twenty comparison guides are authored in data/guides.json. Tool-level editorial notes and official information links are stored in data/tools.json; editorial review dates refer to desk research and do not indicate a hands-on benchmark.
 - The directory contains manually curated listings. The public pages show each catalog review date; pricing and features are not checked live and should be verified with the official provider.
 - The bot monitors release feeds, not the entire internet; it does not run a local language model or automatically test tools. This is intentional for a reliable $0 MVP.
 - `score: null` means **not tested/ranked**. Future rankings should include repeatable test cases, citations, test dates, and human editorial approval.
 - Feed hosts can rate-limit, move URLs, or change format. The bot logs failures. The optional official-website enrichment fetch remains disabled; only explicitly approved enrichment suggestions may enter the catalog.
 - GitHub Pages is static hosting; no server-side personalized AI chatbot is included.
 - Free services may have quotas; no cloud infrastructure is deployed automatically from this archive.
-- Add an affiliate disclosure before monetizing, and a privacy policy before collecting visitor data.
+- Editorial, affiliate and privacy policy is published at `docs/policy/index.html`. Cloudflare Web Analytics is enabled for the Cloudflare Pages project; no custom click tracker or additional paid service is installed.
 
 ## Tests
 
@@ -63,3 +63,8 @@ python -m unittest discover -s tests -v
 python bot/test_safe_fetch.py
 node --test tests/test_directory.js
 ```
+
+
+## Affiliate publication controls
+
+`data/affiliate_links.json` is a separate manual approval list. Keep it empty until a provider issues an actual referral URL and its publication is authorized. A disabled entry needs only the tool ID and `"status": "disabled"`. An approved entry requires the tool ID, `"status": "approved"`, the exact provider-issued public `url`, its checked `verified_host`, the official `program_url`, and the ISO `approved_on` date. Do not store credentials, payment details, private API keys, or application data in this repository. Check program requirements and test the destination before publication. The build joins only approved links for already-approved catalog tools; the research bot never modifies this file. Official product/pricing links remain unchanged, and every commercial link is visibly disclosed and marked `rel="sponsored"`. Rebuild the dataset and HTML using the usual publishing workflow; no referral affects matching, comparison order or scoring.

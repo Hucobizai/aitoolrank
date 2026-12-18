@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from urllib.parse import urlsplit
 
-from bot.build import approved_records
+from bot.build import approved_records, published_records, load_published_records
 from bot.generate_pages import BASE_URL, generate_page, generate_guide, load_guides, guide_tools
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,17 +32,17 @@ class PageLinks(HTMLParser):
 
 class TestPublication(unittest.TestCase):
     def test_public_catalog_matches_approved_source(self):
-        expected = approved_records(DATA)
+        expected = load_published_records()
         for path in ('site/tools.json', 'docs/tools.json'):
             self.assertEqual(json.loads((ROOT / path).read_text(encoding='utf-8')), expected)
 
     def test_pages_sitemap_and_noscript_links(self):
-        approved = approved_records(DATA)
+        approved = load_published_records()
         root = ROOT / 'docs'
         guides = [g for g in load_guides() if guide_tools(g, approved)]
         expected_ids = {tool['id'] for tool in approved}
         self.assertEqual({p.parent.name for p in (root / 'tools').glob('*/index.html')}, expected_ids)
-        urls = {BASE_URL + '/'}
+        urls = {BASE_URL + '/', BASE_URL + '/policy/'}
         for tool in approved:
             slug = tool['id']
             url = f'{BASE_URL}/tools/{slug}/'
@@ -76,11 +76,14 @@ class TestPublication(unittest.TestCase):
         self.assertIn(f'src="app.js?v={version}"', homepage_text)
         homepage = PageLinks(homepage_text)
         self.assertEqual(homepage.canonicals, [BASE_URL + '/'])
+        policy = (root / 'policy' / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(PageLinks(policy).canonicals, [BASE_URL + '/policy/'])
+        self.assertIn('policy/', homepage.links)
         self.assertTrue({f'tools/{slug}/' for slug in expected_ids}.issubset(homepage.links))
         self.assertTrue({f'guides/{guide["id"]}/' for guide in guides}.issubset(homepage.links))
 
     def test_focused_guides_require_all_approved_tools(self):
-        approved = approved_records(DATA)
+        approved = load_published_records()
         focused = [g for g in load_guides() if "tool_ids" in g]
         self.assertGreaterEqual(len(focused), 14)
         for guide in focused:
@@ -118,6 +121,45 @@ class TestPublication(unittest.TestCase):
             record['editorial_source'] = bad
             with self.subTest(source=bad), self.assertRaises(ValueError):
                 approved_records([record])
+
+    def test_manual_affiliate_gate_and_disclosures(self):
+        records = copy.deepcopy(DATA)
+        raw = approved_records(records)
+        slug = raw[0]["id"]
+        sample = {"id": slug, "status": "approved", "url": "https://partner.example.com/ref/test",
+                  "verified_host": "partner.example.com", "program_url": "https://example.com/affiliate",
+                  "approved_on": "2026-12-18"}
+        joined = published_records(records, [sample])
+        self.assertEqual([t["id"] for t in joined], [t["id"] for t in raw])
+        self.assertEqual(joined[0]["url"], raw[0]["url"])
+        self.assertEqual(joined[0]["affiliate_url"], sample["url"])
+        self.assertNotIn("affiliate_url", raw[0])
+        available_guides = [g for g in load_guides() if guide_tools(g, joined)]
+        detail = generate_page(joined[0], joined, available_guides)
+        self.assertIn(sample["url"], detail)
+        self.assertIn(raw[0]["url"], detail)
+        self.assertIn('rel="sponsored nofollow noopener noreferrer"', detail)
+        self.assertIn("we may earn a commission if you purchase through this link", detail)
+        guide = next(g for g in available_guides if joined[0] in guide_tools(g, joined))
+        self.assertIn(sample["url"], generate_guide(guide, joined, available_guides))
+        self.assertEqual(published_records(records, [{"id": slug, "status": "disabled"}]), raw)
+        for bad in ("javascript:alert(1)", "http://partner.example.com/ref/test",
+                    "https://partner.example.com.evil.example/ref/test", "https://fake@partner.example.com/ref/test"):
+            invalid = dict(sample, url=bad)
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                published_records(records, [invalid])
+        for invalid in (dict(sample, status="pending"), dict(sample, approved_on=""),
+                        dict(sample, id="not-a-tool")):
+            with self.assertRaises(ValueError):
+                published_records(records, [invalid])
+        with self.assertRaises(ValueError):
+            published_records(records, [sample, sample])
+        pending = copy.deepcopy(records)
+        next(t for t in pending if t["id"] == slug)["status"] = "pending"
+        self.assertFalse(any(t.get("affiliate_url") for t in published_records(pending, [sample])))
+        records[0]["affiliate_url"] = sample["url"]
+        with self.assertRaises(ValueError):
+            published_records(records, [])
 
     def test_pending_record_not_published(self):
         record = copy.deepcopy(approved_records(DATA)[0])

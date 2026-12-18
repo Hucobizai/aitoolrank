@@ -17,12 +17,12 @@ class Element {
   set selectedIndex(i) { this.value = this.children[i]?.value ?? ''; }
 }
 
-async function fixture() {
+async function fixture(data = rows) {
   const ids = ['q','cat','cards','count','empty','task','level','budget','recommendations','compare-a','compare-b','comparison'];
   const elements = Object.fromEntries(ids.map(id => [id, new Element(['cat','task','level','budget','compare-a','compare-b'].includes(id) ? 'select' : 'div')]));
   elements.task.value = 'local-ai'; elements.level.value = 'beginner'; elements.budget.value = 'free';
   const document = { querySelector: sel => elements[sel.slice(1)], getElementById: id => elements[id], createElement: tag => new Element(tag) };
-  vm.runInNewContext(fs.readFileSync(path.join(root,'docs/app.js'),'utf8'), {document, fetch: async () => ({ok:true,json:async()=>rows})});
+  vm.runInNewContext(fs.readFileSync(path.join(root,'docs/app.js'),'utf8'), {document, fetch: async () => ({ok:true,json:async()=>data})});
   await new Promise(resolve=>setImmediate(resolve));
   return elements;
 }
@@ -64,4 +64,25 @@ test('comparison lists all approved tools and handles selecting the same tool', 
   assert.ok(f.comparison.children.length>=3);
   f['compare-b'].change(f['compare-a'].value);
   assert.match(f.comparison.children[0].textContent,/different tools/);
+});
+
+
+test('approved partner link is optional, disclosed and does not replace official link', async () => {
+  const partnerUrl = 'https://example.com/ref/test';
+  const data = rows.map(t => t.id === 'ollama' ? {...t, affiliate_url: partnerUrl} : t);
+  const f = await fixture(data);
+  const getCard = el => el.children.find(c => c.children.some(x => x.tagName === 'h3' && x.textContent === 'Ollama'));
+  for (const container of [f.cards, f.recommendations, f.comparison]) {
+    const card = getCard(container);
+    assert.ok(card);
+    assert.ok(card.children.some(c => c.tagName === 'a' && c.href === data[0].url));
+    const affiliate = card.children.find(c => c.className === 'affiliate-link');
+    assert.ok(affiliate);
+    assert.equal(affiliate.children[0].href, partnerUrl);
+    assert.match(affiliate.children[0].rel, /sponsored/);
+    assert.match(affiliate.children[1].textContent, /we may earn a commission/);
+  }
+  assert.equal(f.cards.children.length, rows.length);
+  const direct = await fixture(rows.map(({affiliate_url, ...row}) => row));
+  assert.ok(!direct.cards.children.some(c => c.children.some(x => x.className === 'affiliate-link')));
 });
