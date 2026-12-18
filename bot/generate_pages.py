@@ -25,6 +25,7 @@ def generate_page(tool):
     pricing = str(tool.get("pricing") or "Check official pricing.")
     website = str(tool["url"])
     pricing_url = str(tool.get("pricing_url") or website)
+    reviewed = str(tool.get("verified") or "Not recorded")
     features = tool.get("features", [])
     features_html = ""
 
@@ -39,7 +40,7 @@ def generate_page(tool):
             + "\n</ul>"
         )
 
-    canonical = f"{BASE_URL}tools/{quote(slug)}/"
+    canonical = f"{BASE_URL}/tools/{quote(slug)}/"
     title = f"{name} - Features, Pricing & Overview | AI ToolRank"
     description = f"Explore {name}: {summary}"[:155]
 
@@ -94,7 +95,7 @@ def generate_page(tool):
 
       <p class="muted fine">
         Product details are based on published descriptions.
-        Features and prices may change. Verify with the provider.
+        Catalog review date: {escape(reviewed)}. Features and prices may have changed. Verify current details with the provider.
       </p>
     </section>
 
@@ -157,6 +158,20 @@ def main():
     (ROOT / "docs" / "sitemap.xml").write_text(
         sitemap, encoding="utf-8"
     )
+
+    homepage = ROOT / "docs" / "index.html"
+    start = "<!-- AI_TOOLRANK_DIRECTORY_START -->"
+    end = "<!-- AI_TOOLRANK_DIRECTORY_END -->"
+    fallback = "\n".join(
+        f'  <li><a href="tools/{quote(str(tool["id"]))}/">{escape(tool["name"])}</a></li>'
+        for tool in sorted(approved, key=lambda item: str(item["name"]).casefold())
+    )
+    original = homepage.read_text(encoding="utf-8")
+    if original.count(start) != 1 or original.count(end) != 1 or start not in original.split(end)[0]:
+        raise ValueError("Homepage directory markers missing or ambiguous")
+    prefix, remainder = original.split(start, 1)
+    _, suffix = remainder.split(end, 1)
+    homepage.write_text(prefix + start + "\n" + fallback + "\n" + end + suffix, encoding="utf-8")
 
     print(f"Generated {count} approved AI tool pages.")
     print(f"Generated sitemap with {len(urls)} URLs.")

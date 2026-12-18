@@ -1,0 +1,65 @@
+// Offline DOM-level regression tests for the public directory. No npm dependencies.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const rows = JSON.parse(fs.readFileSync(path.join(root, 'docs/tools.json'), 'utf8'));
+
+class Element {
+  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.listeners = {}; this.value = ''; this.hidden = false; this.textContent = ''; }
+  append(...children) { this.children.push(...children); if (this.tagName === 'select' && this.children.length && !this.value) this.value = this.children[0].value; }
+  replaceChildren(...children) { this.children = []; this.value = ''; this.append(...children); }
+  addEventListener(type, callback) { this.listeners[type] = callback; }
+  change(value) { this.value = value; this.listeners.change?.(); }
+  get selectedIndex() { return this.children.findIndex(c => c.value === this.value); }
+  set selectedIndex(i) { this.value = this.children[i]?.value ?? ''; }
+}
+
+async function fixture() {
+  const ids = ['q','cat','cards','count','empty','task','level','budget','recommendations','compare-a','compare-b','comparison'];
+  const elements = Object.fromEntries(ids.map(id => [id, new Element(['cat','task','level','budget','compare-a','compare-b'].includes(id) ? 'select' : 'div')]));
+  elements.task.value = 'local-ai'; elements.level.value = 'beginner'; elements.budget.value = 'free';
+  const document = { querySelector: sel => elements[sel.slice(1)], getElementById: id => elements[id], createElement: tag => new Element(tag) };
+  vm.runInNewContext(fs.readFileSync(path.join(root,'docs/app.js'),'utf8'), {document, fetch: async () => ({ok:true,json:async()=>rows})});
+  await new Promise(resolve=>setImmediate(resolve));
+  return elements;
+}
+
+test('category filter includes every published category and filters properly', async () => {
+  const f = await fixture();
+  assert.equal(f.cards.children.length, rows.length);
+  const categories = [...new Set(rows.map(t=>t.category))].sort();
+  assert.deepEqual(f.cat.children.map(o=>o.value).sort(), ['', ...categories]);
+  for (const category of categories) {
+    f.cat.change(category);
+    assert.equal(f.cards.children.length, rows.filter(t=>t.category===category).length, category);
+  }
+  f.cat.change(''); f.q.value='nonexistent_tool_test'; f.q.listeners.input();
+  assert.equal(f.cards.children.length,0); assert.equal(f.empty.hidden,false);
+});
+
+test('all tool finder tasks have results and respect the recommended budget', async () => {
+  const f=await fixture();
+  const tasks=['local-ai','agent','code','app','media','writing','research','audio'];
+  const covered = new Set();
+  for (const task of tasks) for (const level of ['beginner','intermediate','advanced']) {
+    f.level.change(level); f.task.change(task); f.budget.change('flexible');
+    const recommendations=f.recommendations.children.filter(e=>e.tagName==='article');
+    assert.ok(recommendations.length, `${task}/${level}`);
+    recommendations.forEach(e=>covered.add(e.children.find(c=>c.tagName==='h3').textContent));
+    f.budget.change('free');
+    assert.ok(f.recommendations.children.length);
+  }
+  assert.deepEqual([...covered].sort(), rows.map(t=>t.name).sort());
+});
+
+test('comparison lists all approved tools and handles selecting the same tool', async () => {
+  const f=await fixture();
+  assert.equal(f['compare-a'].children.length, rows.length);
+  assert.equal(f['compare-b'].children.length, rows.length);
+  assert.ok(f.comparison.children.length>=3);
+  f['compare-b'].change(f['compare-a'].value);
+  assert.match(f.comparison.children[0].textContent,/different tools/);
+});

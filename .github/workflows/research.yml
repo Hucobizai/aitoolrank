@@ -6,6 +6,10 @@ on:
     - cron: '17 9 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: research-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -17,15 +21,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m compileall -q bot tests
       - run: python bot/research.py
       - run: python bot/approve_enrichment.py
       - run: python bot/enrich.py
       - run: python bot/build.py
       - run: cp site/tools.json docs/tools.json
       - run: python bot/generate_pages.py
+      - run: python -m unittest discover -s tests -v
       - name: Commit pending candidates
         run: |
           git config user.name "aitoolrank-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/review_queue.json data/enrichment_queue.json site/tools.json docs/tools.json docs/tools/ docs/sitemap.xml
+          git add data/tools.json data/review_queue.json data/enrichment_queue.json site/tools.json docs/tools.json docs/index.html docs/tools/ docs/sitemap.xml
           if ! git diff --cached --quiet; then git commit -m 'Update research review queue'; git push; fi

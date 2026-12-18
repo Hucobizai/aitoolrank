@@ -8,7 +8,9 @@ Requires Python 3.10+.
 
 ```bash
 python bot/build.py
-python -m http.server 8000 --directory site
+cp site/tools.json docs/tools.json
+python bot/generate_pages.py
+python -m http.server 8000 --directory docs
 ```
 
 Open http://localhost:8000 in your browser. **Do not** double-click `index.html`; browsers may block local JSON loading.
@@ -26,7 +28,7 @@ This accesses the public feeds listed in `data/sources.json`, and writes `data/r
 1. Inspect `data/review_queue.json` for newly discovered release announcements.
 2. Visit original sources and verify claims, product category, and pricing.
 3. Add or edit tool entries in `data/tools.json` with `status: "approved"` only after review. Set `score: null` until hands-on testing is complete.
-4. Run `python bot/build.py` to update `site/tools.json`.
+4. Run `python bot/build.py` to update `site/tools.json`, copy it to `docs/tools.json`, and run `python bot/generate_pages.py` to generate detail pages, the directory fallback, and sitemap.
 5. Commit changes to publish. The bot **never** automatically approves a listing, creates an unsupported rating, or writes affiliate links.
 
 ## Automated research on GitHub
@@ -37,15 +39,15 @@ The `.github/workflows/research.yml` workflow runs once daily (GitHub schedules 
 
 1. Create a GitHub account and a **public** repository, e.g. `aitoolrank`.
 2. Upload the files in this folder, preserving paths. You can use GitHub's **Add file → Upload files** interface, or Git locally.
-3. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/docs`. A prebuilt `docs/` directory is included. After editing `data/tools.json`, run `python bot/build.py` and copy updated `site/` files into `docs/` before committing.
+3. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/docs`. A prebuilt `docs/` directory is included. After editing `data/tools.json`, run `python bot/build.py`, copy only `site/tools.json` to `docs/tools.json`, and run `python bot/generate_pages.py` before committing. The `docs/` folder is the maintained public site; do not replace its homepage or script with the older prototype in `site/`.
 4. Open the Pages URL GitHub provides, typically `https://USERNAME.github.io/aitoolrank/`.
 
 ## Constraints and next steps
 
-- The directory currently includes a small **illustrative seed set**; summaries and pricing are not live-verified and should be reviewed before production launch.
+- The directory contains manually curated listings. The public pages show each catalog review date; pricing and features are not checked live and should be verified with the official provider.
 - The bot monitors release feeds, not the entire internet; it does not run a local language model or automatically test tools. This is intentional for a reliable $0 MVP.
 - `score: null` means **not tested/ranked**. Future rankings should include repeatable test cases, citations, test dates, and human editorial approval.
-- Feed hosts can rate-limit, move URLs, or change format. The bot logs failures.
+- Feed hosts can rate-limit, move URLs, or change format. The bot logs failures. The optional official-website enrichment fetch remains disabled; only explicitly approved enrichment suggestions may enter the catalog.
 - GitHub Pages is static hosting; no server-side personalized AI chatbot is included.
 - Free services may have quotas; no cloud infrastructure is deployed automatically from this archive.
 - Add an affiliate disclosure before monetizing, and a privacy policy before collecting visitor data.
@@ -53,5 +55,8 @@ The `.github/workflows/research.yml` workflow runs once daily (GitHub schedules 
 ## Tests
 
 ```bash
+python -m compileall -q bot tests
 python -m unittest discover -s tests -v
+python bot/test_safe_fetch.py
+node --test tests/test_directory.js
 ```

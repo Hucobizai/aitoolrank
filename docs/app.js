@@ -25,7 +25,7 @@ function render() {
   const term = q.value.toLocaleLowerCase().trim();
   const matches = tools.filter(t =>
     (!cat.value || t.category === cat.value) &&
-    [t.name, t.category, t.summary, ...(t.tags || [])]
+    [t.name, t.category, t.summary, ...(t.tags || []), ...(t.features || []), ...(t.best_for || [])]
       .join(' ').toLocaleLowerCase().includes(term)
   );
   cards.replaceChildren();
@@ -46,6 +46,20 @@ function render() {
     );
     cards.append(card);
   }
+}
+
+function populateCategories() {
+  const selection = cat.value;
+  const categories = [...new Set(tools.map(t => t.category))].sort((a, b) => a.localeCompare(b));
+  const all = el('option', '', 'All categories');
+  all.value = '';
+  cat.replaceChildren(all);
+  for (const category of categories) {
+    const option = el('option', '', category);
+    option.value = category;
+    cat.append(option);
+  }
+  cat.value = categories.includes(selection) ? selection : '';
 }
 
 q.addEventListener('input', render);
@@ -145,7 +159,92 @@ const profiles = {
 },
     needs: 'Account; free credits are limited.',
     budget: 'free-tier'
- }
+ },
+  crewai: {
+    tasks: ['agent'], levels: ['intermediate', 'advanced'],
+    reasons: { agent: 'Framework for multi-agent workflows and automation.' },
+    needs: 'Programming and compatible model/provider setup.', budget: 'free'
+  },
+  dify: {
+    tasks: ['agent', 'app'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { agent: 'Build AI workflows and agents.', app: 'Build AI-powered applications and workflows.' },
+    needs: 'Cloud account or self-hosted setup; model fees may apply.', budget: 'free-tier'
+  },
+  flowise: {
+    tasks: ['agent'], levels: ['intermediate', 'advanced'],
+    reasons: { agent: 'Visual builder for language-model applications and agent workflows.' },
+    needs: 'Self-hosted or managed setup and model/provider access.', budget: 'free'
+  },
+  n8n: {
+    tasks: ['agent'], levels: ['intermediate', 'advanced'],
+    reasons: { agent: 'Automates workflows with integrations and AI components.' },
+    needs: 'Self-hosted or managed setup; hosting and model costs may apply.', budget: 'free'
+  },
+  runway: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'Generates and edits creative video.' },
+    needs: 'Account; video generation uses credits.', budget: 'free-tier'
+  },
+  pika: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'AI video creation and editing.' },
+    needs: 'Account; verify current credit and plan requirements.', budget: 'variable'
+  },
+  kling: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'Creates videos from text and image prompts.' },
+    needs: 'Account; access and credit limits can change.', budget: 'variable'
+  },
+  luma: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'Generates and edits creative images and videos.' },
+    needs: 'Account; access and usage limits can change.', budget: 'variable'
+  },
+  heygen: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'Creates talking-avatar videos and presentations.' },
+    needs: 'Account; video and credit limits may apply.', budget: 'free-tier'
+  },
+  synthesia: {
+    tasks: ['media'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { media: 'Creates avatar-based training and educational videos.' },
+    needs: 'Account; verify monthly allowance and commercial terms.', budget: 'free-tier'
+  },
+  elevenlabs: {
+    tasks: ['audio'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { audio: 'Generates speech and supports audio and dubbing workflows.' },
+    needs: 'Account; usage limits and rights depend on the plan.', budget: 'free-tier'
+  },
+  suno: {
+    tasks: ['audio'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { audio: 'Generates and edits music from prompts.' },
+    needs: 'Account; the free tier does not include commercial-use rights in the catalog record.', budget: 'free-tier'
+  },
+  perplexity: {
+    tasks: ['research'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { research: 'Answers research questions with sourced web results.' },
+    needs: 'Account may be needed for advanced features; verify sources.', budget: 'free-tier'
+  },
+  notebooklm: {
+    tasks: ['research', 'writing'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { research: 'Explores and summarizes information from supplied sources.', writing: 'Organizes source material and helps summarize it.' },
+    needs: 'Account and source documents; limits vary.', budget: 'free-tier'
+  },
+  chatgpt: {
+    tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { writing: 'Conversational help with drafting, editing, and brainstorming.', research: 'Helps analyze sources and answer questions; check citations.', code: 'Helps write, explain, and debug code.' },
+    needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
+  },
+  claude: {
+    tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { writing: 'Conversational assistance for drafting and analysis.', research: 'Supports information analysis; check sources and results.', code: 'Helps with programming and reasoning about code.' },
+    needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
+  },
+  gemini: {
+    tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { writing: 'Conversational assistance for drafting and brainstorming.', research: 'Supports research and information analysis; verify answers.', code: 'Helps with software-development questions and code.' },
+    needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
+  }
 };
 
 const taskNames = {
@@ -153,7 +252,10 @@ const taskNames = {
   agent: 'AI agents',
   code: 'coding assistance',
 app: 'website and app building',
-  media: 'generative media'
+  media: 'generative media',
+  writing: 'writing and brainstorming',
+  research: 'research and source analysis',
+  audio: 'audio and music'
 };
 
 function renderFinder() {
@@ -183,7 +285,11 @@ const eligible = (budget === 'free'
   if (task === 'agent') {
     const priority = {
       langgraph: 0,
-      ollama: 1
+      dify: 1,
+      crewai: 2,
+      flowise: 3,
+      n8n: 4,
+      ollama: 9
     };
     return (priority[a.tool.id] ?? 99) -
            (priority[b.tool.id] ?? 99);
@@ -233,7 +339,7 @@ const eligible = (budget === 'free'
       box.append(el(
         'p',
         'muted',
-        'Free entry point: ' +
+        'Recorded pricing (verify current free entry point): ' +
         (t.pricing || 'Verify vendor pricing') +
         '. Limits, model fees, and hardware costs may apply.'
       ));
@@ -241,7 +347,7 @@ const eligible = (budget === 'free'
       box.append(el(
         'p',
         'muted',
-        'Pricing: ' + (t.pricing || 'Verify vendor pricing')
+        'Recorded pricing: ' + (t.pricing || 'Verify vendor pricing') + '. Verify current prices with the provider.'
       ));
     }
 
@@ -320,6 +426,7 @@ function renderComparison() {
       el('p', 'muted', 'Setup: ' +
         (p?.needs || 'Check official documentation')),
       el('p', 'muted', 'Tags: ' + (t.tags || []).join(', ')),
+      el('p', 'muted', 'Catalog review date: ' + (t.verified || 'Not recorded')),
       linkTo(t, 'Official source ↗')
     );
 
@@ -347,6 +454,7 @@ fetch('tools.json')
   .then(data => {
     if (!Array.isArray(data)) throw Error('Invalid tool database');
     tools = data.filter(t => t.status === 'approved');
+    populateCategories();
     render();
     populateComparison();
     renderFinder();
@@ -355,5 +463,5 @@ fetch('tools.json')
     count.textContent = 'Unavailable';
     empty.hidden = false;
     empty.textContent =
-      'Unable to load tools. Serve the site through a local web server.';
+      'Unable to load the tool directory. Refresh the page to try again.';
   });
