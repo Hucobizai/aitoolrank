@@ -689,5 +689,696 @@
     "best_for": [
       "People working in Google’s productivity ecosystem"
     ]
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "url": "https://zapier.com/",
+    "category": "AI Agents",
+    "summary": "Connect business apps and automate repeatable tasks without code.",
+    "pricing": "Free task allowance; multi-step workflows, premium apps and higher volumes require paid plans.",
+    "pricing_url": "https://zapier.com/pricing",
+    "tags": [
+      "automation",
+      "integrations",
+      "no-code"
+    ],
+    "features": [
+      "Trigger actions across connected apps",
+      "Set up automated workflows",
+      "Connect AI tools with business services"
+    ],
+    "best_for": [
+      "Small businesses connecting everyday apps",
+      "Operations teams automating routine work"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://zapier.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Automate a form submission into a spreadsheet and a draft email.",
+    "evaluation_tip": "Test using dummy records and calculate how many billable actions each workflow uses."
+  },
+  {
+    "id": "make",
+    "name": "Make",
+    "url": "https://www.make.com/",
+    "category": "AI Agents",
+    "summary": "Visual builder for app integrations, branching workflows and AI-powered automation.",
+    "pricing": "Free monthly credit allowance; paid plans expand usage and capabilities.",
+    "pricing_url": "https://www.make.com/pricing",
+    "tags": [
+      "automation",
+      "visual",
+      "integrations"
+    ],
+    "features": [
+      "Canvas-based workflow design",
+      "Branching and filtering",
+      "AI-assisted decisions and integrations",
+      "Execution logs"
+    ],
+    "best_for": [
+      "Operations teams designing multi-step automations",
+      "No-code workflow builders"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.make.com/ai-automation",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Route incoming requests through different processing steps according to their content.",
+    "evaluation_tip": "Use test records to validate each route, error behavior and credit consumption before enabling live actions."
+  },
+  {
+    "id": "pipedream",
+    "name": "Pipedream",
+    "url": "https://pipedream.com/",
+    "category": "AI Agents",
+    "summary": "Connect APIs and automate workflows with prebuilt integrations and custom code.",
+    "pricing": "Free development allowance; production volume and advanced features can require paid usage.",
+    "pricing_url": "https://pipedream.com/pricing",
+    "tags": [
+      "automation",
+      "api",
+      "code"
+    ],
+    "features": [
+      "Event-driven workflows",
+      "Prebuilt app integrations",
+      "Custom code steps"
+    ],
+    "best_for": [
+      "Developers combining APIs",
+      "Technical teams automating backend tasks"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://pipedream.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Transform an incoming webhook and send a validated record to another service.",
+    "evaluation_tip": "Check execution logs, retry behavior and secret handling with a simulated event."
+  },
+  {
+    "id": "botpress",
+    "name": "Botpress",
+    "url": "https://botpress.com/",
+    "category": "AI Agents",
+    "summary": "Build conversational AI agents for support and other customer-facing workflows.",
+    "pricing": "Free plan with limited conversations; paid plans expand capacity and AI usage.",
+    "pricing_url": "https://botpress.com/pricing",
+    "tags": [
+      "chatbot",
+      "customer-support",
+      "automation"
+    ],
+    "features": [
+      "Conversation agent builder",
+      "Website chat widget",
+      "Knowledge-based customer support"
+    ],
+    "best_for": [
+      "Small teams prototyping support bots",
+      "Product teams building conversational agents"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://botpress.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Draft a customer support assistant that answers from a controlled FAQ.",
+    "evaluation_tip": "Ask questions absent from the FAQ and require a clear escalation rather than an invented answer."
+  },
+  {
+    "id": "langflow",
+    "name": "Langflow",
+    "url": "https://www.langflow.org/",
+    "category": "AI Agents",
+    "summary": "Open-source visual environment for building language-model workflows and agents.",
+    "pricing": "Open-source software; hosting and model-provider fees may apply.",
+    "pricing_url": "https://docs.langflow.org/",
+    "tags": [
+      "visual",
+      "open-source",
+      "agents"
+    ],
+    "features": [
+      "Drag-and-drop flow components",
+      "Interactive playground",
+      "Reusable workflow APIs"
+    ],
+    "best_for": [
+      "Technical teams prototyping AI pipelines",
+      "Developers exploring visual agent workflows"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://docs.langflow.org/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Connect a model to source retrieval and test the resulting question-answering flow.",
+    "evaluation_tip": "Evaluate a known set of questions and measure retrieval accuracy, latency and provider usage."
+  },
+  {
+    "id": "windsurf",
+    "name": "Devin Desktop (formerly Windsurf)",
+    "url": "https://windsurf.com/editor",
+    "category": "Vibe Coding",
+    "summary": "AI-assisted development environment that evolved from the Windsurf editor.",
+    "pricing": "Free editor plan with limited agent quota; paid plans expand usage and model access.",
+    "pricing_url": "https://windsurf.com/account/upgrade-prompt",
+    "tags": [
+      "editor",
+      "IDE",
+      "coding"
+    ],
+    "features": [
+      "AI coding assistant",
+      "Inline code completion and edits",
+      "Agent-assisted development inside an IDE"
+    ],
+    "best_for": [
+      "Programmers seeking an AI-enabled editor",
+      "Developers handling multi-file changes"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://windsurf.com/editor",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Use editor-based assistance to implement a small feature in an existing project.",
+    "evaluation_tip": "Review all edited files, run tests and check whether the agent needs extra usage credits."
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "url": "https://v0.app/",
+    "category": "Vibe Coding",
+    "summary": "Generate and refine web applications and interfaces from prompts.",
+    "pricing": "Limited free usage; paid credits, deployment and hosting charges may apply.",
+    "pricing_url": "https://v0.app/pricing",
+    "tags": [
+      "web-app",
+      "design",
+      "frontend"
+    ],
+    "features": [
+      "Prompt-driven interface generation",
+      "Design tools for refinement",
+      "GitHub and Vercel workflow integration"
+    ],
+    "best_for": [
+      "Founders exploring a web app concept",
+      "Developers prototyping interfaces"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://v0.app/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Build a small responsive dashboard with representative test data.",
+    "evaluation_tip": "Inspect the generated code, accessibility and mobile layout; estimate hosting separately."
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "url": "https://cline.bot/",
+    "category": "Vibe Coding",
+    "summary": "Open-source coding agent with flexible model-provider selection.",
+    "pricing": "Free open-source extension; model inference billed by chosen provider or credits.",
+    "pricing_url": "https://cline.bot/pricing",
+    "tags": [
+      "open-source",
+      "IDE",
+      "agent"
+    ],
+    "features": [
+      "VS Code extension",
+      "Command-line interface",
+      "Bring your own model API key"
+    ],
+    "best_for": [
+      "Developers who want control over model selection",
+      "Technical teams evaluating code agents"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://cline.bot/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Make a scoped repository change with a chosen language model.",
+    "evaluation_tip": "Start with a separate branch, cap provider spending and inspect proposed commands and diffs."
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "url": "https://claude.com/product/claude-code",
+    "category": "Vibe Coding",
+    "summary": "AI coding agent for repository-aware development tasks.",
+    "pricing": "Available through eligible paid Claude plans or usage-based API access; limits vary.",
+    "pricing_url": "https://claude.com/pricing",
+    "tags": [
+      "terminal",
+      "repository",
+      "agent"
+    ],
+    "features": [
+      "Work with existing codebases",
+      "Implement and review changes",
+      "Terminal and IDE workflows"
+    ],
+    "best_for": [
+      "Developers tackling multi-file coding tasks",
+      "Teams automating repetitive maintenance"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://claude.com/product/claude-code",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Delegate a narrowly defined bug fix in an existing repository.",
+    "evaluation_tip": "Review the patch and command permissions, then run the project's tests before merging."
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "url": "https://chatgpt.com/codex/",
+    "category": "Vibe Coding",
+    "summary": "AI software engineering agent for implementing, reviewing and testing code.",
+    "pricing": "Limited trial access on some plans; paid ChatGPT plans offer expanded usage.",
+    "pricing_url": "https://chatgpt.com/codex/pricing/",
+    "tags": [
+      "coding",
+      "repository",
+      "agent"
+    ],
+    "features": [
+      "Delegate programming tasks",
+      "Work with repository context",
+      "Review code and run tests in supported environments"
+    ],
+    "best_for": [
+      "Developers working on existing repositories",
+      "Builders who want help implementing software changes"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://chatgpt.com/codex/pricing/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Assign a small feature with an acceptance test and inspect the resulting patch.",
+    "evaluation_tip": "Review every changed file, test failure cases and check usage before delegating larger tasks."
+  },
+  {
+    "id": "firefly",
+    "name": "Adobe Firefly",
+    "url": "https://www.adobe.com/products/firefly.html",
+    "category": "AI Video",
+    "summary": "Generative creative tools for images, video and other media.",
+    "pricing": "Limited free generations; paid plans expand credits and model access.",
+    "pricing_url": "https://www.adobe.com/products/firefly/plans.html",
+    "tags": [
+      "video",
+      "image",
+      "generative"
+    ],
+    "features": [
+      "Text-to-image creation",
+      "AI video generation",
+      "Generative editing"
+    ],
+    "best_for": [
+      "Creators producing visual concepts",
+      "Marketing teams making short creative assets"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.adobe.com/products/firefly/features.html",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Generate a short concept shot to test whether its visual style fits a campaign.",
+    "evaluation_tip": "Compare character or object consistency, revision costs and the intended usage rights."
+  },
+  {
+    "id": "capcut",
+    "name": "CapCut",
+    "url": "https://www.capcut.com/",
+    "category": "AI Video",
+    "summary": "Video editor with AI-assisted editing, captions and generative tools.",
+    "pricing": "Free editing tools; premium features and AI credits vary by plan, platform and region.",
+    "pricing_url": "https://www.capcut.com/pricing/",
+    "tags": [
+      "video-editing",
+      "shorts",
+      "captions"
+    ],
+    "features": [
+      "Timeline-based editing",
+      "Automatic captions",
+      "AI-assisted video creation"
+    ],
+    "best_for": [
+      "Short-form video creators",
+      "Small businesses editing social videos"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.capcut.com/tools/ai-video-generator",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Edit a vertical video using existing footage and add captions.",
+    "evaluation_tip": "Export a test clip to verify watermark, resolution, caption accuracy and asset licensing."
+  },
+  {
+    "id": "opusclip",
+    "name": "OpusClip",
+    "url": "https://www.opus.pro/",
+    "category": "AI Video",
+    "summary": "Repurpose longer videos into shorter, captioned clips.",
+    "pricing": "Free plan with limited processing and watermark restrictions; paid plans offer additional options.",
+    "pricing_url": "https://www.opus.pro/pricing",
+    "tags": [
+      "shorts",
+      "repurposing",
+      "captions"
+    ],
+    "features": [
+      "AI-assisted highlight selection",
+      "Automatic captions",
+      "Short-form reframing"
+    ],
+    "best_for": [
+      "Podcasters repurposing interviews",
+      "Creators producing social clips from long videos"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.opus.pro/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Extract several candidate shorts from an educational talk.",
+    "evaluation_tip": "Review context, subtitle accuracy and cut points; do not rely on an automated popularity score."
+  },
+  {
+    "id": "descript",
+    "name": "Descript",
+    "url": "https://www.descript.com/",
+    "category": "AI Video",
+    "summary": "Edit recorded video and audio through a text-based editing workflow.",
+    "pricing": "Free plan with limited media and AI usage; paid plans expand export and processing limits.",
+    "pricing_url": "https://www.descript.com/pricing",
+    "tags": [
+      "transcription",
+      "podcast",
+      "editing"
+    ],
+    "features": [
+      "Transcript-based editing",
+      "AI-assisted audio cleanup",
+      "Clip creation and caption workflows"
+    ],
+    "best_for": [
+      "Podcast editors",
+      "Creators editing spoken-word recordings"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.descript.com/tools/video-editor",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Remove mistakes and filler from an interview while reviewing the transcript.",
+    "evaluation_tip": "Compare the cleaned recording against the original for timing and words that may have been removed."
+  },
+  {
+    "id": "canva",
+    "name": "Canva Magic Studio",
+    "url": "https://www.canva.com/",
+    "category": "AI Video",
+    "summary": "AI-assisted design and video tools for assembling branded creative assets.",
+    "pricing": "Selected tools are available free; other AI capabilities and assets depend on plan and usage limits.",
+    "pricing_url": "https://www.canva.com/help/magic-video/",
+    "tags": [
+      "design",
+      "video",
+      "templates"
+    ],
+    "features": [
+      "Template-based video editing",
+      "AI-assisted assembly from images and clips",
+      "Editable designs"
+    ],
+    "best_for": [
+      "Small businesses creating social content",
+      "Beginners assembling promotional videos"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.canva.com/help/magic-video/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Combine product images and a short message into a branded social video.",
+    "evaluation_tip": "Check the final export, brand consistency, licensed elements and availability of the specific AI feature."
+  },
+  {
+    "id": "murf",
+    "name": "Murf",
+    "url": "https://murf.ai/",
+    "category": "AI Audio",
+    "summary": "Produce scripted voiceovers using synthetic voices in a browser-based studio.",
+    "pricing": "Limited free trial for voice generation; downloads require a paid plan.",
+    "pricing_url": "https://murf.ai/pricing",
+    "tags": [
+      "voiceover",
+      "text-to-speech",
+      "narration"
+    ],
+    "features": [
+      "Voice selection across languages",
+      "Script-based voice generation",
+      "Project previews"
+    ],
+    "best_for": [
+      "Training video producers",
+      "Creators evaluating narrated content"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://help.murf.ai/is-murf-free-to-use",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Preview a sample narration before choosing a voice for a course or video.",
+    "evaluation_tip": "Test names, technical terms and pacing; confirm download access and commercial terms before paying."
+  },
+  {
+    "id": "adobe-podcast",
+    "name": "Adobe Podcast",
+    "url": "https://podcast.adobe.com/",
+    "category": "AI Audio",
+    "summary": "Browser-based tools for improving spoken-word recordings and producing audio.",
+    "pricing": "Free speech enhancement with limits; premium plan expands formats and capabilities.",
+    "pricing_url": "https://podcast.adobe.com/en/plans",
+    "tags": [
+      "speech-enhancement",
+      "podcast",
+      "recording"
+    ],
+    "features": [
+      "Enhance Speech processing",
+      "Microphone checks",
+      "Browser-based recording and editing"
+    ],
+    "best_for": [
+      "Podcasters cleaning up voice recordings",
+      "Educators improving recorded narration"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://podcast.adobe.com/en/features",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Clean a short spoken-word recording made in a less-than-ideal room.",
+    "evaluation_tip": "Listen for processing artifacts and compare the original before applying enhancement to an entire show."
+  },
+  {
+    "id": "speechify-studio",
+    "name": "Speechify Studio",
+    "url": "https://speechify.com/studio/",
+    "category": "AI Audio",
+    "summary": "Create voiceovers and dubbing for projects using synthetic speech.",
+    "pricing": "Free Studio credits for evaluation, without commercial usage rights; paid plans expand rights and credits.",
+    "pricing_url": "https://speechify.com/pricing-studio/",
+    "tags": [
+      "voiceover",
+      "dubbing",
+      "text-to-speech"
+    ],
+    "features": [
+      "Voiceover studio",
+      "Dubbing studio",
+      "Voice-changing tools"
+    ],
+    "best_for": [
+      "Video creators evaluating narration",
+      "Teams adapting speech for multiple languages"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://speechify.com/pricing-studio/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Compare narration styles on a one-minute educational script.",
+    "evaluation_tip": "Check pronunciation, credit use and commercial rights; free Studio access is not a commercial license."
+  },
+  {
+    "id": "elicit",
+    "name": "Elicit",
+    "url": "https://elicit.com/",
+    "category": "AI Research",
+    "summary": "Search academic literature and organize evidence for research questions.",
+    "pricing": "Free limited research usage; paid plans expand reports, screening and structured evidence workflows.",
+    "pricing_url": "https://elicit.com/pricing",
+    "tags": [
+      "academic",
+      "literature-review",
+      "evidence"
+    ],
+    "features": [
+      "Academic paper discovery",
+      "Research reports and summaries",
+      "Structured evidence extraction"
+    ],
+    "best_for": [
+      "Students conducting literature searches",
+      "Researchers organizing studies"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://elicit.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Collect and compare papers addressing a clearly stated research question.",
+    "evaluation_tip": "Open the original studies; verify eligibility criteria, extracted values and missing evidence."
+  },
+  {
+    "id": "consensus",
+    "name": "Consensus",
+    "url": "https://consensus.app/",
+    "category": "AI Research",
+    "summary": "Search scientific publications and explore evidence-based answers.",
+    "pricing": "Free essential search with limited advanced usage; subscriptions expand allowances.",
+    "pricing_url": "https://help.consensus.app/en/articles/10087865-subscription-plans",
+    "tags": [
+      "scientific-papers",
+      "evidence",
+      "search"
+    ],
+    "features": [
+      "Scientific literature search",
+      "AI-assisted research summaries",
+      "Links to underlying publications"
+    ],
+    "best_for": [
+      "Readers checking research claims",
+      "Students starting evidence reviews"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://help.consensus.app/en/articles/10087865-subscription-plans",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Explore whether published studies support a specific claim.",
+    "evaluation_tip": "Check study populations, methods and disagreements; a summary is not a substitute for original papers."
+  },
+  {
+    "id": "scispace",
+    "name": "SciSpace",
+    "url": "https://scispace.com/",
+    "category": "AI Research",
+    "summary": "AI-assisted workflows for reading scientific articles and exploring literature.",
+    "pricing": "Usage limits and features vary by plan; verify current introductory and paid access.",
+    "pricing_url": "https://scispace.com/pricing",
+    "tags": [
+      "academic",
+      "pdf",
+      "literature-review"
+    ],
+    "features": [
+      "Literature exploration",
+      "Questions about research PDFs",
+      "Research reading and synthesis tools"
+    ],
+    "best_for": [
+      "Students reading technical papers",
+      "Researchers exploring unfamiliar topics"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://scispace.com/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Review a difficult methods section and trace explanations to the source document.",
+    "evaluation_tip": "Compare every important interpretation with the article and verify citations independently."
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "url": "https://copilot.cloud.microsoft/",
+    "category": "AI Assistants",
+    "summary": "General-purpose AI assistant for drafting, questions and web-supported exploration.",
+    "pricing": "Free general assistant; enhanced usage and Microsoft 365 integrations depend on eligible subscriptions.",
+    "pricing_url": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365",
+    "tags": [
+      "assistant",
+      "writing",
+      "web"
+    ],
+    "features": [
+      "Conversational drafting",
+      "Web-supported answers",
+      "Image generation in supported experiences"
+    ],
+    "best_for": [
+      "Everyday users exploring ideas",
+      "Workers drafting non-sensitive content"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Draft a short email and research background information for a project.",
+    "evaluation_tip": "Check linked sources, avoid entering confidential data and verify which Copilot product is included in your plan."
+  },
+  {
+    "id": "notion-ai",
+    "name": "Notion AI",
+    "url": "https://www.notion.com/product/ai",
+    "category": "AI Assistants",
+    "summary": "AI assistance within the Notion workspace for working with notes and team knowledge.",
+    "pricing": "Expanded AI capabilities require eligible paid plans; trial access and billing conditions vary.",
+    "pricing_url": "https://www.notion.com/pricing",
+    "tags": [
+      "workspace",
+      "notes",
+      "knowledge"
+    ],
+    "features": [
+      "Workspace writing assistance",
+      "Knowledge search and research features",
+      "AI-supported note workflows"
+    ],
+    "best_for": [
+      "Teams organizing internal knowledge",
+      "Users drafting from existing workspace notes"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.notion.com/help/paid-plan-trials",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Turn a set of project notes into a draft summary and identify follow-up questions.",
+    "evaluation_tip": "Check workspace permissions, missing context and trial renewal terms before activating paid access."
   }
 ]

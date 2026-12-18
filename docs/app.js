@@ -244,6 +244,353 @@ const profiles = {
     tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
     reasons: { writing: 'Conversational assistance for drafting and brainstorming.', research: 'Supports research and information analysis; verify answers.', code: 'Helps with software-development questions and code.' },
     needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
+  },
+  "zapier": {
+    "tasks": [
+      "agent"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "agent": "Connect business apps and automate repeatable tasks without code."
+    },
+    "needs": "Account and connected app permissions; task limits apply.",
+    "budget": "free-tier"
+  },
+  "make": {
+    "tasks": [
+      "agent"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "agent": "Visual builder for app integrations, branching workflows and AI-powered automation."
+    },
+    "needs": "Account and connected services; credits and model costs may apply.",
+    "budget": "free-tier"
+  },
+  "pipedream": {
+    "tasks": [
+      "agent"
+    ],
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "agent": "Connect APIs and automate workflows with prebuilt integrations and custom code."
+    },
+    "needs": "Account, API permissions and basic programming; execution limits apply.",
+    "budget": "free-tier"
+  },
+  "botpress": {
+    "tasks": [
+      "agent"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "agent": "Build conversational AI agents for support and other customer-facing workflows."
+    },
+    "needs": "Account, approved knowledge sources and monitored conversations.",
+    "budget": "free-tier"
+  },
+  "langflow": {
+    "tasks": [
+      "agent"
+    ],
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "agent": "Open-source visual environment for building language-model workflows and agents."
+    },
+    "needs": "Local or hosted setup and compatible model providers.",
+    "budget": "free"
+  },
+  "windsurf": {
+    "tasks": [
+      "code"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "code": "AI-assisted development environment that evolved from the Windsurf editor."
+    },
+    "needs": "Compatible computer and editor installation; check current plan and branding.",
+    "budget": "free-tier"
+  },
+  "v0": {
+    "tasks": [
+      "app"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "app": "Generate and refine web applications and interfaces from prompts."
+    },
+    "needs": "Account; verify credit usage and hosting requirements.",
+    "budget": "free-tier"
+  },
+  "cline": {
+    "tasks": [
+      "code"
+    ],
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "code": "Open-source coding agent with flexible model-provider selection."
+    },
+    "needs": "Supported editor or terminal, model configuration and potential inference charges.",
+    "budget": "variable"
+  },
+  "claude-code": {
+    "tasks": [
+      "code"
+    ],
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "code": "AI coding agent for repository-aware development tasks."
+    },
+    "needs": "Compatible environment and eligible plan or API access.",
+    "budget": "variable"
+  },
+  "codex": {
+    "tasks": [
+      "code"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "code": "AI software engineering agent for implementing, reviewing and testing code."
+    },
+    "needs": "Eligible ChatGPT plan or trial, repository access and a supported coding environment.",
+    "budget": "variable"
+  },
+  "firefly": {
+    "tasks": [
+      "media"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "media": "Generative creative tools for images, video and other media."
+    },
+    "needs": "Adobe account; generation credits and model restrictions apply.",
+    "budget": "free-tier"
+  },
+  "capcut": {
+    "tasks": [
+      "media"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "media": "Video editor with AI-assisted editing, captions and generative tools."
+    },
+    "needs": "Supported app or browser; feature availability varies.",
+    "budget": "free-tier"
+  },
+  "opusclip": {
+    "tasks": [
+      "media"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "media": "Repurpose longer videos into shorter, captioned clips."
+    },
+    "needs": "Source video and account; verify export limits.",
+    "budget": "free-tier"
+  },
+  "descript": {
+    "tasks": [
+      "media",
+      "audio"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "media": "Edit recorded video and audio through a text-based editing workflow.",
+      "audio": "Edit recorded video and audio through a text-based editing workflow."
+    },
+    "needs": "Account and source recordings; media hours and AI credits apply.",
+    "budget": "free-tier"
+  },
+  "canva": {
+    "tasks": [
+      "media"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "media": "AI-assisted design and video tools for assembling branded creative assets."
+    },
+    "needs": "Canva account and source media; limits differ across features.",
+    "budget": "free-tier"
+  },
+  "murf": {
+    "tasks": [
+      "audio"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "audio": "Produce scripted voiceovers using synthetic voices in a browser-based studio."
+    },
+    "needs": "Account; paid download access and plan rights must be checked.",
+    "budget": "variable"
+  },
+  "adobe-podcast": {
+    "tasks": [
+      "audio"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "audio": "Browser-based tools for improving spoken-word recordings and producing audio."
+    },
+    "needs": "Supported audio file or microphone and account; check upload limits.",
+    "budget": "free-tier"
+  },
+  "speechify-studio": {
+    "tasks": [
+      "audio"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "audio": "Create voiceovers and dubbing for projects using synthetic speech."
+    },
+    "needs": "Studio account; verify rights for the intended publication.",
+    "budget": "free-tier"
+  },
+  "elicit": {
+    "tasks": [
+      "research"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "research": "Search academic literature and organize evidence for research questions."
+    },
+    "needs": "Account and relevant source access; research allowances vary.",
+    "budget": "free-tier"
+  },
+  "consensus": {
+    "tasks": [
+      "research"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "research": "Search scientific publications and explore evidence-based answers."
+    },
+    "needs": "Account for some features; verify study quality and full-text access.",
+    "budget": "free-tier"
+  },
+  "scispace": {
+    "tasks": [
+      "research"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "research": "AI-assisted workflows for reading scientific articles and exploring literature."
+    },
+    "needs": "Account and access to relevant papers; confirm plan limits.",
+    "budget": "variable"
+  },
+  "microsoft-copilot": {
+    "tasks": [
+      "writing",
+      "research"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "writing": "General-purpose AI assistant for drafting, questions and web-supported exploration.",
+      "research": "General-purpose AI assistant for drafting, questions and web-supported exploration."
+    },
+    "needs": "Account or supported access; product and organization settings vary.",
+    "budget": "free-tier"
+  },
+  "notion-ai": {
+    "tasks": [
+      "writing",
+      "research"
+    ],
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "reasons": {
+      "writing": "AI assistance within the Notion workspace for working with notes and team knowledge.",
+      "research": "AI assistance within the Notion workspace for working with notes and team knowledge."
+    },
+    "needs": "Notion workspace; confirm AI entitlement, permissions and data controls.",
+    "budget": "variable"
   }
 };
 
@@ -401,7 +748,13 @@ function renderComparison() {
     'langgraph|ollama':
       'These tools complement each other: LangGraph orchestrates agent workflows, while Ollama can provide locally served models.',
     'aider|continue':
-      'Both help with coding. Continue is designed around editor workflows; Aider focuses on terminal-based pair programming.'
+      'Both help with coding. Continue is designed around editor workflows; Aider focuses on terminal-based pair programming.',
+    "make|zapier": "Both connect business apps. Make emphasizes visual, branching workflows; Zapier focuses on automating actions across connected services. Compare the task or credit cost of your actual workflow.",
+    "lovable|v0": "Both help generate web apps from prompts. Compare the generated code, design refinement, export path and deployment requirements on the same prototype.",
+    "claude-code|codex": "Both are repository-focused coding agents. Test the same scoped change and compare review effort, permissions, test results and plan limits.",
+    "consensus|elicit": "Both explore academic literature. Consensus is oriented toward finding research evidence for questions; Elicit supports organizing and extracting evidence across papers. Verify primary studies.",
+    "descript|opusclip": "Descript helps edit a recording through its transcript; OpusClip focuses on extracting short clips from longer videos. Compare the output on the same recording.",
+    "elevenlabs|murf": "Both offer synthetic speech. Compare pronunciation on a sample script, editing control, download access and rights for the intended publication."
   };
 
   const key = [a.id, b.id].sort().join('|');
