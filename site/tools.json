@@ -1079,7 +1079,8 @@
     "editorial_source": "https://www.opus.pro/pricing",
     "editorial_reviewed": "2026-12-18",
     "use_case": "Extract several candidate shorts from an educational talk.",
-    "evaluation_tip": "Review context, subtitle accuracy and cut points; do not rely on an automated popularity score."
+    "evaluation_tip": "Review context, subtitle accuracy and cut points; do not rely on an automated popularity score.",
+    "affiliate_url": "https://opus.pro/?via=tylerrz"
   },
   {
     "id": "descript",
