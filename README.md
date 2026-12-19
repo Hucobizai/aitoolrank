@@ -35,6 +35,23 @@ This accesses the public feeds listed in `data/sources.json`, and writes `data/r
 
 The `.github/workflows/research.yml` workflow runs once daily (GitHub schedules are not guaranteed exact), and can be triggered manually from the Actions tab. It commits pending candidates to the repository. GitHub Actions minutes and permissions are subject to plan/repository limits. For zero-cost simplicity, use a **public** repository, where standard hosted Actions and GitHub Pages are typically free under current platform terms. Review third-party GitHub Actions before using them in sensitive repositories.
 
+## Editorial maintenance and reporting
+
+Run `python bot/editorial_audit.py` for a read-only review backlog (or
+`python bot/editorial_audit.py --json` for structured counts). The default
+30-day review threshold can be changed with `--max-age-days`; use
+`--as-of YYYY-MM-DD` for a reproducible snapshot. The report identifies
+missing review metadata and official references, incomplete tool descriptions,
+and approved tools without a focused guide. Pending release announcements and
+enrichment suggestions are counted separately from published listings.
+
+Launch checks and the existing daily research workflow append the Markdown
+report to their GitHub Actions job summaries. The audit needs no credentials,
+network calls or new paid services. It never approves queue entries, visits
+affiliate links, assigns ratings, changes the catalog or verifies source claims
+by itself. Review flagged items using the provider's official information, then
+make intentional editorial updates through the existing publication controls.
+
 ## Publish the website for free
 
 Production hosting: Cloudflare Pages, GitHub repository `Hucobizai/aitoolrank`, branch `main`, framework preset None, empty build command, build output directory `docs`. The preferred public address is https://toolpickindex.com/. The legacy `site/` folder is only a prototype and not the production output.
