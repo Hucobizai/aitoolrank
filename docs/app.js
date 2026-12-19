@@ -132,7 +132,7 @@ const profiles = {
     tasks: ['code'],
     levels: ['beginner', 'intermediate', 'advanced'],
     reasons: {
-      code: 'AI-focused code editor with chat and agent features.'
+      code: 'AI-focused coding environment and agent workflows (formerly Cursor).'
     },
     needs: 'Install the editor; usage limits depend on plan.',
     budget: 'free-tier'

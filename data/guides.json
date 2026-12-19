@@ -36,13 +36,40 @@
     "category": "Vibe Coding",
     "title": "AI coding and app-building tools",
     "description": "Choose between AI code editors, terminal coding agents and prompt-driven app builders.",
-    "intro": "Start with your existing skill level and the kind of product you want to build. An editor or terminal assistant is often appropriate for an established codebase. A browser-based builder may be more convenient when testing a new app idea, but generated code still needs review. For repository-level coding agents, choose a small change and require test results and a reviewable patch.",
+    "intro": "Start with your existing skill level and the kind of product you want to build. An editor or terminal assistant is often appropriate for an established codebase. A browser-based builder may be more convenient when testing a new app idea, but generated code still needs review. For repository-level coding agents, choose a small change and require test results and a reviewable patch. Cursor is now branded Grok Build; the existing profile keeps the former name so you can locate it. Compare terminal agents and customizable editor extensions separately from prompt-driven application builders.",
     "checks": [
       "Check whether you can export, inspect and maintain the code.",
       "Compare token or credit usage, hosting charges and deployment limits separately.",
       "Use test data and review authentication, authorization and secrets before launch."
     ],
-    "trial": "Ask two relevant tools to implement the same small change on a separate branch or disposable prototype. Run the same tests and record the time spent correcting mistakes."
+    "trial": "Ask two relevant tools to implement the same small change on a separate branch or disposable prototype. Run the same tests and record the time spent correcting mistakes.",
+    "reviewed": "2026-12-19",
+    "sources": [
+      {
+        "label": "Provider announcement: Cursor becomes Grok Build on November 30",
+        "url": "https://grok.com/news/cursor-is-now-grok-build"
+      },
+      {
+        "label": "GitHub Copilot documentation: editor quick start",
+        "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide"
+      },
+      {
+        "label": "Aider documentation: repository context map",
+        "url": "https://aider.chat/docs/repomap.html"
+      },
+      {
+        "label": "Continue documentation: editor feature tutorial",
+        "url": "https://docs.continue.dev/ide-extensions/quick-start"
+      },
+      {
+        "label": "Bolt documentation: planning and prompting",
+        "url": "https://support.bolt.new/prompting"
+      },
+      {
+        "label": "Replit documentation: agent overview",
+        "url": "https://docs.replit.com/features/agent/overview"
+      }
+    ]
   },
   {
     "id": "ai-video",
@@ -275,15 +302,15 @@
   {
     "id": "cursor-vs-github-copilot",
     "category": "Vibe Coding",
-    "title": "Cursor vs GitHub Copilot: AI coding in your editor",
-    "description": "Compare AI-assisted editors, coding workflows, setup, model usage and review effort in Cursor and GitHub Copilot.",
-    "intro": "If you already develop inside an editor, changing environments may cost more time than a coding assistant saves. Cursor provides an AI-focused editor; GitHub Copilot integrates with supported developer tools and GitHub workflows. The fairest comparison uses an existing repository and the same change request.",
+    "title": "Grok Build (formerly Cursor) vs GitHub Copilot: AI coding workflows",
+    "description": "Compare the renamed Cursor desktop coding environment with GitHub Copilot for editor and agent workflows, setup and review effort.",
+    "intro": "Cursor became Grok Build on November 30, 2026, according to the provider. It continues the AI-focused desktop product alongside a terminal interface; GitHub Copilot integrates with supported developer tools and GitHub workflows. Compare them in the context of one existing repository and the same change request rather than choosing by brand.",
     "tool_ids": [
       "cursor",
       "github-copilot"
     ],
     "fits": {
-      "cursor": "Consider if switching to an AI-focused editor suits your development process; test extensions, agent actions and quota.",
+      "cursor": "Consider the Grok Build desktop environment if switching editors or managing dedicated agent sessions suits your process. For existing Cursor users, confirm account migration and current plan limits.",
       "github-copilot": "Consider if your supported editor or GitHub workflow is already central to your team's work; review plan eligibility and usage."
     },
     "sections": [
@@ -293,7 +320,7 @@
       },
       {
         "heading": "Preserve the development environment",
-        "body": "Check extensions, linting, formatting, debugging and shortcuts used in a normal day. Verify the workflow works in a disposable clone. Inspect whether model access, remote execution or particular features depend on your chosen plan."
+        "body": "Check extensions, linting, formatting, debugging and shortcuts used in a normal day. Existing Cursor users should also check their sign-in and project settings after the rename. Verify the workflow in a disposable clone, including whether model access, remote execution or particular features depend on the chosen plan."
       },
       {
         "heading": "Review code and permissions",
@@ -307,7 +334,21 @@
     ],
     "trial": "Use identical copies of a small repository to implement a validation error. Add a failing test first, ask each assistant to fix it, and compare the tests, diff size, correction time and relevant usage limits.",
     "decision": "Prefer the assistant that fits your existing workflow and produces the most maintainable change in your own test.",
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-19",
+    "sources": [
+      {
+        "label": "Provider announcement: Cursor becomes Grok Build on November 30",
+        "url": "https://grok.com/news/cursor-is-now-grok-build"
+      },
+      {
+        "label": "Grok Build documentation: agent workflow",
+        "url": "https://docs.grok.com/build/agents-window/agent/overview"
+      },
+      {
+        "label": "GitHub Copilot documentation: editor quick start",
+        "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide"
+      }
+    ]
   },
   {
     "id": "claude-code-vs-codex",
@@ -369,7 +410,7 @@
       },
       {
         "heading": "Inspect ownership and portability",
-        "body": "Check whether the source can be inspected, exported and maintained using your tools. Find which services the generated app depends on. Verify that a second developer could run it using documented steps and no hidden credentials."
+        "body": "Inspect the source code and how the builder keeps changes in sync. Lovable documents two-way synchronization with a linked GitHub repository; v0 documents branch-based GitHub workflows. Bolt offers planning before implementation. Check that your particular project exports or syncs as expected, and ask another developer to run it using documented steps and no private credentials."
       },
       {
         "heading": "Separate build cost from operating cost",
@@ -383,7 +424,25 @@
     ],
     "trial": "Give all three builders the same task-dashboard brief, sample data and time budget. Record whether the core interactions work, whether source code is accessible, how many revisions are needed and any estimated ongoing costs.",
     "decision": "Pick the builder that delivers a maintainable functional prototype with the least unresolved deployment work.",
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-19",
+    "sources": [
+      {
+        "label": "Bolt documentation: planning and prompting",
+        "url": "https://support.bolt.new/prompting"
+      },
+      {
+        "label": "Bolt documentation: build and preview a project",
+        "url": "https://support.bolt.new/get-started/quickstart"
+      },
+      {
+        "label": "Lovable documentation: GitHub code synchronization",
+        "url": "https://docs.lovable.dev/integrations/github"
+      },
+      {
+        "label": "v0 documentation: GitHub branches and pull requests",
+        "url": "https://v0.app/docs/github"
+      }
+    ]
   },
   {
     "id": "ai-video-generators-short-films",
@@ -1181,6 +1240,76 @@
       {
         "label": "Perplexity: Search and Deep Research modes",
         "url": "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search"
+      }
+    ]
+  },
+  {
+    "id": "aider-vs-cline-vs-continue",
+    "category": "Vibe Coding",
+    "title": "Aider vs Cline vs Continue: terminal and editor AI coding assistants",
+    "description": "Compare repository context, editor integrations, model setup, human review and the real cost of using configurable coding assistants.",
+    "intro": "Developers who already have a repository often need targeted assistance rather than a new application builder. Aider is terminal-oriented, Cline offers agent workflows in editors and a terminal, and Continue provides different modes inside supported IDEs. These tools differ in how they gather context and how much control you retain over edits. This guide is based on provider documentation, not a measured performance benchmark.",
+    "tool_ids": [
+      "aider",
+      "cline",
+      "continue"
+    ],
+    "fits": {
+      "aider": "Consider if you work in a terminal and review Git history regularly. Its repository map helps a model locate related code. Inspect automatic commit settings before starting.",
+      "cline": "Consider for a multi-step task with visible command and file-edit approval. Choose a supported model and keep automatic permissions narrow.",
+      "continue": "Consider when suggestions, focused edits and chat inside your editor are more important than delegating entire tasks. Confirm model capabilities for Plan or Agent mode."
+    },
+    "sections": [
+      {
+        "heading": "Use the workflow you already know",
+        "body": "A terminal-first developer may prefer Aider; an editor-first developer may want Cline or Continue. Try completing a task without switching environments. Note how much time goes to selecting files, supplying context and reviewing output."
+      },
+      {
+        "heading": "Separate planning from permission to change files",
+        "body": "Start by asking the assistant to explain the failing test and outline a fix. Do not permit production credentials, writes outside the disposable workspace or unsupervised dependency installation. Require explicit review for commands and inspect every changed file."
+      },
+      {
+        "heading": "Choose models deliberately",
+        "body": "Check which models and providers work with your chosen interface and whether your model supports any tool calls needed for the task. A cheap model that requires several corrections may not save money. Compare total usage for a successfully reviewed fix, rather than an advertised cost per token alone."
+      },
+      {
+        "heading": "Make the review repeatable",
+        "body": "Copy a small public or synthetic repository onto three branches. Add a deterministic failing test for incorrect date input. Give each assistant the same requirement and restrict changes to the function and its tests. Run the existing suite afterward and inspect the diff."
+      },
+      {
+        "heading": "Measure the time that matters",
+        "body": "Record setup time, total requests, command approvals, test outcome, unwanted files changed and manual corrections. Include any provider fees or local hardware costs if relevant. A tool that passes the test without expanding scope is more valuable than one that generates a larger patch."
+      }
+    ],
+    "checks": [
+      "Choose an interface and compatible model before testing.",
+      "Confirm data processing locations and provider settings; not every model runs locally.",
+      "Keep command approvals and spending limits explicit.",
+      "Compare reviewed patches rather than promises."
+    ],
+    "trial": "Use three disposable copies of the same sample repository. Ask each tool to fix the same failing validation test with an identical time budget. Record whether tests pass, number of unnecessary changes, review time and usage cost. Repeat with a second task before making a long-term choice.",
+    "decision": "Choose Aider for a terminal-first Git workflow, Cline if delegated file and command actions suit your approval process, or Continue if you prefer configurable editor assistance. Confirm fit using your own repeatable trial.",
+    "reviewed": "2026-12-19",
+    "sources": [
+      {
+        "label": "Aider documentation: repository context map",
+        "url": "https://aider.chat/docs/repomap.html"
+      },
+      {
+        "label": "Aider documentation: Git integration",
+        "url": "https://aider.chat/docs/git.html"
+      },
+      {
+        "label": "Cline documentation: applications and agent capabilities",
+        "url": "https://docs.cline.bot/cline-overview"
+      },
+      {
+        "label": "Continue documentation: editor feature tutorial",
+        "url": "https://docs.continue.dev/ide-extensions/quick-start"
+      },
+      {
+        "label": "Continue documentation: model and tool requirements",
+        "url": "https://docs.continue.dev/ide-extensions/agent/quick-start"
       }
     ]
   }
