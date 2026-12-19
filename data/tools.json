@@ -1397,5 +1397,166 @@
     "editorial_reviewed": "2026-12-18",
     "use_case": "Turn a set of project notes into a draft summary and identify follow-up questions.",
     "evaluation_tip": "Check workspace permissions, missing context and trial renewal terms before activating paid access."
+  },
+  {
+    "id": "otter",
+    "name": "Otter.ai",
+    "url": "https://otter.ai/",
+    "category": "AI Audio",
+    "summary": "Capture spoken meetings as transcripts, with searchable notes and speaker identification.",
+    "pricing": "Free Basic plan with monthly transcription and file-import limits; paid plans available",
+    "pricing_url": "https://otter.ai/pricing",
+    "tags": [
+      "meetings",
+      "transcription",
+      "notes",
+      "speech-to-text"
+    ],
+    "features": [
+      "Live speech recognition",
+      "Speaker labeling",
+      "Supported video-meeting integrations",
+      "Audio playback and meeting discussion search"
+    ],
+    "best_for": [
+      "Individuals who need a searchable record of meetings",
+      "Teams evaluating meeting note workflows"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://otter.ai/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Taking notes during recurring calls or reviewing a supported audio import.",
+    "evaluation_tip": "Check how accurately names, technical terms and speaker assignments are captured. Confirm maximum call length, file import limits, and who receives the notes."
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom",
+    "url": "https://www.fathom.ai/",
+    "category": "AI Audio",
+    "summary": "Capture online meetings and review summaries, transcripts and selected moments.",
+    "pricing": "Free individual plan; advanced summaries, task extraction and shared team workflows have paid options",
+    "pricing_url": "https://www.fathom.ai/pricing",
+    "tags": [
+      "meetings",
+      "recording",
+      "notes",
+      "summaries"
+    ],
+    "features": [
+      "Video meeting capture",
+      "Searchable meeting text",
+      "Automatically generated recaps",
+      "Shareable meeting excerpts"
+    ],
+    "best_for": [
+      "Frequent online meeting participants",
+      "Small teams comparing shared call-review workflows"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://www.fathom.ai/pricing",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Reviewing a recurring customer or project call with the participants’ permission.",
+    "evaluation_tip": "Use one permitted test call to check capture compatibility, summary accuracy, highlight sharing and the actual cost of team seats."
+  },
+  {
+    "id": "fireflies",
+    "name": "Fireflies.ai",
+    "url": "https://fireflies.ai/",
+    "category": "AI Audio",
+    "summary": "Record, transcribe and search supported meetings across a shared workspace.",
+    "pricing": "Free access with storage and summary limits; some transcription allowances depend on capture and sharing settings; paid tiers available",
+    "pricing_url": "https://fireflies.ai/pricing",
+    "tags": [
+      "meetings",
+      "transcription",
+      "search",
+      "summaries"
+    ],
+    "features": [
+      "Recorded-call transcription",
+      "Search across meeting text",
+      "Audio and video file import",
+      "Meeting recaps and workflow integrations on applicable plans"
+    ],
+    "best_for": [
+      "Teams with many recurring meetings",
+      "Users comparing searchable archives and integrations"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://guide.fireflies.ai/articles/6176608577-learn-about-fireflies-free-plan-features",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Maintaining a searchable record of agreed project decisions across permitted meetings.",
+    "evaluation_tip": "Check the actual free-plan eligibility, storage limits, auto-join and recap recipients. Do not enable broad sharing solely to obtain a greater allowance."
+  },
+  {
+    "id": "krisp",
+    "name": "Krisp",
+    "url": "https://krisp.ai/",
+    "category": "AI Audio",
+    "summary": "Improve live call audio and generate meeting notes using the Krisp Work application.",
+    "pricing": "Seven-day free trial listed for Krisp Work; recurring paid plans thereafter",
+    "pricing_url": "https://krisp.ai/pricing/",
+    "tags": [
+      "meetings",
+      "noise cancellation",
+      "transcription",
+      "voice"
+    ],
+    "features": [
+      "Live background-noise reduction",
+      "Meeting transcription without a separate joining bot",
+      "Meeting recording and recap generation",
+      "Notes for supported in-person meeting workflows"
+    ],
+    "best_for": [
+      "Remote workers in noisy environments",
+      "Teams comparing non-bot meeting capture"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://krisp.ai/pricing/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Reducing distracting call audio while evaluating a note-taking workflow.",
+    "evaluation_tip": "Test with ordinary background noise and the intended microphone. Confirm capture settings, participant notification, retention and price after the trial."
+  },
+  {
+    "id": "whisper",
+    "name": "OpenAI Whisper",
+    "url": "https://github.com/openai/whisper",
+    "category": "AI Audio",
+    "summary": "Open-source speech recognition for transcribing prerecorded audio using locally installed models.",
+    "pricing": "MIT-licensed code and model weights; local hardware and setup costs may apply",
+    "pricing_url": "https://github.com/openai/whisper#license",
+    "tags": [
+      "speech-to-text",
+      "local",
+      "transcription",
+      "open-source",
+      "captions"
+    ],
+    "features": [
+      "Multilingual speech recognition",
+      "Speech-to-English translation with compatible models",
+      "Local command-line and Python workflows",
+      "Multiple model sizes with different compute requirements"
+    ],
+    "best_for": [
+      "Technical users who want local transcription",
+      "Creators preparing transcripts or captions from recordings"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://github.com/openai/whisper",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Transcribing a file locally without using a separate hosted transcription service.",
+    "evaluation_tip": "Compare two models on the same permitted sample, measure correction time and verify local execution. Speaker attribution may need a separate workflow."
   }
 ]

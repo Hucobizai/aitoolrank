@@ -393,7 +393,7 @@ def main():
     for category in dict.fromkeys(g["category"] for g in active_guides):
         category_guides = [g for g in active_guides if g["category"] == category]
         label = {"AI Agents": "Agents & automation", "Vibe Coding": "Coding & app building",
-                 "AI Video": "Video & creative work", "AI Audio": "Audio & voice",
+                 "AI Video": "Video & creative work", "AI Audio": "Audio, voice & transcription",
                  "AI Research": "Research & analysis", "AI Assistants": "General AI assistants"}.get(category, category)
         groups.append(f'<section class="guide-group"><h3>{escape(label)}</h3><div class="guide-grid">'
                       + guide_links(category_guides, "guides/") + '</div></section>')

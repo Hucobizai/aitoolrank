@@ -41,15 +41,15 @@
   {
     "id": "ai-audio",
     "category": "AI Audio",
-    "title": "AI voice and music tools",
-    "description": "Compare voice generation, narration, dubbing and prompt-driven music creation.",
-    "intro": "Spoken audio and generated music serve different needs. Choose the required output before evaluating the generation allowance. Audio quality matters, but so do editing flexibility, pronunciation, permission and license terms.",
+    "title": "AI voice, meeting transcription and music tools",
+    "description": "Compare voice generation, spoken audio editing, meeting notes, transcription and music creation.",
+    "intro": "Spoken audio, meeting notes and generated music solve different problems. Identify whether you need to create sound, clean a recording or turn speech into text. Compare the workflow, editing effort, data handling and real cost instead of treating these different tools as a single ranking.",
     "checks": [
-      "Check voice permissions, commercial licenses and attribution requirements.",
-      "Compare the cost of useful finished minutes rather than credits alone.",
-      "Listen on headphones and speakers and check how the audio fits the final edit."
+      "Verify permissions for any recording, voice, or material you use and check the intended output rights.",
+      "Compare cost per accepted minute or useful meeting instead of credits alone.",
+      "For transcripts, check names, numbers and speaker assignments against the original audio. For generated sound, listen on both headphones and speakers."
     ],
-    "trial": "Create a short narration or a music cue for a real project brief, then compare pronunciation or musical structure, editing effort and rights for the specific output."
+    "trial": "Choose one short project brief: narration, music, a permitted meeting, or prerecorded audio. Assess the actual output, correction time, plan limits, and handling of the source material."
   },
   {
     "id": "ai-research",
@@ -750,6 +750,140 @@
       {
         "label": "Flowise documentation: document stores",
         "url": "https://docs.flowiseai.com/using-flowise/document-stores"
+      }
+    ]
+  },
+  {
+    "id": "ai-meeting-note-takers",
+    "category": "AI Audio",
+    "title": "AI meeting note takers: Otter, Fathom, Fireflies and Krisp",
+    "description": "Compare meeting transcription, action-item review, capture methods, free-plan limits and safe sharing before choosing a meeting assistant.",
+    "intro": "The right note taker depends on what happens after the meeting. A freelancer may need a recap to review alone; a project team may need a searchable decision archive. A clear recording and sharing policy matters just as much as transcript quality. This guide offers an evaluation workflow rather than a performance ranking.",
+    "tool_ids": [
+      "otter",
+      "fathom",
+      "fireflies",
+      "krisp"
+    ],
+    "fits": {
+      "otter": "Consider for live notes and speaker labels. Check the allowance on the Basic plan and the maximum length of your typical meeting.",
+      "fathom": "Consider for frequent online calls and quick recaps. Verify what the individual plan includes versus advanced team task and sharing features.",
+      "fireflies": "Consider for a searchable multi-meeting archive. Check storage, auto-join behavior, recap distribution and conditional free transcription eligibility.",
+      "krisp": "Consider when call noise or a separate joining bot is a concern. Check whether your capture setup works and the recurring plan cost after the trial."
+    },
+    "sections": [
+      {
+        "heading": "1. Choose the capture approach first",
+        "body": "List the meeting platforms you actually use, the typical call length and whether people join from a desktop or phone. Verify the capture method for each candidate. Some products join as a meeting participant; others capture via a local application. A bot-free capture method still records or transcribes other people and is not a substitute for permission. Start only with a planned test where all participants agree to recording and know who can access the output."
+      },
+      {
+        "heading": "2. Compare total cost, not a free-plan headline",
+        "body": "Estimate monthly minutes: eight 45-minute meetings consume 360 minutes before any calls are repeated or imported. At review time Otter lists 300 monthly transcription minutes on Basic. Fathom lists an individual free tier with recordings and transcript access; inspect advanced summary and team requirements. Fireflies distinguishes capture modes and has limited free storage and AI summaries; the default allowance is conditional. Krisp advertises a time-limited Work trial, not a permanent free plan. Check the current provider pages and multiply paid seat costs by the number of people who actually need them."
+      },
+      {
+        "heading": "3. Use a controlled comparison call",
+        "body": "Record the same permitted 10-minute mock project meeting for each candidate where possible. Use two speakers, five named tasks, several dates and quantities, a correction to an earlier statement and one deliberately unresolved decision. Prepare a manual reference. Count correctly attributed commitments, wrong names and numbers, mistaken speaker assignments, and any task invented by the summary. Measure the time needed to correct the output."
+      },
+      {
+        "heading": "4. Protect the sharing boundary",
+        "body": "Review automatic meeting attendance, calendar permissions, recap recipients, storage limits, deletion and export controls. Begin with automatic joining disabled if the product permits it. Prefer private review before sharing a recap. Do not enable distribution to every invitee just to extend a free allowance. Keep sensitive or confidential calls out of a trial unless your organization has approved the tool and data handling."
+      },
+      {
+        "heading": "5. Turn notes into confirmed action items",
+        "body": "Use a short review template with decision, source excerpt, task, named owner, due date and confirmation status. Mark an action as unconfirmed if the speaker did not agree to it. Keep the manually reviewed version as the source of truth, then share only with the agreed audience. Check whether the product actually reduces note-taking time over four meetings before buying seats."
+      }
+    ],
+    "checks": [
+      "Check whether the tool captures your real meeting platform and devices.",
+      "Review free-plan conditions, monthly minutes, storage, AI credits and seat requirements.",
+      "Confirm participant notice, permission and sharing rules; avoid automatic distribution before review.",
+      "Measure names, numbers, speaker labels and commitments using the same test."
+    ],
+    "trial": "Use the 10-minute mock meeting with five explicit commitments. Record setup time, correctly captured action items, unsupported claims, correction minutes and plan cost. Require human review for every owner and due date; do not mistake a generated summary for a confirmed commitment.",
+    "decision": "Choose a meeting assistant whose capture method and sharing controls fit your team. For a single user, verify the current free allowance before paying; for a team, test shared review and administration. Avoid choosing based on nominal transcription volume alone.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Otter: official plans and allowances",
+        "url": "https://otter.ai/pricing"
+      },
+      {
+        "label": "Fathom: individual and team plans",
+        "url": "https://www.fathom.ai/pricing"
+      },
+      {
+        "label": "Fireflies: plans",
+        "url": "https://fireflies.ai/pricing"
+      },
+      {
+        "label": "Fireflies: free-tier eligibility details",
+        "url": "https://guide.fireflies.ai/articles/6176608577-learn-about-fireflies-free-plan-features"
+      },
+      {
+        "label": "Krisp: Work trial and plans",
+        "url": "https://krisp.ai/pricing/"
+      }
+    ]
+  },
+  {
+    "id": "transcribe-recordings-to-text",
+    "category": "AI Audio",
+    "title": "How to transcribe audio recordings: Whisper, Otter and Descript",
+    "description": "Choose between a local model, hosted transcription and text-based media editing. Evaluate transcript accuracy, correction effort and publishing workflow.",
+    "intro": "A transcript is useful only when it is accurate enough for its intended purpose. An interview transcript, searchable meeting notes and caption files each need different review steps. Use the same source recording to compare local speech recognition with hosted workflows; do not assume a tool that is faster at one step is faster for the entire project.",
+    "tool_ids": [
+      "whisper",
+      "otter",
+      "descript"
+    ],
+    "fits": {
+      "whisper": "Consider for a technical local file-processing setup. It offers open model weights and different compute tradeoffs; speaker identification and polished editing may require additional work.",
+      "otter": "Consider when you want a hosted meeting-oriented transcript, speaker editing and search. Check file-import eligibility and minutes in the plan before uploading.",
+      "descript": "Consider when you intend to edit the recorded audio or video through a text-based interface. Its documentation describes cloud upload prior to transcription; review project and export allowances."
+    },
+    "sections": [
+      {
+        "heading": "1. Decide what the transcript is for",
+        "body": "For search and archiving, a corrected plain-text transcript may be enough. For a video caption track, check subtitle timing and line breaks. For a publishable interview, keep speaker names and verify every quoted passage against the audio. Use an excerpt you have permission to process, and do not upload private calls for a casual trial."
+      },
+      {
+        "heading": "2. Compare local and hosted workflows",
+        "body": "The original Whisper project offers local installation with command-line or Python interfaces and requires an audio-processing dependency. Check hardware and model memory needs in its official README; downloading the model may require an internet connection before offline use. A local install is different from sending audio to a cloud API with a similar name. Otter is designed around hosted meeting and transcript workflows. Descript processes uploaded media and presents editable text tied to the recording."
+      },
+      {
+        "heading": "3. Transcribe the same five-minute sample",
+        "body": "Include ordinary conversation, proper nouns, an acronym, numbers, pauses and a moment of background noise. Create a manually corrected reference. For each candidate, count substituted, deleted and inserted words; divide their sum by the reference word count for word error rate. Also track factual errors separately, because one mistaken number may be more consequential than several filler words. Compare real hardware speed or upload-to-result time, plus the time to correct the draft."
+      },
+      {
+        "heading": "4. Export, validate and preserve the original",
+        "body": "Save the untouched recording. Export the transcript in a format the next editor can use; for captions, verify timestamps and playback in the destination application. Check names, spelling, numbers, speaker changes, and ambiguous sections manually. Use a consistent marker for inaudible speech rather than filling gaps by guessing. For local processing, choose a safe storage location and check that unrelated applications do not sync or upload files."
+      },
+      {
+        "heading": "5. Calculate the real production cost",
+        "body": "Add subscription or usage charges, local compute costs, any extra editing software and review time. If a draft takes two minutes to generate but twenty minutes to correct, it may be less useful than a slower result requiring little editing. Check requirements for export and permitted media usage. Select a process based on accepted output per hour rather than a claimed accuracy percentage."
+      }
+    ],
+    "checks": [
+      "Confirm whether the source file can be processed locally or will be uploaded.",
+      "Use the same five-minute permitted recording across tools and check any plan or import limits.",
+      "Compare word errors and critical factual mistakes separately.",
+      "Measure correction and export time before adopting a tool for regular projects."
+    ],
+    "trial": "Use a five-minute recording with names and numbers and manually prepare a reference. Keep the recording, generated drafts and final corrected output separate. Measure word error rate, speaker attribution where supported, correction time and cost per accepted transcript. Test subtitle playback if the target is video.",
+    "decision": "Choose local Whisper when local execution and technical setup are the priority. Choose a hosted transcript workspace when review and collaboration suit the task, or text-based media editing when changes need to stay connected to a recording. Verify the actual plan and data handling before using any confidential source.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "OpenAI Whisper: official repository, installation and model documentation",
+        "url": "https://github.com/openai/whisper"
+      },
+      {
+        "label": "Otter: plans and file import allowances",
+        "url": "https://otter.ai/pricing"
+      },
+      {
+        "label": "Descript: automatic transcription and media uploads",
+        "url": "https://help.descript.com/script-editing/automatic-transcription"
       }
     ]
   }

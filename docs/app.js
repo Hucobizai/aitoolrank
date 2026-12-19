@@ -452,7 +452,8 @@ const profiles = {
   "descript": {
     "tasks": [
       "media",
-      "audio"
+      "audio",
+      "transcription"
     ],
     "levels": [
       "beginner",
@@ -461,7 +462,8 @@ const profiles = {
     ],
     "reasons": {
       "media": "Edit recorded video and audio through a text-based editing workflow.",
-      "audio": "Edit recorded video and audio through a text-based editing workflow."
+      "audio": "Edit recorded video and audio through a text-based editing workflow.",
+      "transcription": "Edit the transcript alongside the recorded media."
     },
     "needs": "Account and source recordings; media hours and AI credits apply.",
     "budget": "free-tier"
@@ -604,6 +606,31 @@ const profiles = {
     },
     "needs": "Notion workspace; confirm AI entitlement, permissions and data controls.",
     "budget": "variable"
+  },
+  otter: {
+    tasks: ['meetings', 'transcription'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {meetings: 'Capture calls as searchable transcripts.', transcription: 'Review spoken recordings with speaker labels.'},
+    needs: 'Account, compatible capture method and permission to record; plan limits apply.', budget: 'free-tier'
+  },
+  fathom: {
+    tasks: ['meetings'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {meetings: 'Capture supported online meetings for post-call review.'},
+    needs: 'Supported meeting platform and participant permission; verify team features.', budget: 'free-tier'
+  },
+  fireflies: {
+    tasks: ['meetings', 'transcription'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {meetings: 'Review a searchable archive of permitted calls.', transcription: 'Transcribe supported uploaded recordings.'},
+    needs: 'Account; free allowances and sharing settings vary.', budget: 'free-tier'
+  },
+  krisp: {
+    tasks: ['meetings'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {meetings: 'Combine call noise reduction with meeting notes.'},
+    needs: 'Compatible app and audio setup; trial is time-limited.', budget: 'variable'
+  },
+  whisper: {
+    tasks: ['transcription'], levels: ['intermediate', 'advanced'],
+    reasons: {transcription: 'Run open speech recognition models on local hardware.'},
+    needs: 'Python, ffmpeg, compatible hardware and model download.', budget: 'free'
   }
 };
 
@@ -615,7 +642,9 @@ app: 'website and app building',
   media: 'generative media',
   writing: 'writing and brainstorming',
   research: 'research and source analysis',
-  audio: 'audio and music'
+  audio: 'audio and music',
+  meetings: 'meeting notes',
+  transcription: 'audio transcription'
 };
 
 function renderFinder() {
