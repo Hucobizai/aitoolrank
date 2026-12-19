@@ -14,5 +14,13 @@
     "verified_host": "try.botpress.com",
     "program_url": "https://botpress.com/en/partners",
     "approved_on": "2026-12-18"
+  },
+  {
+    "id": "elevenlabs",
+    "status": "approved",
+    "url": "https://try.elevenlabs.io/ukmamyzw0yvj",
+    "verified_host": "try.elevenlabs.io",
+    "program_url": "https://elevenlabs.io/affiliates",
+    "approved_on": "2026-12-19"
   }
 ]
