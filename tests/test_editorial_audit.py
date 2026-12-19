@@ -47,7 +47,7 @@ class TestEditorialAudit(unittest.TestCase):
         original = copy.deepcopy(inputs)
         result = audit(*inputs, self.day)
         self.assertEqual(result["counts"], {
-            "approved_tools": 2, "publishable_guides": 2, "affiliate_listings": 1,
+            "approved_tools": 2, "archived_listings": 0, "publishable_guides": 2, "affiliate_listings": 1,
             "pending_release_announcements": 1, "pending_enrichment_suggestions": 1,
         })
         self.assertEqual(set(result["tool_issues"]), {"beta"})

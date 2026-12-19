@@ -83,6 +83,7 @@ def audit(records, guides, affiliates, release_queue, enrichment_queue,
             guide_issues[guide["id"]] = issues
     counts = {
         "approved_tools": len(tools),
+        "archived_listings": sum(t.get("lifecycle") == "archived" for t in tools),
         "publishable_guides": len(guides),
         "affiliate_listings": sum(bool(t.get("affiliate_url")) for t in tools),
         "pending_release_announcements": sum(x.get("status") == "pending" for x in release_queue),

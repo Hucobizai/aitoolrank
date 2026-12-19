@@ -4,13 +4,32 @@
     "category": "AI Agents",
     "title": "AI agent and automation tools",
     "description": "Compare code-first orchestration, visual AI workflows, local model hosting and application automation.",
-    "intro": "An autonomous workflow is more than a chatbot. Decide whether your project needs explicit control over steps, collaboration between agents, a visual builder, or connectors to existing services. Local model hosting is a building block, not a complete agent system. For connecting existing business apps, consider integration-focused services; for a customer-facing bot, look for a conversation builder with controlled knowledge sources.",
+    "intro": "An autonomous workflow is more than a chatbot. Decide whether your project needs explicit control over steps, collaboration between agents, a visual builder, or connectors to existing services. Local model hosting is a building block, not a complete agent system. For connecting existing business apps, consider integration-focused services; for a customer-facing bot, look for a conversation builder with controlled knowledge sources. The original Flowise project is archived and included only as historical context for existing deployments.",
     "checks": [
       "Define one success condition and a clear failure path before adding agents.",
       "Compare model/API fees and hosting costs with workflow execution limits.",
       "Require review before an AI sends messages, spends money, or changes important records."
     ],
-    "trial": "Start with a read-only workflow that takes a question, retrieves a known source and returns a draft. Record cost per successful run and how often human intervention is needed."
+    "trial": "Start with a read-only workflow that takes a question, retrieves a known source and returns a draft. Record cost per successful run and how often human intervention is needed.",
+    "sources": [
+      {
+        "label": "Dify documentation: configure and test knowledge bases",
+        "url": "https://docs.dify.ai/en/cloud/use-dify/knowledge/readme"
+      },
+      {
+        "label": "Langflow documentation: run flows through an API",
+        "url": "https://docs.langflow.org/concepts-publish"
+      },
+      {
+        "label": "Botpress documentation: workspace configuration and usage allowances",
+        "url": "https://docs.botpress.com/studio/get-started/configure-your-workspace/"
+      },
+      {
+        "label": "Flowise maintainers: end-of-life and archival announcement",
+        "url": "https://github.com/FlowiseAI/Flowise/discussions/6727"
+      }
+    ],
+    "reviewed": "2026-12-18"
   },
   {
     "id": "ai-coding",
@@ -156,7 +175,7 @@
     "category": "AI Agents",
     "title": "Visual AI agent builders: Dify, Flowise, Langflow and Botpress",
     "description": "Compare visual tools for building AI workflows, knowledge assistants and customer support agents.",
-    "intro": "A visual agent builder can make an AI workflow easier to inspect, but the interface alone cannot guarantee reliable answers. Decide first whether you are building a customer conversation, an internal document assistant, or a reusable language-model pipeline.",
+    "intro": "A visual agent builder can make an AI workflow easier to inspect, but the interface alone cannot guarantee reliable answers. Decide first whether you are building a customer conversation, an internal document assistant, or a reusable language-model pipeline. The original Flowise project reached end of life in August 2026 and is retained here solely for migration and historical comparison. For new work, compare the maintained alternatives rather than starting a new Flowise deployment.",
     "tool_ids": [
       "dify",
       "flowise",
@@ -165,7 +184,7 @@
     ],
     "fits": {
       "dify": "Consider for prototyping an AI application with workflow or knowledge-driven capabilities; evaluate the deployment and model setup.",
-      "flowise": "Consider for assembling model-powered workflows with a visual builder; inspect components, deployment options and provider requirements.",
+      "flowise": "Legacy only: the original repository was archived August 13, 2026, and official core-team support ended August 31. Existing deployments require an independently maintained fork or a migration plan.",
       "langflow": "Consider for wiring model, retrieval and processing components into a testable flow; evaluate the API and hosting setup.",
       "botpress": "Consider for customer-facing conversation flows and controlled knowledge sources; check conversation and AI usage allowance."
     },
@@ -181,6 +200,10 @@
       {
         "heading": "Define safe boundaries before deployment",
         "body": "Restrict external tools to the permissions the task needs, isolate documents from untrusted instructions, and route sensitive actions through a human review. Keep a fallback path for an unavailable model or source. Evaluate logs without exposing confidential content."
+      },
+      {
+        "heading": "Check project maintenance before investing in setup",
+        "body": "Review the release history, current documentation, update path and maintenance responsibility for the exact distribution you plan to run. Flowise maintainers announced the original project's end of life and encouraged independent forks. A fork has its own maintainers, security posture and release history; do not assume it has the former vendor’s support."
       }
     ],
     "checks": [
@@ -189,8 +212,26 @@
       "Inspect conversation, model and hosting limits before publishing."
     ],
     "trial": "Create a small FAQ assistant in two candidates using five approved answers and five questions without answers. Count correct answers, clear refusals, response time and total model usage.",
-    "decision": "Select a conversation platform for support or a component-oriented visual pipeline for greater orchestration flexibility, according to the project.",
-    "reviewed": "2026-12-18"
+    "decision": "For a new support agent or visual retrieval workflow, compare Botpress, Dify and Langflow against your actual task. Treat the archived original Flowise project as a migration case, not a new-project recommendation.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Dify documentation: configure and test knowledge bases",
+        "url": "https://docs.dify.ai/en/cloud/use-dify/knowledge/readme"
+      },
+      {
+        "label": "Langflow documentation: run flows through an API",
+        "url": "https://docs.langflow.org/concepts-publish"
+      },
+      {
+        "label": "Botpress documentation: workspace configuration and usage allowances",
+        "url": "https://docs.botpress.com/studio/get-started/configure-your-workspace/"
+      },
+      {
+        "label": "Flowise maintainers: end-of-life and archival announcement",
+        "url": "https://github.com/FlowiseAI/Flowise/discussions/6727"
+      }
+    ]
   },
   {
     "id": "local-ai-agent-stack",
@@ -419,6 +460,10 @@
       {
         "heading": "Measure time to publish-ready content",
         "body": "Track time to find a clip, adjust its cuts, fix transcription, add branding and export. Include watermark or resolution restrictions and processing limits. Do not treat an automated virality estimate as a prediction of actual views."
+      },
+      {
+        "heading": "Choose the lowest-cost workflow that meets the publishing brief",
+        "body": "Test how each editor identifies the intended moment, lets you recover from a poor selection, and handles caption corrections. Compare any necessary subscription using the number of clips that actually pass your quality check, not the number of clips the software generates."
       }
     ],
     "checks": [
@@ -428,7 +473,29 @@
     ],
     "trial": "Use a ten-minute original interview and produce two complete vertical clips of 30–60 seconds. Compare editing time, corrections, export quality and budget; watch both clips on a phone before publishing.",
     "decision": "Use automatic clipping to find candidates, transcript editing to refine spoken content, and timeline editing when the exact cut or framing matters most.",
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "OpusClip documentation: find moments in existing footage",
+        "url": "https://help.opus.pro/docs/article/clip-anything-prompt-manual"
+      },
+      {
+        "label": "OpusClip documentation: edit captions",
+        "url": "https://help.opus.pro/docs/article/change-captions"
+      },
+      {
+        "label": "Descript documentation: editing workflow",
+        "url": "https://help.descript.com/getting-started/get-started-with-descript"
+      },
+      {
+        "label": "CapCut documentation: create and correct subtitles",
+        "url": "https://www.capcut.com/help/how-to-recognise-subtitles"
+      },
+      {
+        "label": "Canva documentation: edit and publish Shorts",
+        "url": "https://www.canva.com/help/edit-publish-youtube-shorts/"
+      }
+    ]
   },
   {
     "id": "heygen-vs-synthesia",
@@ -495,6 +562,10 @@
       {
         "heading": "Review identity and commercial rights",
         "body": "Use a licensed synthetic voice or a voice you have permission to reproduce. Evaluate how the provider handles voice cloning and distribution rights. A free sample is not automatically licensed for commercial publication."
+      },
+      {
+        "heading": "Check the first paid export before buying a plan",
+        "body": "The reviewed ElevenLabs free plan offers generation credits, while commercial licensing is shown on paid plans. Murf describes its trial as a preview without downloads; Speechify lists its free Studio access without commercial usage rights. Before subscribing, confirm the exact export, allowed distribution, credit consumption and billing period for your project. If you cannot compare downloaded files on free access, record that limitation rather than treating a preview as a completed export."
       }
     ],
     "checks": [
@@ -504,7 +575,21 @@
     ],
     "trial": "Prepare a 120-word original script and preview the same text in each tool you can access at no cost. Make one pronunciation correction. Record listening quality, revision ease, export eligibility and rights for the intended project.",
     "decision": "Choose by intelligibility, correction effort, export access and the rights you actually need.",
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "ElevenLabs: creator plans, audio features and commercial licensing",
+        "url": "https://elevenlabs.io/pricing"
+      },
+      {
+        "label": "Murf help: Studio trial and download restriction",
+        "url": "https://help.murf.ai/is-murf-free-to-use"
+      },
+      {
+        "label": "Speechify: Studio plan features and usage rights",
+        "url": "https://speechify.com/pricing-studio/"
+      }
+    ]
   },
   {
     "id": "adobe-podcast-vs-descript",
@@ -692,16 +777,16 @@
     "category": "AI Agents",
     "title": "How to build a small-business website FAQ chatbot",
     "description": "Plan, test and choose a source-grounded website FAQ chatbot with safe answers, escalation paths and measurable running costs.",
-    "intro": "A useful first chatbot answers repeatable questions about a business using approved public information. It should not be trusted to approve refunds, collect payment details or change customer records. This guide compares approaches and provides a practical acceptance test for a new website assistant.",
+    "intro": "A useful first chatbot answers repeatable questions about a business using approved public information. It should not be trusted to approve refunds, collect payment details or change customer records. This guide compares approaches and provides a practical acceptance test for a new website assistant. The original Flowise project is no longer a new-project candidate following its August 2026 end of life.",
     "tool_ids": [
       "botpress",
       "dify",
-      "flowise"
+      "langflow"
     ],
     "fits": {
       "botpress": "Consider a customer-facing conversation builder with knowledge sources and website chat deployment. Check current plan and workspace requirements for live handoff; a contact link is a simpler fallback.",
       "dify": "Consider a knowledge-grounded application with a shareable web app, a website embed or API access. Confirm configuration, model and deployment costs.",
-      "flowise": "Consider building a visual retrieval workflow with document stores and configurable model connections. Budget time for hosting and access-control decisions."
+      "langflow": "Consider assembling retrieval and model components into an API-accessible workflow. Plan the website interface, deployment and authentication; it may require more integration work than a ready-made support widget."
     },
     "sections": [
       {
@@ -748,8 +833,16 @@
         "url": "https://docs.dify.ai/en/cloud/use-dify/publish/README"
       },
       {
-        "label": "Flowise documentation: document stores",
-        "url": "https://docs.flowiseai.com/using-flowise/document-stores"
+        "label": "Langflow documentation: run flows through an API",
+        "url": "https://docs.langflow.org/concepts-publish"
+      },
+      {
+        "label": "Botpress documentation: workspace configuration and usage allowances",
+        "url": "https://docs.botpress.com/studio/get-started/configure-your-workspace/"
+      },
+      {
+        "label": "Flowise maintainers: end-of-life and archival announcement",
+        "url": "https://github.com/FlowiseAI/Flowise/discussions/6727"
       }
     ]
   },

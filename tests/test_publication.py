@@ -139,6 +139,28 @@ class TestPublication(unittest.TestCase):
             self.assertNotIn("affiliate_url", tool)
             self.assertTrue(tool["editorial_source"].startswith("https://"))
 
+    def test_archived_tool_is_marked_for_legacy_use_and_not_new_faq_project(self):
+        approved = load_published_records()
+        flowise = next(t for t in approved if t["id"] == "flowise")
+        self.assertEqual(flowise["lifecycle"], "archived")
+        page = generate_page(flowise, approved, load_guides())
+        self.assertIn("Archived visual builder", page)
+        self.assertIn("View project lifecycle notice", page)
+        self.assertNotIn("View official pricing ↗", page)
+        guides = {g["id"]: g for g in load_guides()}
+        faq = guides["website-faq-chatbot-small-business"]
+        self.assertNotIn("flowise", faq["tool_ids"])
+        guide = generate_guide(guides["visual-ai-agent-builders"], approved)
+        self.assertIn("Legacy only", guide)
+        self.assertIn("Read lifecycle notice", guide)
+        self.assertIn("https://github.com/FlowiseAI/Flowise/discussions/6727", guide)
+        for slug in ("opusclip-vs-descript-vs-capcut", "elevenlabs-vs-murf-vs-speechify", "visual-ai-agent-builders"):
+            self.assertGreaterEqual(len(guides[slug]["sources"]), 3)
+        invalid = copy.deepcopy(flowise)
+        invalid["lifecycle"] = "nonexistent"
+        with self.assertRaisesRegex(ValueError, "Invalid lifecycle"):
+            approved_records([invalid])
+
     def test_unsafe_guide_source_rejected(self):
         guide = copy.deepcopy(next(g for g in load_guides() if g.get("sources")))
         for bad in ("javascript:alert(1)", "http://example.com", "https://user:secret@example.com"):
