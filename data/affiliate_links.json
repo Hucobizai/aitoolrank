@@ -6,5 +6,13 @@
     "verified_host": "opus.pro",
     "program_url": "https://www.opus.pro/affiliate",
     "approved_on": "2026-12-18"
+  },
+  {
+    "id": "botpress",
+    "status": "approved",
+    "url": "https://try.botpress.com/8q90ise2mbvh",
+    "verified_host": "try.botpress.com",
+    "program_url": "https://botpress.com/en/partners",
+    "approved_on": "2026-12-18"
   }
 ]

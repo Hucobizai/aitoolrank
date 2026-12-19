@@ -809,7 +809,8 @@
     "editorial_source": "https://botpress.com/pricing",
     "editorial_reviewed": "2026-12-18",
     "use_case": "Draft a customer support assistant that answers from a controlled FAQ.",
-    "evaluation_tip": "Ask questions absent from the FAQ and require a clear escalation rather than an invented answer."
+    "evaluation_tip": "Ask questions absent from the FAQ and require a clear escalation rather than an invented answer.",
+    "affiliate_url": "https://try.botpress.com/8q90ise2mbvh"
   },
   {
     "id": "langflow",
