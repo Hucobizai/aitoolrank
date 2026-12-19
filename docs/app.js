@@ -239,18 +239,18 @@ const profiles = {
     needs: 'Account may be needed for advanced features; verify sources.', budget: 'free-tier'
   },
   notebooklm: {
-    tasks: ['research', 'writing'], levels: ['beginner', 'intermediate', 'advanced'],
-    reasons: { research: 'Explores and summarizes information from supplied sources.', writing: 'Organizes source material and helps summarize it.' },
+    tasks: ["documents", 'research', 'writing'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { documents: 'Ask questions using a defined set of source documents.', research: 'Explores and summarizes information from supplied sources.', writing: 'Organizes source material and helps summarize it.' },
     needs: 'Account and source documents; limits vary.', budget: 'free-tier'
   },
   chatgpt: {
-    tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
-    reasons: { writing: 'Conversational help with drafting, editing, and brainstorming.', research: 'Helps analyze sources and answer questions; check citations.', code: 'Helps write, explain, and debug code.' },
+    tasks: ["documents", 'writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { documents: 'Compare attached files and draft a checked comparison.', writing: 'Conversational help with drafting, editing, and brainstorming.', research: 'Helps analyze sources and answer questions; check citations.', code: 'Helps write, explain, and debug code.' },
     needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
   },
   claude: {
-    tasks: ['writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
-    reasons: { writing: 'Conversational assistance for drafting and analysis.', research: 'Supports information analysis; check sources and results.', code: 'Helps with programming and reasoning about code.' },
+    tasks: ["documents", 'writing', 'research', 'code'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: { documents: 'Analyze and compare uploaded document content.', writing: 'Conversational assistance for drafting and analysis.', research: 'Supports information analysis; check sources and results.', code: 'Helps with programming and reasoning about code.' },
     needs: 'Usage limits and feature access depend on the plan.', budget: 'free-tier'
   },
   gemini: {
@@ -530,7 +530,8 @@ const profiles = {
   },
   "elicit": {
     "tasks": [
-      "research"
+      "research",
+      "literature"
     ],
     "levels": [
       "beginner",
@@ -538,6 +539,7 @@ const profiles = {
       "advanced"
     ],
     "reasons": {
+      "literature": "Find academic papers and organize research evidence.",
       "research": "Search academic literature and organize evidence for research questions."
     },
     "needs": "Account and relevant source access; research allowances vary.",
@@ -545,7 +547,8 @@ const profiles = {
   },
   "consensus": {
     "tasks": [
-      "research"
+      "research",
+      "literature"
     ],
     "levels": [
       "beginner",
@@ -553,6 +556,7 @@ const profiles = {
       "advanced"
     ],
     "reasons": {
+      "literature": "Explore research publications aligned with a scientific question.",
       "research": "Search scientific publications and explore evidence-based answers."
     },
     "needs": "Account for some features; verify study quality and full-text access.",
@@ -560,7 +564,8 @@ const profiles = {
   },
   "scispace": {
     "tasks": [
-      "research"
+      "research",
+      "literature"
     ],
     "levels": [
       "beginner",
@@ -568,6 +573,7 @@ const profiles = {
       "advanced"
     ],
     "reasons": {
+      "literature": "Discover and read scientific papers with AI assistance.",
       "research": "AI-assisted workflows for reading scientific articles and exploring literature."
     },
     "needs": "Account and access to relevant papers; confirm plan limits.",
@@ -631,6 +637,26 @@ const profiles = {
     tasks: ['transcription'], levels: ['intermediate', 'advanced'],
     reasons: {transcription: 'Run open speech recognition models on local hardware.'},
     needs: 'Python, ffmpeg, compatible hardware and model download.', budget: 'free'
+  },
+  'semantic-scholar': {
+    tasks: ['research', 'literature'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {research: 'Discover academic papers and related work.', literature: 'Search academic publications and follow citation connections.'},
+    needs: 'Public search; obtain authorized full-text access when needed.', budget: 'free'
+  },
+  researchrabbit: {
+    tasks: ['research', 'literature'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {research: 'Explore a reading list around known papers.', literature: 'Discover connected work from a small seed set.'},
+    needs: 'Account; core search is free with optional premium controls.', budget: 'free-tier'
+  },
+  litmaps: {
+    tasks: ['research', 'literature'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {research: 'Track connections between papers and research updates.', literature: 'Explore a visual citation network and monitor a topic.'},
+    needs: 'Account; free map and search limits apply.', budget: 'free-tier'
+  },
+  scite: {
+    tasks: ['research', 'literature'], levels: ['beginner', 'intermediate', 'advanced'],
+    reasons: {research: 'Investigate the context of scientific citation claims.', literature: 'Examine how later papers discuss a finding.'},
+    needs: 'Check institutional access or current trial and subscription conditions.', budget: 'variable'
   }
 };
 
@@ -644,7 +670,9 @@ app: 'website and app building',
   research: 'research and source analysis',
   audio: 'audio and music',
   meetings: 'meeting notes',
-  transcription: 'audio transcription'
+  transcription: 'audio transcription',
+  literature: 'academic literature discovery',
+  documents: 'document comparison'
 };
 
 function renderFinder() {

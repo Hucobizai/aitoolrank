@@ -1558,5 +1558,133 @@
     "editorial_reviewed": "2026-12-18",
     "use_case": "Transcribing a file locally without using a separate hosted transcription service.",
     "evaluation_tip": "Compare two models on the same permitted sample, measure correction time and verify local execution. Speaker attribution may need a separate workflow."
+  },
+  {
+    "id": "semantic-scholar",
+    "name": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "category": "AI Research",
+    "summary": "AI-assisted academic search and discovery with links between scientific papers.",
+    "pricing": "Free research search; access to individual publisher articles may require a subscription",
+    "pricing_url": "https://webflow.semanticscholar.org/about",
+    "tags": [
+      "academic",
+      "literature",
+      "citations",
+      "search"
+    ],
+    "features": [
+      "Machine-learning-assisted paper discovery",
+      "Paper metadata and citation connections",
+      "Citation exports in common formats",
+      "Optional saved libraries and research feeds"
+    ],
+    "best_for": [
+      "Students locating starting papers",
+      "Researchers comparing results from multiple academic indexes"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://webflow.semanticscholar.org/faq",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Finding relevant publications and following their references before reading the original papers.",
+    "evaluation_tip": "Search one narrowly defined research question. Check dates, author names, publication venue and DOI against the publisher; do not assume that all indexed papers are peer reviewed."
+  },
+  {
+    "id": "researchrabbit",
+    "name": "ResearchRabbit",
+    "url": "https://www.researchrabbit.ai/",
+    "category": "AI Research",
+    "summary": "Explore connected academic papers from seed articles and organize them in collections.",
+    "pricing": "Free core discovery and mapping; paid RR+ expands search controls, seeds, projects and alerts",
+    "pricing_url": "https://www.researchrabbit.ai/pricing",
+    "tags": [
+      "academic",
+      "literature",
+      "citation mapping",
+      "discovery"
+    ],
+    "features": [
+      "Seed-based literature exploration",
+      "Interactive paper maps",
+      "Collections and reading lists",
+      "Reference-library imports and optional advanced research controls"
+    ],
+    "best_for": [
+      "Researchers extending an initial reading list",
+      "Students preparing literature reviews"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://learn.researchrabbit.ai/en/articles/18480554-researchrabbit-free-vs-rr-what-s-included",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Discovering related papers after identifying a small set of relevant publications.",
+    "evaluation_tip": "Use two strong starting papers from distinct research groups. Compare newly discovered studies and check coverage using a second search source; maps do not demonstrate completeness."
+  },
+  {
+    "id": "litmaps",
+    "name": "Litmaps",
+    "url": "https://www.litmaps.com/",
+    "category": "AI Research",
+    "summary": "Visualize citation relationships and discover related papers as a research topic develops.",
+    "pricing": "Free basic search and limited maps; paid plans expand search, mapping, alerts and collaboration by tier",
+    "pricing_url": "https://www.litmaps.com/pricing",
+    "tags": [
+      "academic",
+      "citation networks",
+      "research alerts",
+      "literature"
+    ],
+    "features": [
+      "Paper discovery using citation relationships",
+      "Visual research maps",
+      "Monitoring recommendations for new publications",
+      "Additional semantic and co-author layouts on eligible plans"
+    ],
+    "best_for": [
+      "Researchers organizing an evolving reading list",
+      "Teams considering an ongoing literature alert workflow"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://docs.litmaps.com/en/articles/17702023-map-views-semantic-map-co-citation-and-co-author-networks",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Mapping how papers connect and keeping a focused topic under review.",
+    "evaluation_tip": "Build a map from two known studies, export or record relevant references and compare alert usefulness. Check current map limits and academic versus commercial pricing."
+  },
+  {
+    "id": "scite",
+    "name": "Scite",
+    "url": "https://scite.ai/",
+    "category": "AI Research",
+    "summary": "Investigate scientific citations in context and use a literature-grounded research assistant.",
+    "pricing": "Paid Basic and Pro plans with a free trial advertised; institutional access and API charges may vary",
+    "pricing_url": "https://scite.ai/pricing",
+    "tags": [
+      "academic",
+      "citation context",
+      "research assistant",
+      "evidence"
+    ],
+    "features": [
+      "Literature-grounded question answering",
+      "Search of citation text",
+      "Citation reports indicating support or contradiction",
+      "Paper collections and citation alerts"
+    ],
+    "best_for": [
+      "Researchers auditing support for specific published findings",
+      "Readers checking how later publications discuss a paper"
+    ],
+    "status": "approved",
+    "verified": "2026-12-18",
+    "score": null,
+    "editorial_source": "https://scite.ai/",
+    "editorial_reviewed": "2026-12-18",
+    "use_case": "Checking the context of citations before deciding whether a claim has supporting or conflicting evidence.",
+    "evaluation_tip": "Open the cited passage and the original study. A citation classification is a useful lead, not a verdict on study quality; verify the trial and subscription conditions before paying."
   }
 ]
