@@ -153,40 +153,6 @@
     "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
   },
   {
-    "id": "dify",
-    "name": "Dify",
-    "category": "AI Agents",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Support AI-powered automation workflows",
-        "Help build or run AI-driven applications",
-        "Work with AI models or agent-based systems"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "flowise",
-    "name": "Flowise",
-    "category": "AI Agents",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Support AI-powered automation workflows",
-        "Help build or run AI-driven applications",
-        "Work with AI models or agent-based systems"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
     "id": "n8n",
     "name": "n8n",
     "category": "AI Agents",
@@ -300,23 +266,6 @@
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "elevenlabs",
-    "name": "ElevenLabs",
-    "category": "AI Audio",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Support AI-powered audio creation",
-        "Assist with producing or editing audio content",
-        "Help streamline audio production workflows"
       ]
     },
     "review_status": "pending",
