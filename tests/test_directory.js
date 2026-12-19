@@ -44,7 +44,7 @@ test('category filter includes every published category and filters properly', a
 
 test('all tool finder tasks have results and respect the recommended budget', async () => {
   const f=await fixture();
-  const tasks=['local-ai','agent','code','app','media','writing','research','audio'];
+  const tasks=['local-ai','agent','code','app','media','writing','research','audio','meetings','transcription'];
   const covered = new Set();
   for (const task of tasks) for (const level of ['beginner','intermediate','advanced']) {
     f.level.change(level); f.task.change(task); f.budget.change('flexible');
@@ -85,4 +85,18 @@ test('approved partner link is optional, disclosed and does not replace official
   assert.equal(f.cards.children.length, rows.length);
   const direct = await fixture(rows.map(({affiliate_url, ...row}) => row));
   assert.ok(!direct.cards.children.some(c => c.children.some(x => x.className === 'affiliate-link')));
+});
+
+test('meeting and transcription finder distinguishes free plans and local setup', async () => {
+  const f=await fixture();
+  const names=()=>f.recommendations.children.filter(e=>e.tagName==='article').map(e=>e.children.find(c=>c.tagName==='h3').textContent);
+  f.task.change('meetings'); f.budget.change('free');
+  assert.deepEqual(names(), ['Otter.ai','Fathom','Fireflies.ai']);
+  f.budget.change('flexible');
+  assert.ok(names().includes('Krisp'));
+  f.task.change('transcription'); f.level.change('intermediate'); f.budget.change('free');
+  assert.ok(names().includes('OpenAI Whisper'));
+  assert.ok(names().includes('Descript'));
+  f.level.change('beginner');
+  assert.ok(!names().includes('OpenAI Whisper'));
 });
