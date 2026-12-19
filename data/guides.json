@@ -55,8 +55,8 @@
     "id": "ai-research",
     "category": "AI Research",
     "title": "AI research and source analysis tools",
-    "description": "Compare web research assistants with tools for analyzing a defined set of documents.",
-    "intro": "A web search assistant helps discover possible sources; a source-centered notebook helps explore material you already have. Neither eliminates the need to verify the original evidence. Choose based on whether discovery or close reading is the main task. Academic literature tools and general web search solve different research problems; inspect primary studies and reconcile conflicting evidence.",
+    "description": "Compare web research, academic discovery, citation mapping and tools for analyzing a defined set of documents.",
+    "intro": "A web search assistant helps discover possible sources; a source-centered notebook helps explore material you already have. Academic search finds candidate publications, citation mapping reveals connections and citation-context tools help inspect how a finding is discussed. None eliminates the need to verify the original evidence. Choose based on the research stage rather than treating these different tools as interchangeable.",
     "checks": [
       "Open citations and confirm that they support the exact claim.",
       "Check source dates, completeness and whether contrary evidence was omitted.",
@@ -884,6 +884,210 @@
       {
         "label": "Descript: automatic transcription and media uploads",
         "url": "https://help.descript.com/script-editing/automatic-transcription"
+      }
+    ]
+  },
+  {
+    "id": "find-research-papers-citation-mapping",
+    "category": "AI Research",
+    "title": "How to find research papers with AI and citation maps",
+    "description": "Compare Semantic Scholar, ResearchRabbit, Litmaps and Scite for finding papers, exploring citation connections and checking claims.",
+    "intro": "A keyword search is a sensible starting point for a literature review, but it can miss work that uses different terminology. A citation map can expose related studies, and citation-context search can help investigate what later papers say. These tools play different roles. Combine them with direct reading and a repeatable search record instead of treating an AI-generated bibliography as comprehensive.",
+    "tool_ids": [
+      "semantic-scholar",
+      "researchrabbit",
+      "litmaps",
+      "scite"
+    ],
+    "fits": {
+      "semantic-scholar": "Start with a broad academic index and a carefully written search query. Review paper details and export candidate citations for verification.",
+      "researchrabbit": "Use a small collection of seed articles to explore connected work and organize promising references. Check seed and search-history limits by plan.",
+      "litmaps": "Use a visual citation map when the topic needs ongoing discovery and monitoring; verify map, alert and collaboration allowances.",
+      "scite": "Use the citation-context workflow when a specific finding needs scrutiny. Inspect the original discussion rather than treating a classification as proof."
+    },
+    "sections": [
+      {
+        "heading": "1. Write a search question and a scope",
+        "body": "Translate the research question into two or three core concepts, alternate terms and a clearly stated date range. List relevant publication types and what will count as an eligible paper. For example, a researcher studying remote-worker collaboration might compare synchronous and asynchronous teamwork studies published within five years, distinguish surveys from experiments and exclude opinion pieces."
+      },
+      {
+        "heading": "2. Build a seed set from academic search",
+        "body": "Run at least two differently worded searches. Save promising titles, authors, dates, persistent IDs and links. Check the publisher record, publication type and available full text. Choose two or three seed papers that address the question directly and come from different research groups if possible. Save the exact search terms and date rather than assuming a generated reading list covers every paper."
+      },
+      {
+        "heading": "3. Expand the search in both directions",
+        "body": "Explore references cited by your seed papers and papers that later cite them. Use ResearchRabbit or Litmaps to inspect connected work and follow useful trails. Keep a log of new papers and why each was included. A highly cited paper may be older or controversial rather than more reliable. A map can omit studies from other languages, disciplines or databases. Run an independent keyword search to find gaps."
+      },
+      {
+        "heading": "4. Audit a specific claim with citation context",
+        "body": "Select one numerical or causal claim in a paper and find where other authors discuss it. Check the surrounding text, population, measurement, study design and date. Scite provides tools for examining how publications refer to one another, including support or contradiction signals. Those signals do not establish whether the study is correct; check the underlying sources and whether later evidence is actually about the same question."
+      },
+      {
+        "heading": "5. Measure discovery quality and hand off the reading list",
+        "body": "Use a small reference set of ten known relevant papers from a trusted bibliography. For each candidate workflow, count how many of those ten it finds, how many additional eligible papers it contributes and how many irrelevant items need screening. Calculate minutes per eligible new paper, record unique identifiers to deduplicate and export the results in a reference-manager-compatible format when available. This is an evaluation procedure, not a completed benchmark. A formal systematic review needs appropriate databases, documented methods and independent screening."
+      }
+    ],
+    "checks": [
+      "Verify paper identity, publisher status and full-text access.",
+      "Use both keyword searches and reference/citation exploration to reduce blind spots.",
+      "Check the original context of supporting and conflicting citations.",
+      "Distinguish free discovery tools, limited free maps and paid citation-analysis products."
+    ],
+    "trial": "Choose one narrow academic question and ten known relevant papers; run the same two queries and seed set across two workflows. Record relevant hits, missed reference papers, unique verified additions, screen time and costs. Keep a traceable bibliography.",
+    "decision": "Use Semantic Scholar for initial discovery, ResearchRabbit or Litmaps for exploration of connections, and Scite when citation context is central. These products can complement one another; choose the least expensive workflow that meets the actual search and review need.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Semantic Scholar: official FAQ",
+        "url": "https://webflow.semanticscholar.org/faq"
+      },
+      {
+        "label": "ResearchRabbit: free and paid feature comparison",
+        "url": "https://learn.researchrabbit.ai/en/articles/18480554-researchrabbit-free-vs-rr-what-s-included"
+      },
+      {
+        "label": "Litmaps: citation-based paper discovery",
+        "url": "https://www.litmaps.com/find-research-papers"
+      },
+      {
+        "label": "Litmaps: pricing",
+        "url": "https://www.litmaps.com/pricing"
+      },
+      {
+        "label": "Scite: features and citation context",
+        "url": "https://scite.ai/"
+      },
+      {
+        "label": "Scite: current plans",
+        "url": "https://scite.ai/pricing"
+      }
+    ]
+  },
+  {
+    "id": "compare-documents-with-ai",
+    "category": "AI Research",
+    "title": "How to compare multiple documents using AI",
+    "description": "Compare Gemini Notebook, ChatGPT and Claude for reading defined sources, extracting differences and verifying document evidence.",
+    "intro": "A document comparison is different from open-web research. You want to know what a known set of files actually says and identify which differences matter. Language models can prepare an initial comparison, but omitting a qualifier or reading a table incorrectly can change the conclusion. Work from a controlled set of public or authorized documents and validate every consequential finding.",
+    "tool_ids": [
+      "notebooklm",
+      "chatgpt",
+      "claude"
+    ],
+    "fits": {
+      "notebooklm": "Consider a source-centered notebook when the same collection will be queried repeatedly and you want to navigate cited material.",
+      "chatgpt": "Consider an uploaded-file conversation when comparisons also require structured summaries, spreadsheet analysis or follow-up drafting; check upload limitations.",
+      "claude": "Consider a file-based chat or project for reading and synthesizing documents; check PDF processing, size and visual-content restrictions."
+    },
+    "sections": [
+      {
+        "heading": "1. Define the comparison before uploading",
+        "body": "Assign a short identifier and revision date to each file. Decide what needs comparison, for example delivery dates, software capabilities, renewal terms or product requirements. Use only material you are permitted to process, and remove private or irrelevant details. Do not connect broad private accounts simply to get access to two files."
+      },
+      {
+        "heading": "2. Test the document extraction",
+        "body": "Use a short known sample first. Ask the assistant to reproduce a specific sentence and a table cell with its units. Include a page containing a chart or embedded image if those are relevant. Different plans and file types handle text and images differently, so inspect the current provider documentation and confirm the output against your viewer. For scanned pages, use approved text extraction or split the document when necessary."
+      },
+      {
+        "heading": "3. Request a traceable difference table",
+        "body": "Ask for one row per comparison criterion with these columns: criterion, document A finding, document A page or section, document B finding, document B page or section, differences and uncertainty. Instruct the model to say not found when the source is silent rather than guessing. Keep exact quotations short, check page numbering against your files and record whether it refers to printed or viewer page numbers."
+      },
+      {
+        "heading": "4. Reconcile conflicts rather than averaging",
+        "body": "When one document reports a figure that conflicts with another, check the publication dates, units, definitions and scope. A later revision may supersede an earlier document; the figures might also refer to different populations. Keep both source values visible until you can explain the conflict. Treat calculations as separate from the original reported figures and reproduce them manually or with a calculator."
+      },
+      {
+        "heading": "5. Run a ten-row acceptance check",
+        "body": "Create a reference table from two small documents containing four identical facts, four deliberate differences and two items absent from one source. Compare each candidate on correct figures, reliable page or section locations, correct treatment of missing facts and time required to correct the output. Require all two missing items to be flagged and manually verify consequential rows. This checklist is a proposed test, not a claim of a tool passing it."
+      }
+    ],
+    "checks": [
+      "Check whether charts, scans and tables are processed correctly in your file type and plan.",
+      "Use clear version identifiers and a narrow source set.",
+      "Verify every claim used in a decision against its original page or section.",
+      "Compare upload limits, retention settings and repeat-use costs."
+    ],
+    "trial": "Write two 2-page sample specification sheets, with a mixture of matching, differing and missing information. Compare them with the same prompt in two candidates. Record the percentage of correct rows, incorrect or missing source references, corrections and total time.",
+    "decision": "Choose a source notebook for ongoing work with the same documents, or a file-capable assistant for one-off comparisons and additional drafting or analysis. The correct output is a checked difference table, not the longest summary.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Gemini Notebook: supported sources",
+        "url": "https://support.google.com/gemininotebook/answer/16215270"
+      },
+      {
+        "label": "Gemini Notebook: chat and source references",
+        "url": "https://support.google.com/gemininotebook/answer/16179559"
+      },
+      {
+        "label": "OpenAI: file uploads in ChatGPT",
+        "url": "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt"
+      },
+      {
+        "label": "Anthropic: upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ]
+  },
+  {
+    "id": "compare-ai-deep-research-tools",
+    "category": "AI Research",
+    "title": "ChatGPT, Gemini and Perplexity for deep research reports",
+    "description": "Compare multi-source research workflows with a repeatable business-research brief, evidence checks, source constraints and usage considerations.",
+    "intro": "A deep research report is most useful when a question requires comparing several independent sources and writing a structured answer. Quick search and chat may be better for a single fact. Use the same scoped research brief across platforms, keep work within your permissions and verify citations before making a business decision. This is a desk-researched comparison of tool workflows, not a performance ranking.",
+    "tool_ids": [
+      "chatgpt",
+      "gemini",
+      "perplexity"
+    ],
+    "fits": {
+      "chatgpt": "Consider Deep research when you need to review a proposed plan and limit or specify websites and files; check remaining usage and access settings.",
+      "gemini": "Consider Deep Research when Google Search and selected sources fit the workflow; keep private Google services unselected unless explicitly necessary and authorized.",
+      "perplexity": "Consider for multi-source web discovery and a report-style Deep Research workflow. Standard Search or Pro Search may be more appropriate for shorter questions; verify current entitlement."
+    },
+    "sections": [
+      {
+        "heading": "1. Choose a question worth a research report",
+        "body": "A useful example is comparing three project-management tools for a four-person design studio. Define output criteria before starting: current free plan, paid monthly cost for four seats, supported exports, platform requirements and links to official documentation. Use a fixed review date and specify the country and billing interval. Ask for data gaps rather than invented prices."
+      },
+      {
+        "heading": "2. Define a hierarchy of sources",
+        "body": "Ask for current official pricing and help pages as the default evidence for product features and costs. Use independent sources for observations that providers cannot substantiate, clearly marked as independent and dated. Specify the allowed domains if the tool supports it. Do not provide account credentials or unrestricted private access for a public pricing comparison."
+      },
+      {
+        "heading": "3. Examine the plan and output format",
+        "body": "ChatGPT and Gemini document a planning stage you can review before research begins. Perplexity distinguishes ordinary Search from longer Deep Research reports. Use the same brief and output schema in each, checking which controls the available plan provides rather than assuming the interfaces are identical. Request a concise recommendation table with source URLs, effective dates, assumptions and open questions."
+      },
+      {
+        "heading": "4. Audit the report claim by claim",
+        "body": "Select ten concrete claims in the report, including four pricing or usage facts, three product capabilities and three statement-of-scope details. Open the cited source and check that it actually supports the exact claim. Separate an irrelevant citation, missing citation or unsupported inference from a confirmed statement. Recalculate totals and annual-to-monthly conversions yourself; distinguish a per-seat monthly rate from an annual commitment."
+      },
+      {
+        "heading": "5. Measure useful output instead of report size",
+        "body": "Track elapsed time, usage consumed if visible, required follow-up prompts and manual correction time. Calculate the share of ten claims verified without corrections, then record unresolved sources separately. Compare plan limits at the time you test, not old screenshots of report counts. A slower report with fewer errors may be preferable to one that needs significant repair; no such result is claimed here."
+      }
+    ],
+    "checks": [
+      "Compare the same brief and source hierarchy on every candidate.",
+      "Check current plan entitlements, research limits and any connected-source permissions.",
+      "Open primary citations, verify numerical comparisons and watch for outdated data.",
+      "Record unsupported assertions and unresolved questions instead of treating fluent text as evidence."
+    ],
+    "trial": "Use the small public project-management comparison brief, request the same table from two or three available products, and audit ten claims against the providers. Record valid claims, current access and usage, elapsed time and correction effort. No sensitive data or billing changes are required.",
+    "decision": "Use an in-depth research mode if the question involves multi-stage analysis and source review. For a simple official fact, use direct verification or ordinary search. Choose based on evidence quality and controllable scope, not a marketing claim about research speed.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "OpenAI: Deep research workflow and usage limits",
+        "url": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt"
+      },
+      {
+        "label": "Google: Gemini Deep Research workflow and limits",
+        "url": "https://support.google.com/gemini/answer/15719111"
+      },
+      {
+        "label": "Perplexity: Search and Deep Research modes",
+        "url": "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search"
       }
     ]
   }

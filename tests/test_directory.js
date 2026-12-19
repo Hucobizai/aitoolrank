@@ -44,7 +44,7 @@ test('category filter includes every published category and filters properly', a
 
 test('all tool finder tasks have results and respect the recommended budget', async () => {
   const f=await fixture();
-  const tasks=['local-ai','agent','code','app','media','writing','research','audio','meetings','transcription'];
+  const tasks=['local-ai','agent','code','app','media','writing','research','audio','meetings','transcription','literature','documents'];
   const covered = new Set();
   for (const task of tasks) for (const level of ['beginner','intermediate','advanced']) {
     f.level.change(level); f.task.change(task); f.budget.change('flexible');
@@ -99,4 +99,15 @@ test('meeting and transcription finder distinguishes free plans and local setup'
   assert.ok(names().includes('Descript'));
   f.level.change('beginner');
   assert.ok(!names().includes('OpenAI Whisper'));
+});
+
+test('research workflow filters distinguish literature discovery and document analysis', async () => {
+  const f=await fixture();
+  const names=()=>f.recommendations.children.filter(e=>e.tagName==='article').map(e=>e.children.find(c=>c.tagName==='h3').textContent);
+  f.task.change('literature'); f.budget.change('free');
+  for (const name of ['Semantic Scholar','ResearchRabbit','Litmaps','Elicit','Consensus']) assert.ok(names().includes(name),name);
+  assert.ok(!names().includes('Scite'));
+  f.budget.change('flexible'); assert.ok(names().includes('Scite'));
+  f.task.change('documents'); f.budget.change('free');
+  assert.deepEqual(names(), ['Gemini Notebook (NotebookLM)','ChatGPT','Claude']);
 });

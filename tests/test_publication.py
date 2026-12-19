@@ -118,6 +118,27 @@ class TestPublication(unittest.TestCase):
             self.assertIn("we may earn a commission", rendered)
             self.assertIn("No hands-on test is claimed", rendered)
 
+    def test_research_guides_include_primary_references_without_unapproved_referrals(self):
+        approved = load_published_records()
+        by_slug = {g["id"]: g for g in load_guides()}
+        for slug in ("find-research-papers-citation-mapping",
+                     "compare-documents-with-ai", "compare-ai-deep-research-tools"):
+            guide = by_slug[slug]
+            self.assertGreaterEqual(len(guide["sections"]), 5)
+            self.assertGreaterEqual(len(guide["sources"]), 3)
+            output = generate_guide(guide, approved)
+            links = PageLinks(output).links
+            for source in guide["sources"]:
+                self.assertIn(source["url"], links)
+            self.assertIn("No hands-on test is claimed", output)
+            self.assertNotIn('rel="sponsored', output)
+        by_id = {tool["id"]: tool for tool in approved}
+        for slug in ("semantic-scholar", "researchrabbit", "litmaps", "scite"):
+            tool = by_id[slug]
+            self.assertIsNone(tool["score"])
+            self.assertNotIn("affiliate_url", tool)
+            self.assertTrue(tool["editorial_source"].startswith("https://"))
+
     def test_unsafe_guide_source_rejected(self):
         guide = copy.deepcopy(next(g for g in load_guides() if g.get("sources")))
         for bad in ("javascript:alert(1)", "http://example.com", "https://user:secret@example.com"):

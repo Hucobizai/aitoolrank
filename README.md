@@ -46,7 +46,7 @@ Production hosting: Cloudflare Pages, GitHub repository `Hucobizai/aitoolrank`, 
 
 ## Constraints and next steps
 
-- Twenty-four comparison guides are authored in data/guides.json. New workflow guides include direct official documentation references. Tool-level editorial notes and official information links are stored in data/tools.json; editorial review dates refer to desk research and do not indicate a hands-on benchmark.
+- Twenty-seven comparison guides are authored in data/guides.json. New workflow guides include direct official documentation references. Tool-level editorial notes and official information links are stored in data/tools.json; editorial review dates refer to desk research and do not indicate a hands-on benchmark.
 - The directory contains manually curated listings. The public pages show each catalog review date; pricing and features are not checked live and should be verified with the official provider.
 - The bot monitors release feeds, not the entire internet; it does not run a local language model or automatically test tools. This is intentional for a reliable $0 MVP.
 - `score: null` means **not tested/ranked**. Future rankings should include repeatable test cases, citations, test dates, and human editorial approval.
