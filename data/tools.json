@@ -75,17 +75,17 @@
     "verified": "2026-10-15",
     "score": null,
     "features": [
-      "Agent mode for AI-assisted software development tasks",
-      "Chat and Edit modes for understanding and modifying code",
-      "Inline code autocomplete and terminal-based AI coding assistance"
+      "Inline autocomplete and targeted edit mode in supported editors",
+      "Chat mode for code questions and explanation",
+      "Plan mode for read-only tools and Agent mode for code changes when supported by the configured model"
     ],
     "best_for": [
       "Developers seeking customizable AI coding assistance",
       "Engineering teams integrating AI into development workflows",
       "Programmers who want flexibility in choosing AI models"
     ],
-    "editorial_source": "https://docs.continue.dev/",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://docs.continue.dev/ide-extensions/quick-start",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Working with an AI coding assistant inside your editor or terminal",
     "evaluation_tip": "Try a narrowly scoped code change and inspect its diff. Check extension compatibility, model setup and permission settings before allowing the agent to execute commands."
   },
@@ -105,12 +105,17 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://aider.chat/",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://aider.chat/docs/repomap.html",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Terminal-first coding work with Git-based review",
     "evaluation_tip": "Use a dedicated Git branch for a small bug fix. Compare the diff, run tests, and check model usage costs before extending the task to more files.",
     "best_for": [
       "Terminal-oriented developers comfortable with Git"
+    ],
+    "features": [
+      "Terminal chat for asking a model to modify source files",
+      "Repository map provides context about code symbols and file relationships",
+      "Git integration for reviewing and reverting edits; inspect automatic commit settings"
     ]
   },
   {
@@ -139,12 +144,12 @@
   },
   {
     "id": "cursor",
-    "name": "Cursor",
-    "url": "https://cursor.com/",
+    "name": "Grok Build (formerly Cursor)",
+    "url": "https://grok.com/product/build",
     "category": "Vibe Coding",
-    "summary": "AI-assisted code editor with chat and agent features.",
+    "summary": "AI coding environment formerly known as Cursor; the provider announced the Grok Build name on November 30, 2026.",
     "pricing": "Free tier with limited usage; paid plans and additional model usage charges vary",
-    "pricing_url": "https://cursor.com/en-US/pricing",
+    "pricing_url": "https://grok.com/pricing",
     "tags": [
       "coding",
       "editor",
@@ -153,12 +158,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://cursor.com/en-US/pricing",
-    "editorial_reviewed": "2026-12-18",
-    "use_case": "Editing an existing codebase with an AI-focused editor",
-    "evaluation_tip": "Test a change in a disposable branch, review proposed edits and check the plan limits for agent usage. Compare the effort of switching editors against the benefits.",
+    "editorial_source": "https://grok.com/news/cursor-is-now-grok-build",
+    "editorial_reviewed": "2026-12-19",
+    "use_case": "Editing and reviewing changes in an existing codebase using an AI-focused desktop or terminal workflow.",
+    "evaluation_tip": "Test a small change in a disposable branch. If migrating from Cursor, verify account and extension compatibility, agent controls and current plan allowances before using sensitive repositories.",
     "best_for": [
       "Developers wanting an AI-centered editor"
+    ],
+    "features": [
+      "AI coding agent in a desktop development environment",
+      "Dedicated workspace to manage multiple agent sessions and review their work",
+      "Companion terminal interface for AI-assisted repository tasks",
+      "Project-based collaboration and cloud agent workflows, subject to plan eligibility"
     ]
   },
   {
@@ -177,12 +188,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://replit.com/pricing",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://docs.replit.com/features/agent/overview",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Prototyping and running applications through a browser-based environment",
     "evaluation_tip": "Build a small, non-sensitive demo. Check deployment costs separately from AI build usage, and verify that the prototype handles errors before sharing it.",
     "best_for": [
       "Creators who want a browser-based development environment"
+    ],
+    "features": [
+      "Describe an application to an agent that can create and revise code",
+      "Plan project changes before implementation",
+      "Browser-based project editor and preview workflow",
+      "Publish supported projects from the platform"
     ]
   },
   {
@@ -201,12 +218,17 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://github.com/features/copilot/plans",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Adding AI coding help to supported editors and GitHub workflows",
     "evaluation_tip": "Test completion and code explanation on a familiar project. Review suggestions for correctness; check credit limits and organizational policies before using private repositories.",
     "best_for": [
       "Developers already using GitHub and supported editors"
+    ],
+    "features": [
+      "Inline code suggestions while working in supported editors",
+      "Coding questions and explanations in editor chat",
+      "Multi-file changes and command execution in supported agent mode"
     ]
   },
   {
@@ -225,12 +247,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://bolt.new/pricing",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://support.bolt.new/get-started/quickstart",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Turning a text brief into a web application prototype",
     "evaluation_tip": "Specify one complete user journey and have the builder implement only that first. Check responsiveness, exported code and recurring hosting costs before adding features.",
     "best_for": [
       "Founders and developers testing web-app prototypes"
+    ],
+    "features": [
+      "Create web application prototypes using text instructions",
+      "Interactive preview for evaluating generated application behavior",
+      "Plan Mode for discussing scope before building",
+      "Publishing and connected backend options for supported projects"
     ]
   },
   {
@@ -249,12 +277,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://lovable.dev/pricing",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://docs.lovable.dev/introduction/welcome",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Building a prompt-driven app or website prototype",
     "evaluation_tip": "Start with a single screen and sample data. Before sharing publicly, test authentication and data access, and verify publishing permissions and cloud costs.",
     "best_for": [
       "Nontechnical founders and teams exploring app ideas"
+    ],
+    "features": [
+      "Generate and refine applications through conversational instructions",
+      "Supports application backend, database and authentication workflows",
+      "Project previews and editable source code",
+      "GitHub synchronization for code review and collaboration when configured"
     ]
   },
   {
@@ -950,9 +984,9 @@
       "agent"
     ],
     "features": [
-      "VS Code extension",
-      "Command-line interface",
-      "Bring your own model API key"
+      "Coding agent available in VS Code, supported JetBrains editors and terminal",
+      "Read and modify project files, and run commands with configurable approval controls",
+      "Model selection through supported provider integrations"
     ],
     "best_for": [
       "Developers who want control over model selection",
@@ -961,8 +995,8 @@
     "status": "approved",
     "verified": "2026-12-18",
     "score": null,
-    "editorial_source": "https://cline.bot/pricing",
-    "editorial_reviewed": "2026-12-18",
+    "editorial_source": "https://docs.cline.bot/cline-overview",
+    "editorial_reviewed": "2026-12-19",
     "use_case": "Make a scoped repository change with a chosen language model.",
     "evaluation_tip": "Start with a separate branch, cap provider spending and inspect proposed commands and diffs."
   },

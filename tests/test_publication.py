@@ -161,6 +161,26 @@ class TestPublication(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid lifecycle"):
             approved_records([invalid])
 
+    def test_cursor_rename_preserves_existing_urls_and_guide_references(self):
+        approved = load_published_records()
+        tool = next(t for t in approved if t["id"] == "cursor")
+        self.assertEqual(tool["name"], "Grok Build (formerly Cursor)")
+        self.assertEqual(tool["url"], "https://grok.com/product/build")
+        self.assertNotEqual(tool.get("lifecycle"), "archived")
+        guides = {g["id"]: g for g in load_guides()}
+        guide = guides["cursor-vs-github-copilot"]
+        self.assertIn("Grok Build", guide["title"])
+        self.assertIn("cursor", guide["tool_ids"])
+        page = generate_page(tool, approved, list(guides.values()))
+        self.assertIn(f'{BASE_URL}/tools/cursor/', page)
+        self.assertIn("https://grok.com/news/cursor-is-now-grok-build", page)
+        rendered = generate_guide(guide, approved)
+        self.assertIn(f'{BASE_URL}/guides/cursor-vs-github-copilot/', rendered)
+        self.assertIn("https://grok.com/news/cursor-is-now-grok-build", rendered)
+        new_guide = guides["aider-vs-cline-vs-continue"]
+        self.assertEqual(new_guide["tool_ids"], ["aider", "cline", "continue"])
+        self.assertGreaterEqual(len(new_guide["sources"]), 3)
+
     def test_unsafe_guide_source_rejected(self):
         guide = copy.deepcopy(next(g for g in load_guides() if g.get("sources")))
         for bad in ("javascript:alert(1)", "http://example.com", "https://user:secret@example.com"):

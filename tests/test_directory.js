@@ -38,6 +38,9 @@ test('category filter includes every published category and filters properly', a
   }
   f.cat.change(''); f.q.value='Cursor'; f.q.listeners.input();
   assert.equal(f.count.textContent,'1 tool');
+  assert.ok(f.cards.children[0].children.some(c=>c.tagName==='h3' && c.textContent==='Grok Build (formerly Cursor)'));
+  f.q.value='Grok Build'; f.q.listeners.input();
+  assert.equal(f.count.textContent,'1 tool');
   f.q.value='nonexistent_tool_test'; f.q.listeners.input();
   assert.equal(f.cards.children.length,0); assert.equal(f.empty.hidden,false);
 });
