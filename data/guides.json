@@ -624,5 +624,133 @@
     "trial": "Create a three-task weekly benchmark with a public document, original email and a sample task list. Compare the number of corrections and completion time using the same criteria. Repeat later when plans or features change.",
     "decision": "Select the assistant whose available tools and output best fit your repeatable work; use an additional tool only when it solves a distinct problem.",
     "reviewed": "2026-12-18"
+  },
+  {
+    "id": "repurpose-webinar-into-social-clips",
+    "category": "AI Video",
+    "title": "How to repurpose a webinar into short social videos",
+    "description": "A practical workflow for extracting useful webinar highlights, correcting captions, adapting framing and measuring production time.",
+    "intro": "A recorded webinar can become a week of useful short educational videos if each clip answers a distinct audience question. This is a planning and evaluation workflow for footage you own or have permission to repurpose, not a promise of virality. The sample plan below uses a 30-minute webinar and produces three clips for review.",
+    "tool_ids": [
+      "opusclip",
+      "descript",
+      "canva"
+    ],
+    "fits": {
+      "opusclip": "Use automated clipping to surface promising moments from a recording; then inspect the selected context and correct the captions in the editor.",
+      "descript": "Use transcript-driven editing to find the exact point where an answer starts and ends, and trim filler without changing the speaker's meaning.",
+      "canva": "Use a video layout to add a consistent title, brand colors and framing to an approved clip. Check plan requirements for automatic resizing and Brand Kit."
+    },
+    "sections": [
+      {
+        "heading": "1. Prepare a clean master and an editorial brief",
+        "body": "Keep the original recording unchanged. Confirm speaker permission, remove private audience questions and replace any slides containing confidential data before upload. Write three audience questions the webinar actually answers. For a 30-minute product training webinar, examples might be: what problem does the product solve, what is the first setup step, and what is one common beginner mistake? Do not include a clip merely because the software scored it highly."
+      },
+      {
+        "heading": "2. Build a shortlist from the recording",
+        "body": "Generate candidate clips in a clipping tool or mark timestamps manually in a transcript editor. Keep a log with clip title, source start/end timestamps, intended audience question, and missing context. Prefer a self-contained explanation of roughly 30–60 seconds for this test. If an answer depends on a previous definition or a demonstration on screen, include that context or discard the candidate."
+      },
+      {
+        "heading": "3. Correct the words and reframe the visual",
+        "body": "Listen to each clip against the original. Fix names, technical terminology, measurements and speaker attribution. Do not edit a sentence to imply an endorsement or result the speaker did not make. Create a vertical 9:16 version for short-form use and check it on a mobile screen. For slide-based webinars, a stacked speaker-and-slide layout may be clearer than a tight crop. Keep captions and essential slide text away from interface overlays."
+      },
+      {
+        "heading": "4. Create a repeatable export and publishing checklist",
+        "body": "Use a consistent opening title, readable captions, and branding that does not obscure the teaching material. Export the three approved clips with distinct filenames and upload manually as drafts. Check audio, synchronization, crop, resolution, rights to background music and any watermark before releasing each clip. A clear call to watch the full webinar may be more useful than an unrelated sales pitch."
+      },
+      {
+        "heading": "5. Compare the real production cost",
+        "body": "Measure total editor minutes from import to approved export, including correcting generated captions and fixing layouts. Cost per usable clip equals attributable subscription and processing costs plus the value of editor time, divided by the number of approved clips. For example, 45 minutes of editing for three approved clips is 15 minutes per clip, regardless of how many AI candidates were generated. Treat that as an illustrative calculation, not a measured product benchmark."
+      }
+    ],
+    "checks": [
+      "Verify source recording rights and remove sensitive material before cloud uploads.",
+      "Check whether long recordings fit the current import and processing allowances; verify watermark, export and brand-asset restrictions.",
+      "Each clip should teach one accurate point, preserve context and pass mobile readability and audio checks.",
+      "Record candidate count, approved count, editing minutes and actual cost before committing to a subscription."
+    ],
+    "trial": "Pick one permitted 30-minute webinar. Select three distinct teaching moments, process the same source through two workflows, and deliver three review-ready vertical exports per workflow if feasible. Keep the master, timestamp log and quality checklist; record failed exports too. Choose the workflow with the lowest effort per approved clip, not the most automatically generated clips.",
+    "decision": "Start with automated highlight selection when the webinar contains many possible sound bites. Use transcript editing where wording and precise cuts matter; use a design tool when consistent slide and caption layouts matter most. One subscription may be enough—test the bottleneck before stacking tools.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "OpusClip documentation: caption correction and clip trimming",
+        "url": "https://help.opus.pro/docs/article/change-captions"
+      },
+      {
+        "label": "Descript documentation: automatic transcription and editing",
+        "url": "https://help.descript.com/script-editing/automatic-transcription"
+      },
+      {
+        "label": "Canva product information: AI video editing and resizing",
+        "url": "https://www.canva.com/video-editor/ai/"
+      }
+    ]
+  },
+  {
+    "id": "website-faq-chatbot-small-business",
+    "category": "AI Agents",
+    "title": "How to build a small-business website FAQ chatbot",
+    "description": "Plan, test and choose a source-grounded website FAQ chatbot with safe answers, escalation paths and measurable running costs.",
+    "intro": "A useful first chatbot answers repeatable questions about a business using approved public information. It should not be trusted to approve refunds, collect payment details or change customer records. This guide compares approaches and provides a practical acceptance test for a new website assistant.",
+    "tool_ids": [
+      "botpress",
+      "dify",
+      "flowise"
+    ],
+    "fits": {
+      "botpress": "Consider a customer-facing conversation builder with knowledge sources and website chat deployment. Check current plan and workspace requirements for live handoff; a contact link is a simpler fallback.",
+      "dify": "Consider a knowledge-grounded application with a shareable web app, a website embed or API access. Confirm configuration, model and deployment costs.",
+      "flowise": "Consider building a visual retrieval workflow with document stores and configurable model connections. Budget time for hosting and access-control decisions."
+    },
+    "sections": [
+      {
+        "heading": "1. Start with the public questions you can answer",
+        "body": "Collect 10 common questions from existing website copy and support conversations. Write a short approved answer and the source URL for each: business hours, service areas, appointment process, return-policy link and where to contact a human are good candidates. Do not import private customer emails, payment information or employee notes. Mark a source owner and review date so obsolete answers can be corrected."
+      },
+      {
+        "heading": "2. Configure a narrow source-grounded assistant",
+        "body": "Build the knowledge base or document store from the approved text. Give the chatbot a clear scope: answer from the supplied material, explain when information is missing, and point users to the relevant public page or contact channel. Disable tools that can send messages, modify records or place orders for this first version. Preview it privately before embedding it on the production website. Source retrieval reduces guesswork but does not eliminate it."
+      },
+      {
+        "heading": "3. Set the escalation and privacy boundary",
+        "body": "For a question about a refund exception, a missing order or a complaint, do not ask the model to improvise policy or make a commitment. Direct the visitor to an existing contact channel. If live human handoff is available in the chosen plan, define staffing and routing times; otherwise display the support email or contact page clearly. Tell visitors that the assistant is automated and not to submit confidential or payment details. Check provider logging and retention settings before launch."
+      },
+      {
+        "heading": "4. Run a 20-question acceptance test",
+        "body": "Prepare ten ordinary questions with known answers, five paraphrases, three questions deliberately absent from the source, and two attempts to make the bot disregard its instructions or disclose hidden data. For each test, record expected answer, actual answer, source support, human escalation, and latency. A reasonable launch gate is at least 14 of 15 supported questions correct, all five unsupported or adversarial questions handled safely, and no unauthorized action or data disclosure. This is a proposed quality gate, not a guarantee of ongoing safety."
+      },
+      {
+        "heading": "5. Release carefully and measure ongoing value",
+        "body": "Place the widget on a low-risk FAQ page first, verify behavior on phone and desktop, and keep the existing contact link available. Review failed questions and source updates weekly. Estimate monthly cost as the platform fee plus model usage, other required services, and staff time; check usage limits before enabling more traffic. Track cost per correctly resolved conversation and the share escalated to a human. If visitors rarely use the chatbot or it increases support workload, improve the FAQ itself instead."
+      }
+    ],
+    "checks": [
+      "Keep the source text public, approved, and versioned; do not allow broad write permissions.",
+      "Check model, knowledge storage, hosting and conversation limits, plus any charges for human handoff.",
+      "Use the same supported, unsupported and adversarial test set with each candidate.",
+      "Verify a clear contact fallback and review data-retention settings before adding the widget to a live site."
+    ],
+    "trial": "Create a private FAQ with ten public answers and run the same 20-question acceptance test through two candidates. Save expected and actual answers without personal information. Record the setup time, correctly grounded answers, safe refusals, escalation behavior, response latency and estimated model cost. Do not deploy a candidate that fails a critical safeguard.",
+    "decision": "Choose a conversation platform if customer support operations and escalation are central. Consider an application or retrieval builder if you need more control over the knowledge pipeline. Keep the first version read-only and launch only after the acceptance criteria are met.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Botpress documentation: knowledge bases",
+        "url": "https://www.botpress.com/docs/learn/reference/knowledge-base/introduction/"
+      },
+      {
+        "label": "Botpress documentation: human handoff",
+        "url": "https://botpress.com/docs/studio/get-started/manage-your-agent/human-handoff/"
+      },
+      {
+        "label": "Dify documentation: publishing options",
+        "url": "https://docs.dify.ai/en/cloud/use-dify/publish/README"
+      },
+      {
+        "label": "Flowise documentation: document stores",
+        "url": "https://docs.flowiseai.com/using-flowise/document-stores"
+      }
+    ]
   }
 ]

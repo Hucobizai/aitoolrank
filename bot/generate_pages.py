@@ -9,9 +9,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 try:
-    from .build import load_published_records
+    from .build import load_published_records, https_link
 except ImportError:
-    from build import load_published_records
+    from build import load_published_records, https_link
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "tools.json"
@@ -45,6 +45,16 @@ def load_guides():
             not isinstance(check, str) or not check.strip() for check in guide["checks"]
         ):
             raise ValueError(f"Missing checks: {slug}")
+        if "sources" in guide:
+            sources = guide["sources"]
+            if not isinstance(sources, list) or not sources or any(
+                not isinstance(source, dict)
+                or not isinstance(source.get("label"), str)
+                or not source["label"].strip()
+                or not https_link(source.get("url"))
+                for source in sources
+            ):
+                raise ValueError(f"Invalid guide sources: {slug}")
         if "tool_ids" not in guide:
             if category in broad_categories:
                 raise ValueError(f"Duplicate category overview: {category}")
@@ -268,6 +278,12 @@ def generate_guide(guide, tools, guides=None):
                            for section in guide["sections"])
         review = (f'Editorial desk research: {escape(guide["reviewed"])}. '
                   'The order follows the comparison topic, not a performance ranking. No hands-on test is claimed.')
+    sources_html = ""
+    if guide.get("sources"):
+        sources_html = '<h2>Official references</h2><ul class="related-list">' + "".join(
+            f'<li><a href="{escape(source["url"])}" target="_blank" rel="noopener noreferrer">{escape(source["label"])} ↗</a></li>'
+            for source in guide["sources"]
+        ) + "</ul>"
     other_guides = related_guides(guide, guides or [], tools)
     more = ('<section class="section"><h2>Related guides</h2><div class="guide-grid">'
             + guide_links(other_guides, "../") + '</div></section>') if other_guides else ""
@@ -287,7 +303,7 @@ def generate_guide(guide, tools, guides=None):
     <section class="hero guide-hero"><span class="eyebrow">{escape(guide["category"])}</span><h1>{escape(title)}</h1><p>{escape(guide["intro"])}</p></section>
     <section class="guide-summary editorial">{decision}<p class="muted fine">{review} Prices, access and rights can change; confirm details with providers.</p></section>
     <section class="section"><h2>Explore the options</h2><div class="grid">{cards_html}</div></section>
-    <section class="section editorial">{sections}<h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p><p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
+    <section class="section editorial">{sections}<h2>What to compare</h2><ul>{checks}</ul><h2>A practical first test</h2><p>{escape(guide["trial"])}</p>{sources_html}<p><a href="../../#compare">Compare two tools →</a></p><p><a href="../../#guides">← Browse other guides</a></p></section>
     {more}
   </main>
   <footer><div class="wrap">ToolPickIndex • Independent tool discovery • Check current details with official providers. <a href="../../policy/">Editorial &amp; privacy policy</a></div></footer>
