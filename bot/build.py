@@ -35,6 +35,8 @@ def approved_records(records):
         ids.add(slug)
         if record['status'] != 'approved':
             continue
+        if record.get('lifecycle', 'active') not in ('active', 'archived'):
+            raise ValueError(f'Invalid lifecycle: {slug}')
         for field in ('name', 'category', 'summary'):
             if not isinstance(record[field], str) or not record[field].strip():
                 raise ValueError(f'Invalid {field}: {slug}')

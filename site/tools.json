@@ -297,12 +297,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://dify.ai/pricing",
+    "editorial_source": "https://docs.dify.ai/en/cloud/use-dify/knowledge/readme",
     "editorial_reviewed": "2026-12-18",
     "use_case": "Building AI apps and workflows around models and knowledge sources",
     "evaluation_tip": "Use a small set of non-sensitive documents to test retrieval. Track whether answers actually cite the right material; check app-run limits and model usage separately.",
     "best_for": [
       "Builders creating AI-powered knowledge and workflow apps"
+    ],
+    "features": [
+      "Configure document search and indexing in knowledge bases",
+      "Create custom data-ingestion and processing pipelines",
+      "Test retrieved document passages against representative questions",
+      "Connect knowledge sources to applications and maintain source content"
     ]
   },
   {
@@ -310,9 +316,9 @@
     "name": "Flowise",
     "url": "https://flowiseai.com/",
     "category": "AI Agents",
-    "summary": "Visual builder for LLM applications and agent workflows.",
-    "pricing": "Free hosted entry tier and open-source software; model and infrastructure costs may apply",
-    "pricing_url": "https://flowiseai.com/",
+    "summary": "Archived visual builder for language-model workflows. Original project reached end of life in August 2026; listed for legacy evaluation only.",
+    "pricing": "Archived source code remains available; do not assume an active hosted plan or official support. Self-maintenance and model costs may apply.",
+    "pricing_url": "https://github.com/FlowiseAI/Flowise/discussions/6727",
     "tags": [
       "agents",
       "visual",
@@ -321,12 +327,18 @@
     "status": "approved",
     "verified": "2026-10-15",
     "score": null,
-    "editorial_source": "https://flowiseai.com/",
+    "editorial_source": "https://github.com/FlowiseAI/Flowise/discussions/6727",
     "editorial_reviewed": "2026-12-18",
-    "use_case": "Visually assembling language-model flows and agents",
-    "evaluation_tip": "Build a flow that answers a question from one approved data source. Inspect each step and error path before adding external actions or more integrations.",
+    "use_case": "Understanding or migrating an existing Flowise deployment; not a recommendation for new projects.",
+    "evaluation_tip": "The original repository was archived August 13, 2026, and official core-team support ended August 31. Evaluate migration or a separately maintained fork, including security patches, licensing and maintenance ownership, before relying on old code.",
     "best_for": [
-      "Builders who prefer visual language-model workflows"
+      "Existing Flowise users planning migration or assessing maintenance of legacy deployments"
+    ],
+    "lifecycle": "archived",
+    "features": [
+      "Historical visual Chatflow and Agentflow builders",
+      "Historical knowledge retrieval and agent workflow components",
+      "Archived Apache 2.0 source code available for inspection or independently maintained forks"
     ]
   },
   {
@@ -519,6 +531,12 @@
     "evaluation_tip": "Compare a short paragraph at two speaking styles. Listen for pacing and pronunciation; confirm commercial license and obtain permission before cloning any voice.",
     "best_for": [
       "Narrators, video creators and audio production teams"
+    ],
+    "features": [
+      "Generate speech from text with several voice models",
+      "Transcribe audio and create sound effects",
+      "Design synthetic voices and access cloning features on eligible plans",
+      "Create narration projects in Studio; dubbing and commercial rights depend on plan"
     ]
   },
   {

@@ -54,7 +54,7 @@ test('all tool finder tasks have results and respect the recommended budget', as
     f.budget.change('free');
     assert.ok(f.recommendations.children.length);
   }
-  assert.deepEqual([...covered].sort(), rows.map(t=>t.name).sort());
+  assert.deepEqual([...covered].sort(), rows.filter(t=>t.lifecycle !== 'archived').map(t=>t.name).sort());
 });
 
 test('comparison lists all approved tools and handles selecting the same tool', async () => {
@@ -110,4 +110,16 @@ test('research workflow filters distinguish literature discovery and document an
   f.budget.change('flexible'); assert.ok(names().includes('Scite'));
   f.task.change('documents'); f.budget.change('free');
   assert.deepEqual(names(), ['Gemini Notebook (NotebookLM)','ChatGPT','Claude']);
+});
+
+test('archived tools stay discoverable for legacy migration but never recommended', async () => {
+  const f=await fixture();
+  f.task.change('agent'); f.level.change('advanced'); f.budget.change('flexible');
+  const names=f.recommendations.children.filter(e=>e.tagName==='article').map(e=>e.children.find(c=>c.tagName==='h3').textContent);
+  assert.ok(!names.includes('Flowise'));
+  f.q.value='Flowise'; f.q.listeners.input();
+  const card=f.cards.children.find(c=>c.children.some(x=>x.tagName==='h3'&&x.textContent==='Flowise'));
+  assert.ok(card);
+  assert.ok(card.children.some(c=>/Archived/.test(c.textContent)));
+  assert.ok(f['compare-a'].children.some(o=>o.value==='flowise'));
 });

@@ -136,6 +136,7 @@ def generate_page(tool, approved, guides):
     pricing = str(tool.get("pricing") or "Check official pricing.")
     website = str(tool["url"])
     pricing_url = str(tool.get("pricing_url") or website)
+    pricing_label = "View project lifecycle notice ↗" if tool.get("lifecycle") == "archived" else "View official pricing ↗"
     reviewed = str(tool.get("verified") or "Not recorded")
     features = tool.get("features", [])
     features_html = ""
@@ -217,7 +218,7 @@ def generate_page(tool, approved, guides):
       <p>
         <a href="{escape(pricing_url)}"
            target="_blank" rel="noopener noreferrer">
-          View official pricing ↗
+          {pricing_label}
         </a>
       </p>
 
@@ -257,11 +258,12 @@ def generate_guide(guide, tools, guides=None):
         fit = guide.get("fits", {}).get(t["id"], t.get("use_case") or t["summary"])
         source = ""
         if focused:
+            pricing_label = "Read lifecycle notice ↗" if t.get("lifecycle") == "archived" else "Check current pricing ↗"
             source = (
                 f'<a href="{escape(t["editorial_source"] if t.get("editorial_source") else t["url"])}" '
                 'target="_blank" rel="noopener noreferrer">Official product information ↗</a>'
                 f'<a href="{escape(t.get("pricing_url") or t["url"])}" target="_blank" '
-                'rel="noopener noreferrer">Check current pricing ↗</a>'
+                f'rel="noopener noreferrer">{pricing_label}</a>'
             )
         cards.append(
             f'<article class="tool"><h3><a href="../../tools/{quote(t["id"])}/">{escape(t["name"])}</a></h3>'
@@ -272,6 +274,8 @@ def generate_guide(guide, tools, guides=None):
     decision = ""
     sections = ""
     review = "Listed alphabetically; no performance ranking or hands-on test is implied."
+    if not focused and guide.get("reviewed"):
+        review = f"Editorial review: {escape(guide['reviewed'])}. " + review
     if focused:
         decision = f'<div class="decision"><h2>How to choose</h2><p>{escape(guide["decision"])}</p></div>'
         sections = "".join(f'<h2>{escape(section["heading"])}</h2><p>{escape(section["body"])}</p>'

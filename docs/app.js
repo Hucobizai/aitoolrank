@@ -185,8 +185,8 @@ const profiles = {
   },
   flowise: {
     tasks: ['agent'], levels: ['intermediate', 'advanced'],
-    reasons: { agent: 'Visual builder for language-model applications and agent workflows.' },
-    needs: 'Self-hosted or managed setup and model/provider access.', budget: 'free'
+    reasons: { agent: 'Archived original project; not recommended for new work.' },
+    needs: 'Legacy deployment or independently maintained fork; verify migration and security updates.', budget: 'variable'
   },
   n8n: {
     tasks: ['agent'], levels: ['intermediate', 'advanced'],
@@ -685,6 +685,7 @@ function renderFinder() {
   const matches = tools
     .map(t => ({ tool: t, profile: profiles[t.id] }))
     .filter(x =>
+      x.tool.lifecycle !== 'archived' &&
       x.profile &&
       x.profile.tasks.includes(task) &&
       x.profile.levels.includes(level)
@@ -704,7 +705,6 @@ const eligible = (budget === 'free'
       langgraph: 0,
       dify: 1,
       crewai: 2,
-      flowise: 3,
       n8n: 4,
       ollama: 9
     };
