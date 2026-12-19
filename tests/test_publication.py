@@ -3,6 +3,8 @@ import copy
 import hashlib
 import json
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
@@ -95,6 +97,38 @@ class TestPublication(unittest.TestCase):
             self.assertIn("No hands-on test is claimed", output)
             for tool in selected:
                 self.assertIn(tool.get("pricing_url") or tool["url"], output)
+
+    def test_workflow_guides_publish_verified_source_links_and_disclosures(self):
+        approved = load_published_records()
+        guide_map = {g["id"]: g for g in load_guides()}
+        for slug, affiliate in (
+            ("repurpose-webinar-into-social-clips", "opusclip"),
+            ("website-faq-chatbot-small-business", "botpress"),
+        ):
+            guide = guide_map[slug]
+            self.assertGreaterEqual(len(guide["sections"]), 5)
+            self.assertGreaterEqual(len(guide["sources"]), 3)
+            rendered = generate_guide(guide, approved)
+            links = PageLinks(rendered)
+            for source in guide["sources"]:
+                self.assertIn(source["url"], links.links)
+            tool = next(t for t in approved if t["id"] == affiliate)
+            self.assertIn(tool["affiliate_url"], links.links)
+            self.assertIn(tool["url"] if tool.get("editorial_source") is None else tool["editorial_source"], links.links)
+            self.assertIn("we may earn a commission", rendered)
+            self.assertIn("No hands-on test is claimed", rendered)
+
+    def test_unsafe_guide_source_rejected(self):
+        guide = copy.deepcopy(next(g for g in load_guides() if g.get("sources")))
+        for bad in ("javascript:alert(1)", "http://example.com", "https://user:secret@example.com"):
+            guide["sources"][0]["url"] = bad
+            with TemporaryDirectory() as root:
+                path = Path(root) / "data" / "guides.json"
+                path.parent.mkdir()
+                path.write_text(json.dumps([guide]), encoding="utf-8")
+                with patch("bot.generate_pages.ROOT", Path(root)):
+                    with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Invalid guide sources"):
+                        load_guides()
 
     def test_all_internal_links_resolve(self):
         root = ROOT / 'docs'
