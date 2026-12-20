@@ -17,23 +17,6 @@
     "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
   },
   {
-    "id": "aider",
-    "name": "Aider",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
     "id": "comfyui",
     "name": "ComfyUI",
     "category": "AI Video",
@@ -45,91 +28,6 @@
         "Support AI-powered video creation workflows",
         "Assist with generating or editing visual content",
         "Help produce creative media projects"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "cursor",
-    "name": "Cursor",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "replit",
-    "name": "Replit",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "github-copilot",
-    "name": "GitHub Copilot",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "bolt",
-    "name": "Bolt",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
-      ]
-    },
-    "review_status": "pending",
-    "note": "Category-based suggestions only. Verify each claim against the official provider before approving or publishing."
-  },
-  {
-    "id": "lovable",
-    "name": "Lovable",
-    "category": "Vibe Coding",
-    "missing_fields": [
-      "features"
-    ],
-    "proposed": {
-      "features": [
-        "Assist with software development tasks",
-        "Support AI-powered code creation or editing",
-        "Help streamline application development"
       ]
     },
     "review_status": "pending",
