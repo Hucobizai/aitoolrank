@@ -1,5 +1,38 @@
 [
   {
+    "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.40.26-rc1",
+    "title": "v0.40.26",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
+    "source": "GitHub releases: Ollama",
+    "category": "AI Agents",
+    "published": "2026-12-24T05:32:16Z",
+    "discovered": "2026-12-24",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
+    "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.40.26-rc0",
+    "title": "v0.40.26-rc0",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0",
+    "source": "GitHub releases: Ollama",
+    "category": "AI Agents",
+    "published": "2026-12-24T01:23:21Z",
+    "discovered": "2026-12-24",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
+    "id": "GitHub releases: ComfyUI:tag:github.com,2008:Repository/589831718/v0.50.0",
+    "title": "v0.50.0",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+    "source": "GitHub releases: ComfyUI",
+    "category": "AI Video",
+    "published": "2026-12-23T23:44:35Z",
+    "discovered": "2026-12-24",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
     "id": "GitHub releases: LangGraph:tag:github.com,2008:Repository/676672661/1.3.6",
     "title": "langgraph==1.3.6",
     "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
