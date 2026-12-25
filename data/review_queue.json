@@ -1,5 +1,16 @@
 [
   {
+    "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.40.26",
+    "title": "v0.40.26",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+    "source": "GitHub releases: Ollama",
+    "category": "AI Agents",
+    "published": "2026-12-25T00:38:52Z",
+    "discovered": "2026-12-25",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
     "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.40.26-rc1",
     "title": "v0.40.26",
     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
