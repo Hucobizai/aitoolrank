@@ -1,5 +1,27 @@
 [
   {
+    "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.41.0-rc3",
+    "title": "v0.41.0-rc3: app: fix upgrades with Move to Applications on macOS (#21183)",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3",
+    "source": "GitHub releases: Ollama",
+    "category": "AI Agents",
+    "published": "2027-01-01T10:59:28Z",
+    "discovered": "2027-01-01",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
+    "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.41.0-rc2",
+    "title": "v0.41.0-rc2: cmd/tui: delete whole characters from the selector filter (#21162)",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc2",
+    "source": "GitHub releases: Ollama",
+    "category": "AI Agents",
+    "published": "2026-12-31T23:15:50Z",
+    "discovered": "2027-01-01",
+    "status": "pending",
+    "note": "Release announcement only; verify claims before publication."
+  },
+  {
     "id": "GitHub releases: Ollama:tag:github.com,2008:Repository/658928958/v0.41.0-rc1",
     "title": "v0.41.0-rc1",
     "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1",
